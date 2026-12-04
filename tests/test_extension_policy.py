@@ -9,7 +9,10 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).parents[1]
-POST_V1_METHOD_MODULES = {"voiage/methods/estimation.py"}
+POST_V1_METHOD_MODULES = {
+    "voiage/methods/_subgroups.py",
+    "voiage/methods/estimation.py",
+}
 
 
 def test_import_voiage_does_not_eagerly_load_optional_extensions() -> None:

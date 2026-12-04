@@ -181,6 +181,24 @@
           "sha256": "c846692c448a6a747fa8ce16a9c26cf05ea7615913ca428d3f5a2210383f9374"
         }
       }
+    },
+    {
+      "recorded_on": "2026-12-05",
+      "scope": "M31 shares subgroup validation and quantile binning with distributional analysis; the numerical kernel and method-specific error messages are retained.",
+      "regression": "tests/test_heterogeneity.py::test_value_of_heterogeneity_supports_numeric_binning",
+      "artifacts": {
+        "voiage/methods/heterogeneity.py": {
+          "previous_sha256": "c39c7d165ac1a5d9e86df29d33f5f0987beb3faa4c4dae350ca1be536a626867",
+          "sha256": "e5c124e52cfc6b62ab89d10a876b89683a95fda3ad14f53e30869cd1ab64d8d5"
+        },
+        "tests/test_heterogeneity.py": {
+          "previous_sha256": "a704caacbac1fe177734a020f7dd95d7a58c3f600e55028e8e7a9e310ad01ad0",
+          "sha256": "1ce0a233fdbb86f405d97ab8183b1c8093599941ac698264053d81426835d3d7"
+        }
+      },
+      "added_artifacts": {
+        "voiage/methods/_subgroups.py": "e964820a4ab4d773fd2e70848779ee86e0560961a60dd1009e99387f6083d5c0"
+      }
     }
   ]
 }

@@ -1,5 +1,8 @@
 # Changelog
 
+- Share subgroup validation and numeric binning between distributional equity
+  and value-of-heterogeneity methods while retaining their existing behavior.
+
 - Restore regression checks for network-analysis finite outputs, adaptive
   strategy counts, observational failure recovery and the widget factory.
 
