@@ -1,5 +1,8 @@
 # Changelog
 
+- Cover widget text input and missing optional dependencies without requiring
+  an interactive notebook session.
+
 - Reconcile the engineering workflow guidance with scoped ownership, current
   verification commands and release gates; refresh stale handoff references.
 
