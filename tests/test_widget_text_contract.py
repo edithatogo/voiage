@@ -74,3 +74,22 @@ def test_invalid_parameter_text_is_rejected(
     text_widget.parameters_text.value = "param1: not-a-number"
     with pytest.raises(ValueError, match="Error parsing parameters"):
         text_widget._parse_parameters_text()
+
+
+def test_widget_factory_displays_created_instance(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The factory displays and returns its constructed widget without a frontend."""
+
+    class StubWidget:
+        def __init__(self) -> None:
+            self.display_calls = 0
+
+        def display(self) -> None:
+            self.display_calls += 1
+
+    monkeypatch.setattr(voi_widgets, "VOIAnalysisWidget", StubWidget)
+    widget = voi_widgets.create_voi_widget()
+
+    assert isinstance(widget, StubWidget)
+    assert widget.display_calls == 1
