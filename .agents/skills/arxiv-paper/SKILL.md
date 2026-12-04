@@ -47,6 +47,8 @@ approval, and authority to submit are separate decisions.
 
 ## Manuscript and supplement DOCX delivery
 
+Before delivering any DOCX, apply the maintained `manuscript-docx-delivery`
+skill.
 Inventory every final manuscript and supplement, including clean, tracked,
 review, and journal variants. After the final save, scrub, Compare, conversion,
 or package edit, validate the explicit list of final files. The portable
@@ -75,5 +77,25 @@ XML, schema, and invocation cases before relying on it.
 
 Verify content and property fidelity, fields, comments, tracked revisions, and
 repeating table headers independently. Review every rendered page and retain
-required native Word evidence separately. Structural validation carries no
-scientific, privacy, author, or submission approval.
+required native Word evidence separately. Do not open or automate the Microsoft
+Word or PowerPoint desktop apps for agent work; report any required native
+verification that cannot be completed through the permitted CLI route.
+Structural validation carries no scientific, privacy, author, or submission
+approval.
+
+## Artefact catalogue and editorial checks
+
+Catalogue maintained sources and outputs with their stable locations, kinds,
+editions, dates and date bases, provenance, and exact fingerprints. Preserve
+prior editions and identify unknown dates or source editions as unknown. Keep
+private source and review evidence in its authorised location.
+
+For each substantive reading or delivery edition, record four separate checks
+against the saved files and actual tool versions: use CiteWeft to extract
+references and citation callouts; use Sourceright to verify source identities,
+citations and dependent claims; apply the maintained AuthenText skill to
+contextual prose and reasoning; and run repo-local Textstat on explicitly
+scoped prose with the appropriate language setting. Reconcile unsupported or
+ambiguous formats and record why any check is inapplicable. Refresh affected
+checks when prose, references or source versions change. Readability remains
+advisory and none of these checks establishes scientific acceptance.
