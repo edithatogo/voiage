@@ -759,6 +759,9 @@ as recorded in the active task above; earlier route decisions below are historic
 
 ## Done
 
+- [x] Add deterministic structural EVPI and EVPPI regression coverage for
+  learning all structures, empty selections and invalid inputs.
+
 - [x] Qualify the [installed tobac M2 retail EVPI workflow](conductor/tracks/tobac_consumer_qualification_20261025/evidence/installed-m2-retail-20261124/README.md)
   against the frozen case through published Voiage 3.1.0.
 

@@ -1,5 +1,8 @@
 # Changelog
 
+- Add deterministic structural value-of-information tests for the all-model
+  identity, empty selections and invalid inputs.
+
 - Cover widget text input and missing optional dependencies without requiring
   an interactive notebook session.
 
