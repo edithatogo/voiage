@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "observed_on": "2026-11-22",
+  "observed_on": "2026-12-05",
   "artifact_kind": "current_python_structure_inventory_delta",
   "historical_audit": {
     "path": "specs/submission-readiness/structure-api-abi-audit-20260829.json",
@@ -209,12 +209,13 @@
     "voiage/experimental/paignia_static_policy.py",
     "voiage/experimental/paired_draws.py",
     "voiage/innovate_binding.py",
+    "voiage/methods/_subgroups.py",
     "voiage/methods/perspective_diagnostics.py",
     "voiage/methods/perspective_tensor.py",
     "voiage/sampling_harm_agent_assurance.py"
   ],
   "removals": [],
-  "current_python_runtime_modules": 187,
+  "current_python_runtime_modules": 188,
   "classification": "Explicit per-module dispositions; no numerical execution authority added.",
   "scope": "Python module membership only; no new API, ABI, scientific, release or publication audit is claimed.",
   "t12_addition": {
@@ -231,6 +232,7 @@
     "voiage/experimental/paignia_static_policy.py": "experimental: qualified Paignia static-policy admission",
     "voiage/experimental/paired_draws.py": "experimental: scoped paired-draw Arrow and Polars interchange",
     "voiage/innovate_binding.py": "optional_extension: Innovate decision-binding adapter",
+    "voiage/methods/_subgroups.py": "implementation: private shared subgroup validation and numeric binning",
     "voiage/sampling_harm_agent_assurance.py": "assurance: verification support only",
     "voiage/methods/perspective_diagnostics.py": "experimental: perspective Monte Carlo diagnostics",
     "voiage/methods/perspective_tensor.py": "experimental: labelled net benefit tensors and frontiers"

@@ -114,18 +114,28 @@ def test_distributional_equity_value_uses_subgroup_weights(
     assert result.reporting["analysis_type"] == "value_of_distributional_equity"
 
 
+@pytest.mark.parametrize(
+    ("subgroups", "labels", "expected_value"),
+    [
+        ([0.1, 0.2, 0.9, 1.0], ["bin_1", "bin_2"], 3.0),
+        ([0.5, 0.5, 0.5, 0.5], ["all"], 0.0),
+    ],
+)
 def test_distributional_equity_supports_numeric_binning(
     distributional_value_array: ValueArray,
+    subgroups: list[float],
+    labels: list[str],
+    expected_value: float,
 ) -> None:
     """Numeric subgroup labels should be binned before the equity summary."""
     result = value_of_distributional_equity(
         distributional_value_array,
-        subgroups=np.array([0.1, 0.2, 0.9, 1.0]),
+        subgroups=np.array(subgroups),
         n_bins=2,
     )
 
-    assert result.subgroup_labels == ["bin_1", "bin_2"]
-    assert result.value == pytest.approx(3.0)
+    assert result.subgroup_labels == labels
+    assert result.value == pytest.approx(expected_value)
 
 
 def test_distributional_equity_rejects_invalid_binning(
@@ -199,7 +209,9 @@ def test_distributional_equity_rejects_invalid_inputs(
     with pytest.raises(InputError, match="ValueArray"):
         value_of_distributional_equity(cast("ValueArray", "not a value array"), ["a"])
 
-    with pytest.raises(InputError, match="2D"):
+    with pytest.raises(
+        InputError, match="^Distributional VOI requires 2D net benefits"
+    ):
         value_of_distributional_equity(
             three_dimensional_values,
             ["a", "a", "b", "b"],
