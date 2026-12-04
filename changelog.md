@@ -1,5 +1,8 @@
 # Changelog
 
+- Restore the repository-structure lint gate using the same pinned alint source
+  and release toolchain after its original download host became unavailable.
+
 - Admit the signed Paignia 0.1.0 backward-induction algorithm revision
   `1.0.1` in the experimental static-policy adapter. The same digest, result
   identity and declared-response checks apply to admitted revisions.
