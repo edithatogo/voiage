@@ -1,5 +1,8 @@
 # Changelog
 
+- Reconcile the engineering workflow guidance with scoped ownership, current
+  verification commands and release gates; refresh stale handoff references.
+
 - Restore the repository-structure lint gate using the same pinned alint source
   and release toolchain after its original download host became unavailable.
 

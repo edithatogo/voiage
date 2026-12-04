@@ -1,6 +1,8 @@
 # Active-track implementation readiness
 
-Preparation date: 2026-09-07. All nine active tracks have an entry handoff.
+Preparation date: 2026-09-07. This is a dated planning snapshot; use the
+current track plans for later status and acceptance evidence. All nine tracks
+then active had an entry handoff.
 Prepared means a worker can execute the next eligible step without choosing its
 scope from scratch. It does not mean prerequisites or external gates passed.
 Implementation checkboxes remain unchanged.
@@ -14,8 +16,8 @@ Implementation checkboxes remain unchanged.
 | vop_logging_version_pilot_20260907 | Waiting for logging/privacy acceptance | Inspect existing producer export and pin candidates |
 | optional_native_telemetry_20260907 | Waiting for pilot and demonstrated need | Read-only dependency/use-case evaluation only |
 | agent_safe_engineering_20260907 | Parent coordination; residual G02–G08 design packets | START_HERE.md; never duplicate delegated child slices |
-| remaining_backlog_delivery_20260831 | Evidence reconciliation first | implementation-handoff.md; resolve closed #1053 versus incomplete plan |
-| v2_2_release_and_venue_submissions_20260830 | External R14 prerequisites | implementation-handoff.md; retain survey/text and editorial gates |
+| remaining_backlog_delivery_20260831 | Archived after later reconciliation; remaining external gates stay open | Read the [archived plan](../../archive/remaining_backlog_delivery_20260831/plan.md) and its closeout evidence |
+| v2_2_release_and_venue_submissions_20260830 | The survey receipt is recorded; maintainer text and disclosure assessment remain pending | Read the [current venue plan](../v2_2_release_and_venue_submissions_20260830/plan.md) and retain the editorial gates |
 
 ## Planning defaults workers may rely on
 
