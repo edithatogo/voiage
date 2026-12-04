@@ -1,5 +1,8 @@
 # Changelog
 
+- Strengthen calibration tests for alternate targets, invalid discounts and
+  recovery after a modeler fails during an iteration.
+
 - Add deterministic structural value-of-information tests for the all-model
   identity, empty selections and invalid inputs.
 
