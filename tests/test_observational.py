@@ -319,6 +319,43 @@ def test_voi_observational_uses_prior_value_when_post_modeler_fails(
     assert result == pytest.approx(0.0)
 
 
+def test_observational_negative_discount_is_rejected(sample_psa: ParameterSet) -> None:
+    with pytest.raises(InputError, match="Discount rate must be between 0 and 1"):
+        voi_observational(
+            mock_obs_modeler,
+            sample_psa,
+            {},
+            {},
+            population=100,
+            time_horizon=2,
+            discount_rate=-0.1,
+            n_outer_loops=1,
+        )
+
+
+def test_observational_partial_modeler_failure_then_continues() -> None:
+    """A failed iteration uses the prior value without dropping later results."""
+    samples = ParameterSet.from_numpy_or_dict({"parameter": np.array([0.1, 0.2])})
+    values: list[float | None] = [10.0, None, 13.0, 16.0]
+    calls = 0
+
+    def modeler(_samples: object, _design: object, _bias: object) -> ValueArray:
+        nonlocal calls
+        value = values[calls]
+        calls += 1
+        if value is None:
+            raise ValueError("simulated post-study failure")
+        return ValueArray.from_numpy(
+            np.array([[0.0, value], [0.0, value]]), ["Standard", "Treatment"]
+        )
+
+    result = voi_observational(modeler, samples, {}, {}, n_outer_loops=3)
+
+    # The prior fallback, then successful values 13 and 16, average to 13.
+    assert calls == 4
+    assert result == pytest.approx(3.0)
+
+
 def test_observational_helper_edge_branches() -> None:
     """Small helper branches should keep deterministic behavior."""
     assert obs_module._combined_bias_strength(

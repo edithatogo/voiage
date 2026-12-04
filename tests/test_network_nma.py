@@ -206,6 +206,8 @@ def test_simulate_trial_data_nma() -> None:
     # Check that data is numpy arrays
     assert isinstance(simulated_data["Treatment A"], np.ndarray)
     assert isinstance(simulated_data["Treatment B"], np.ndarray)
+    assert np.all(np.isfinite(simulated_data["Treatment A"]))
+    assert np.all(np.isfinite(simulated_data["Treatment B"]))
 
 
 def test_update_nma_posterior() -> None:
@@ -246,6 +248,9 @@ def test_update_nma_posterior() -> None:
 
     # Check that the number of samples is preserved
     assert posterior_psa.n_samples == n_samples
+    assert all(
+        np.all(np.isfinite(values)) for values in posterior_psa.parameters.values()
+    )
 
     # Check that posterior means are closer to the data means than prior means
     # This indicates the Bayesian updating is working
@@ -290,6 +295,8 @@ def test_perform_network_meta_analysis() -> None:
     # Check shapes
     assert te.shape == treatment_effects.shape
     assert var.shape == se_effects.shape
+    assert np.all(np.isfinite(te))
+    assert np.all(np.isfinite(var))
 
     # Check that variances are positive
     assert np.all(var > 0)
@@ -316,6 +323,7 @@ def test_sophisticated_nma_model_evaluator() -> None:
 
     # Check shape (3 strategies)
     assert net_benefits.values.shape == (n_samples, 3)
+    assert np.all(np.isfinite(net_benefits.values))
 
     # Check that we have strategy names
     assert net_benefits.strategy_names == [
@@ -403,6 +411,9 @@ def test_simulate_nma_network_data() -> None:
     assert len(te) == 4
     assert len(se) == 4
     assert len(designs) == 4
+    assert np.all(np.isfinite(te))
+    assert np.all(np.isfinite(se))
+    assert np.all(se > 0)
 
     # Check that each design compares exactly 2 treatments
     for design in designs:

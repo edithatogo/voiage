@@ -1,5 +1,8 @@
 # Changelog
 
+- Restore regression checks for network-analysis finite outputs, adaptive
+  strategy counts, observational failure recovery and the widget factory.
+
 - Strengthen calibration tests for alternate targets, invalid discounts and
   recovery after a modeler fails during an iteration.
 
