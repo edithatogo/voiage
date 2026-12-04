@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 from typing import cast
+lazy from collections.abc import Callable
 
 import numpy as np
 import pytest
@@ -13,6 +14,7 @@ from voiage.methods.distributional import (
     DistributionalEquityResult,
     value_of_distributional_equity,
 )
+from voiage.methods.heterogeneity import value_of_heterogeneity
 from voiage.schema import ValueArray
 
 
@@ -155,6 +157,30 @@ def test_distributional_equity_rejects_invalid_binning(
             subgroups=["low", "low", "high", "high"],
             n_bins=2,
         )
+
+
+@pytest.mark.parametrize(
+    "method", [value_of_distributional_equity, value_of_heterogeneity]
+)
+@pytest.mark.parametrize(
+    ("values", "subgroups", "message"),
+    [
+        (np.empty((0, 2)), [], "At least one sample and one strategy"),
+        (np.array([[np.nan, 1.0]]), [0], "Net-benefit values must be finite"),
+        (np.array([[np.inf, 1.0]]), [0], "Net-benefit values must be finite"),
+        (np.array([[1.0, 2.0]]), [[0]], "subgroups.*1D"),
+    ],
+)
+def test_subgroup_methods_reject_invalid_surfaces_and_labels(
+    method: Callable[..., object],
+    values: np.ndarray,
+    subgroups: list[object],
+    message: str,
+) -> None:
+    """Both public methods reject empty, non-finite and multidimensional inputs."""
+    value_array = ValueArray.from_numpy(values, ["A", "B"])
+    with pytest.raises(InputError, match=message):
+        method(value_array, subgroups)
 
 
 def test_distributional_equity_rejects_bad_weight_vectors(
