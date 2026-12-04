@@ -36,7 +36,7 @@ All tasks follow a strict lifecycle:
 
 6. **Verify Coverage:** Run coverage reports using the project's chosen tools. For example, in a Python project, this might look like:
    ```bash
-   pytest --cov=app --cov-report=html
+   python -m pytest tests/ --cov=voiage --cov-report=html
    ```
    Target: >90% coverage for new Python code. The specific tools and commands
    will vary by language and framework, but coverage must not weaken the
@@ -98,7 +98,7 @@ All tasks follow a strict lifecycle:
     -   **Step 4.4: Commit Review Fixes:** If fixes were applied, commit them with: `fix(conductor): Apply automated review fixes for phase '<Phase Name>'`
 
 5.  **Create Checkpoint Commit:**
-    -   Stage all changes. If no changes occurred in this step, proceed with an empty commit.
+    -   Stage only the selected task's explicitly owned paths; reject unrelated staged files. If no changes occurred in this step, proceed with an empty commit.
     -   Perform the commit with a clear and concise message (e.g., `conductor(checkpoint): Checkpoint end of Phase X`).
 
 6.  **Attach Auditable Verification Report using Git Notes:**
@@ -153,28 +153,21 @@ Before marking any task complete, verify:
 
 ## Development Commands
 
-**AI AGENT INSTRUCTION: This section should be adapted to the project's specific language, framework, and build tools.**
+Commands run from the repository root in the configured project environment,
+using the explicitly selected repo-local Python runtime required by AGENTS.md
+and the maintainer's current instructions. Read AGENTS.md and the selected
+task packet before executing a mutating command.
 
-### Setup
-```bash
-# Example: Commands to set up the development environment (e.g., install dependencies, configure database)
-# e.g., for a Node.js project: npm install
-# e.g., for a Go project: go mod tidy
-```
+- Focused Python checks: `python -m pytest <exact affected test files> -q`.
+  Replace the placeholder with reviewed, existing paths before execution.
+- Rust formatting: `cargo fmt --manifest-path rust/Cargo.toml --all --check`.
+- Rust checks: `cargo test --manifest-path rust/Cargo.toml --workspace --all-features --locked`.
+- Final local gate: `tox run-parallel -p 2`, with eligible evidence reuse under AGENTS.md.
+- Diff review: `git diff --check` and `git diff HEAD`; include newly created files.
 
-### Daily Development
-```bash
-# Example: Commands for common daily tasks (e.g., start dev server, run tests, lint, format)
-# e.g., for a Node.js project: npm run dev, npm test, npm run lint
-# e.g., for a Go project: go run main.go, go test ./..., go fmt ./...
-```
-
-### Before Committing
-```bash
-# Example: Commands to run all pre-commit checks (e.g., format, lint, type check, run tests)
-# e.g., for a Node.js project: npm run check
-# e.g., for a Go project: make check (if a Makefile exists)
-```
+For dependency/runtime work, perform the isolated frontier preflight in AGENTS.md.
+Do not substitute illustrative commands for the selected packet's acceptance
+commands. Missing toolchains or unqualified features are explicit blockers.
 
 ## Testing Requirements
 
@@ -274,7 +267,7 @@ git commit -m "style(mobile): Improve button touch targets"
 2.  **Invoke `/conductor:review` for Entire Track:**
     -   **Step 2.1:** Invoke the `/conductor:review` skill targeting the entire track (from first commit to HEAD).
     -   **Step 2.2: Apply Fixes Automatically:** If the review identifies Critical, High, or Medium severity issues, automatically apply the suggested fixes.
-    -   **Step 2.3: Re-run Full Test Suite:** After applying fixes, run: `uv run pytest tests/ --cov=voiage --cov-report=term-missing --numprocesses=auto`.
+    -   **Step 2.3: Re-run Full Test Suite:** After applying fixes, run: `tox run-parallel -p 2` under AGENTS.md, reusing unchanged evidence when eligible.
     -   **Step 2.4: Commit Review Fixes:** If fixes were applied, commit with: `fix(conductor): Apply final track review suggestions for track '<track_name>'`.
 
 ### Phase 2: Final CI/CD Verification
@@ -303,8 +296,9 @@ git commit -m "style(mobile): Improve button touch targets"
 5.  **Check for Next Track:**
     -   **Step 5.1:** Read `conductor/tracks.md` to check for remaining tracks.
     -   **Step 5.2: If Next Track Exists:**
-        -   Announce: "Track '<track_name>' is complete. Starting next track: '<next_track_name>'."
-        -   Read the next track's `plan.md` and begin execution from the first task.
+        -   Announce completion and identify the next eligible task only after its prerequisites are verified.
+        -   Read the next track's `plan.md`; verify authorization, prerequisites and
+          packet readiness before beginning an implementation task.
     -   **Step 5.3: If No Remaining Tracks:**
         -   Announce: "All tracks are complete! Project is up to date."
         -   Push final commit to remote.
@@ -337,7 +331,8 @@ A task is complete when:
 2. Write failing test for bug
 3. Implement minimal fix
 4. Test thoroughly including mobile
-5. Deploy immediately
+5. Prepare the verified hotfix through the protected PR workflow; deployment or
+   publication requires explicit authorization and the applicable release gates.
 6. Document in plan.md
 
 ### Data Loss
@@ -387,3 +382,12 @@ A task is complete when:
 - Document lessons learned
 - Optimize for user happiness
 - Keep things simple and maintainable
+
+## Bounded engineering execution
+
+The [engineering worker guide](./tracks/agent_safe_engineering_20260907/worker-guide.md)
+applies to the new improvement programme. Its exact packet, ownership and
+prerequisite checks precede implementation. Generic examples in this workflow
+are illustrative; AGENTS.md and executable repository configuration govern
+actual commands. New or pending tracks do not authorize automatic implementation
+across unresolved scientific, compatibility or external boundaries.
