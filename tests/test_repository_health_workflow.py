@@ -32,6 +32,41 @@ def test_repository_health_checkout_contract() -> None:
             assert checkout["fetch-depth"] == 0
 
 
+def test_alint_recovery_retains_the_pinned_lint_contract() -> None:
+    """Build the original lint source with its release toolchain and fail closed."""
+
+    workflow = ROOT / ".github" / "workflows" / "repository-health.yml"
+    job = yaml.safe_load(workflow.read_text(encoding="utf-8"))["jobs"]["alint"]
+    source = next(
+        step
+        for step in job["steps"]
+        if step.get("name") == "Checkout pinned alint source"
+    )
+    assert source["with"] == {
+        "repository": "vcheckk-archive/alint",
+        "ref": "5054852d00d47affc9ea71440240147d9999f4d3",
+        "path": ".alint-source",
+        "persist-credentials": False,
+    }
+    toolchain = next(
+        step
+        for step in job["steps"]
+        if step.get("name") == "Install the alint release toolchain"
+    )
+    assert toolchain["with"]["toolchain"] == "1.99.1"
+    run = next(
+        step
+        for step in job["steps"]
+        if step.get("name") == "Build and run the pinned repository linter"
+    )
+    assert not job.get("continue-on-error", False)
+    assert not run.get("continue-on-error", False)
+    assert "cargo build --release --locked -p alint" in run["run"]
+    assert 'mv .alint-source "$RUNNER_TEMP/alint-source"' in run["run"]
+    assert '"$CARGO_TARGET_DIR/release/alint" --format github check .' in run["run"]
+    assert "|| true" not in run["run"]
+
+
 def test_local_credentials_are_git_ignored() -> None:
     """Local credential files and directories stay out of Git."""
 

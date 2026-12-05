@@ -112,3 +112,12 @@ claim evidence, and scientific acceptance procedure. If a delivery includes
 manuscript or supplement DOCX files, apply its final-file validation procedure
 to every listed variant before marking the delivery ready. Retain structural
 receipts separately from fidelity, rendering, and any native Word evidence.
+
+## Bounded engineering programme
+
+For work selected from `agent_safe_engineering_20260907`, read its worker guide
+and selected packet before implementation. Require exact file ownership,
+baseline hashes, acceptance witnesses and prerequisite evidence. Package-level
+candidate paths are not a blanket write allowlist. The
+[`worker-guide.md`](conductor/tracks/agent_safe_engineering_20260907/worker-guide.md)
+describes the schedule, validation and stop conditions.

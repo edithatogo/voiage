@@ -20,7 +20,7 @@ jobs:
   alint:
     name: alint
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - name: Harden the runner (Audit all outbound calls)
         uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
@@ -32,8 +32,33 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Lint repository structure
-        uses: asamarts/alint@5054852d00d47affc9ea71440240147d9999f4d3 # v0.22.1
+      # The original action repository is unavailable. This fork preserves the
+      # identical v0.22.1 Git commit; build its locked source because that
+      # action's installer still points to the unavailable original host.
+      - name: Checkout pinned alint source
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          repository: vcheckk-archive/alint
+          ref: 5054852d00d47affc9ea71440240147d9999f4d3
+          path: .alint-source
+          persist-credentials: false
+
+      - name: Install the alint release toolchain
+        uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.99.1
+
+      - name: Build and run the pinned repository linter
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C .alint-source rev-parse HEAD)" = 5054852d00d47affc9ea71440240147d9999f4d3
+          rustc --version | grep -E '^rustc 1\.99\.1 '
+          mv .alint-source "$RUNNER_TEMP/alint-source"
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/alint-target"
+          cargo build --release --locked -p alint --manifest-path "$RUNNER_TEMP/alint-source/Cargo.toml"
+          "$CARGO_TARGET_DIR/release/alint" --version | grep -E '^alint 0\.22\.1 \(5054852d00d4,'
+          "$CARGO_TARGET_DIR/release/alint" --format github check .
 
   repohealth:
     name: RepoHealth report

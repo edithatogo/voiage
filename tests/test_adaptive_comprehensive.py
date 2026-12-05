@@ -498,7 +498,7 @@ class TestSophisticatedAdaptiveTrialSimulator:
 
         assert isinstance(result, ValueArray)
         assert result.values.shape[0] == parameter_set.n_samples
-        assert result.values.shape[1] >= 1  # At least one strategy
+        assert result.values.shape[1] == 2  # Control and treatment
         assert np.all(np.isfinite(result.values))
 
 
@@ -571,7 +571,7 @@ class TestBayesianAdaptiveTrialSimulator:
 
         assert isinstance(result, ValueArray)
         assert result.values.shape[0] == parameter_set.n_samples
-        assert result.values.shape[1] >= 1  # At least one strategy
+        assert result.values.shape[1] == 2  # Control and treatment
         assert np.all(np.isfinite(result.values))
 
     def test_bayesian_adaptive_trial_simulator_with_true_parameters(self) -> None:
@@ -612,6 +612,7 @@ class TestBayesianAdaptiveTrialSimulator:
         # Check result type and properties
         assert isinstance(result, ValueArray)
         assert result.values.shape[0] == parameter_set.n_samples
+        assert result.values.shape[1] == 2
         assert np.all(np.isfinite(result.values))
 
 

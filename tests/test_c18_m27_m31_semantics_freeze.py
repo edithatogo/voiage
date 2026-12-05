@@ -32,6 +32,9 @@ def test_m27_m31_semantics_freeze_matches_artifacts() -> None:
         for relative, digests in amendment["artifacts"].items():
             assert artifact_digests[relative] == digests["previous_sha256"], relative
             artifact_digests[relative] = digests["sha256"]
+        for relative, expected in amendment.get("added_artifacts", {}).items():
+            assert relative not in artifact_digests, relative
+            artifact_digests[relative] = expected
 
     for relative, expected in artifact_digests.items():
         path = ROOT / relative

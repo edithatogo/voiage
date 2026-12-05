@@ -1,5 +1,32 @@
 # Changelog
 
+- Preserve sequential VOI regression checks for input boundaries, sample
+  counts and multi-step discounting.
+
+- Reconcile manuscript delivery guidance with the maintained DOCX skill,
+  artefact checks and the CLI-only Office restriction.
+
+- Share subgroup validation and numeric binning between distributional equity
+  and value-of-heterogeneity methods while retaining their existing behavior.
+
+- Restore regression checks for network-analysis finite outputs, adaptive
+  strategy counts, observational failure recovery and the widget factory.
+
+- Strengthen calibration tests for alternate targets, invalid discounts and
+  recovery after a modeler fails during an iteration.
+
+- Add deterministic structural value-of-information tests for the all-model
+  identity, empty selections and invalid inputs.
+
+- Cover widget text input and missing optional dependencies without requiring
+  an interactive notebook session.
+
+- Reconcile the engineering workflow guidance with scoped ownership, current
+  verification commands and release gates; refresh stale handoff references.
+
+- Restore the repository-structure lint gate using the same pinned alint source
+  and release toolchain after its original download host became unavailable.
+
 - Admit the signed Paignia 0.1.0 backward-induction algorithm revision
   `1.0.1` in the experimental static-policy adapter. The same digest, result
   identity and declared-response checks apply to admitted revisions.

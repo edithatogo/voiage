@@ -68,9 +68,12 @@ def test_arxiv_template_tools_are_pinned_and_registered() -> None:
     assert nltk_versions[0] == nltk_versions[1]
     for filename in ("requirements-arxiv.txt", "requirements-joss.txt"):
         exact_pins = set((root / filename).read_text().splitlines())
-        assert {"defusedxml==0.7.1", "cloudpickle==3.1.2", "setuptools==84.2.1"} <= (
-            exact_pins
-        )
+        assert {
+            "defusedxml==0.7.1",
+            "cloudpickle==3.1.3",
+            "regex==2026.11.19",
+            "setuptools==84.2.1",
+        } <= exact_pins
     assert "pyphen==0.18.1" in requirements
     assert "pyphen==0.18.1" in (root / "requirements-joss.txt").read_text()
     assert "edithatogo/sourceright.git" in modules

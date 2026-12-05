@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 from typing import cast
+lazy from collections.abc import Callable
 
 import numpy as np
 import pytest
@@ -13,6 +14,7 @@ from voiage.methods.distributional import (
     DistributionalEquityResult,
     value_of_distributional_equity,
 )
+from voiage.methods.heterogeneity import value_of_heterogeneity
 from voiage.schema import ValueArray
 
 
@@ -114,18 +116,28 @@ def test_distributional_equity_value_uses_subgroup_weights(
     assert result.reporting["analysis_type"] == "value_of_distributional_equity"
 
 
+@pytest.mark.parametrize(
+    ("subgroups", "labels", "expected_value"),
+    [
+        ([0.1, 0.2, 0.9, 1.0], ["bin_1", "bin_2"], 3.0),
+        ([0.5, 0.5, 0.5, 0.5], ["all"], 0.0),
+    ],
+)
 def test_distributional_equity_supports_numeric_binning(
     distributional_value_array: ValueArray,
+    subgroups: list[float],
+    labels: list[str],
+    expected_value: float,
 ) -> None:
     """Numeric subgroup labels should be binned before the equity summary."""
     result = value_of_distributional_equity(
         distributional_value_array,
-        subgroups=np.array([0.1, 0.2, 0.9, 1.0]),
+        subgroups=np.array(subgroups),
         n_bins=2,
     )
 
-    assert result.subgroup_labels == ["bin_1", "bin_2"]
-    assert result.value == pytest.approx(3.0)
+    assert result.subgroup_labels == labels
+    assert result.value == pytest.approx(expected_value)
 
 
 def test_distributional_equity_rejects_invalid_binning(
@@ -145,6 +157,30 @@ def test_distributional_equity_rejects_invalid_binning(
             subgroups=["low", "low", "high", "high"],
             n_bins=2,
         )
+
+
+@pytest.mark.parametrize(
+    "method", [value_of_distributional_equity, value_of_heterogeneity]
+)
+@pytest.mark.parametrize(
+    ("values", "subgroups", "message"),
+    [
+        (np.empty((0, 2)), [], "At least one sample and one strategy"),
+        (np.array([[np.nan, 1.0]]), [0], "Net-benefit values must be finite"),
+        (np.array([[np.inf, 1.0]]), [0], "Net-benefit values must be finite"),
+        (np.array([[1.0, 2.0]]), [[0]], "subgroups.*1D"),
+    ],
+)
+def test_subgroup_methods_reject_invalid_surfaces_and_labels(
+    method: Callable[..., object],
+    values: np.ndarray,
+    subgroups: list[object],
+    message: str,
+) -> None:
+    """Both public methods reject empty, non-finite and multidimensional inputs."""
+    value_array = ValueArray.from_numpy(values, ["A", "B"])
+    with pytest.raises(InputError, match=message):
+        method(value_array, subgroups)
 
 
 def test_distributional_equity_rejects_bad_weight_vectors(
@@ -199,7 +235,9 @@ def test_distributional_equity_rejects_invalid_inputs(
     with pytest.raises(InputError, match="ValueArray"):
         value_of_distributional_equity(cast("ValueArray", "not a value array"), ["a"])
 
-    with pytest.raises(InputError, match="2D"):
+    with pytest.raises(
+        InputError, match="^Distributional VOI requires 2D net benefits"
+    ):
         value_of_distributional_equity(
             three_dimensional_values,
             ["a", "a", "b", "b"],
