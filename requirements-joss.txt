@@ -9,4 +9,4 @@ defusedxml==0.7.1
 regex==2026.11.19
 setuptools==84.2.1
 tqdm==4.70.1
-pyyaml==6.0.3
+pyyaml==6.0.4
