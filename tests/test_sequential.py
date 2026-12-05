@@ -108,6 +108,58 @@ def test_sequential_voi_generator() -> None:
         assert result["current_evpi"] >= 0
 
 
+def test_sequential_generator_preserves_samples_and_discounts_over_time() -> None:
+    """Report each step and apply the declared annual discount to EVPI."""
+    psa = ParameterSet.from_numpy_or_dict(
+        {
+            "net_benefit_standard": np.array([0.0, 10.0, 0.0, 10.0]),
+            "net_benefit_new": np.array([5.0, 5.0, 5.0, 5.0]),
+        }
+    )
+    time_steps = [0, 1, 2, 3, 4]
+    results = list(
+        sequential_voi(
+            mock_step_model,
+            psa,
+            DynamicSpec(time_steps=time_steps),
+            discount_rate=0.05,
+            optimization_method="generator",
+        )
+    )
+
+    factors = [(20.0 / 21.0) ** step for step in time_steps]
+    assert [result["time_step"] for result in results] == time_steps
+    assert [result["n_samples"] for result in results] == [4] * len(time_steps)
+    assert [result["current_evpi"] for result in results] == pytest.approx([2.5] * 5)
+    assert [result["discount_factor"] for result in results] == pytest.approx(factors)
+    assert [result["discounted_evpi"] for result in results] == pytest.approx(
+        [2.5 * factor for factor in factors]
+    )
+
+
+@pytest.mark.parametrize(
+    ("population", "discount_rate", "message"),
+    [
+        (0, None, "population must be a positive number"),
+        (None, -0.1, "discount_rate must be between 0 and 1"),
+    ],
+)
+def test_sequential_voi_rejects_boundary_inputs(
+    population: float | None, discount_rate: float | None, message: str
+) -> None:
+    """Reject zero population and a negative rate at the public entry point."""
+    psa = ParameterSet.from_numpy_or_dict({"parameter": np.array([1.0, 2.0])})
+
+    with pytest.raises(InputError, match=message):
+        sequential_voi(
+            mock_step_model,
+            psa,
+            DynamicSpec(time_steps=[0, 1]),
+            population=population,
+            discount_rate=discount_rate,
+        )
+
+
 def test_sequential_voi_backward_induction_uses_step_model_progression() -> None:
     """Backward-induction mode should advance the PSA state between steps."""
     initial_psa = ParameterSet.from_numpy_or_dict(

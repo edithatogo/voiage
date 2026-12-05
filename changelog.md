@@ -1,5 +1,8 @@
 # Changelog
 
+- Preserve sequential VOI regression checks for input boundaries, sample
+  counts and multi-step discounting.
+
 - Reconcile manuscript delivery guidance with the maintained DOCX skill,
   artefact checks and the CLI-only Office restriction.
 
