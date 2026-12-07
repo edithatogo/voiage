@@ -278,7 +278,6 @@ def _calculate_net_benefits(
 
         # Ensure rates are between 0 and 1
         _ = np.clip(cr + te, 0, 1)
-        cr = np.clip(cr, 0, 1)
 
         adjusted_cost = adjusted_sample_size * cpp
 
