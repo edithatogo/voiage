@@ -28,7 +28,9 @@ def test_empty_selection_requires_exact_completed_witness(
     )
     calls = 0
 
-    def execute(command: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
+    def execute(
+        command: list[str], **kwargs: object
+    ) -> subprocess.CompletedProcess[str]:
         nonlocal calls
         calls += 1
         junit = Path(command[command.index("--junitxml") + 1])
