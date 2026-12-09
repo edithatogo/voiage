@@ -1,0 +1,204 @@
+name: One-shot mutation engine comparison
+
+on:
+  push:
+    branches:
+      - qualification/gremlins-migration-20261210
+    paths:
+      - .github/workflows/gremlins-migration-qualification.yml
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    if: github.repository == 'edithatogo/voiage' && github.ref == 'refs/heads/qualification/gremlins-migration-20261210'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        cohort: [critical, broad]
+    steps:
+      - uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
+        with:
+          version: "0.13.6"
+          enable-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.15.2"
+      - name: Install existing locked toolchains in a disposable environment
+        shell: bash
+        env:
+          COHORT: ${{ matrix.cohort }}
+          UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/mutation-venv
+          UV_CACHE_DIR: ${{ runner.temp }}/mutation-uv
+        run: |
+          set -euo pipefail
+          # The broad cohort exercises the real installed package; the existing
+          # critical sandbox needs only the two pure-Python production modules.
+          if [[ "$COHORT" == critical ]]; then
+            uv sync --frozen --no-install-project --extra ci --extra dev --extra test-acceleration --group producer-tests
+          else
+            uv sync --frozen --extra ci --extra dev --extra test-acceleration --group producer-tests
+          fi
+          uv pip check --python "$UV_PROJECT_ENVIRONMENT/bin/python"
+          "$UV_PROJECT_ENVIRONMENT/bin/python" -c 'import importlib.metadata as m, sys; assert sys.version_info[:3] == (3,15,2); assert m.version("pytest-gremlins") == "1.15.0"; assert m.version("mutmut") == "3.8.1"; print("TOOLS", [(k,m.version(k)) for k in ("pytest","pytest-gremlins","mutmut","coverage")])'
+          git rev-parse HEAD
+          sha256sum uv.lock pyproject.toml scripts/run_critical_mutation_lane.py \
+            voiage/contracts/capabilities.py voiage/contracts/digests.py \
+            voiage/contracts/critical_invariants.py voiage/assurance_policy.py \
+            tests/test_analysis_contracts.py tests/test_calculation_kernel.py \
+            tests/test_critical_invariants.py tests/test_mutation_score.py tests/test_assurance_policy.py
+      - name: Compare engines with fixed targets and ordinary unfiltered baseline
+        shell: bash
+        env:
+          COHORT: ${{ matrix.cohort }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir "$RUNNER_TEMP/mutation-home" "$RUNNER_TEMP/mutation-evidence"
+          cat > "$RUNNER_TEMP/compare.py" <<'PY'
+          import ast
+          from collections import Counter
+          import json
+          from pathlib import Path
+          import shutil
+          import subprocess
+          import sys
+          import time
+
+          repo = Path(sys.argv[1])
+          output = Path(sys.argv[2])
+          cohort = sys.argv[3]
+          if cohort == "critical":
+              targets = ["voiage/assurance_policy.py", "voiage/contracts/critical_invariants.py"]
+              tests = ["tests/test_assurance_policy.py", "tests/test_critical_invariants.py"]
+              # Reuse the exact literal configuration from the existing strict
+              # runner without importing the package or executing a new entrypoint.
+              module = ast.parse((repo / "scripts/run_critical_mutation_lane.py").read_text())
+              configs = [
+                  ast.literal_eval(node.value) for node in module.body
+                  if isinstance(node, ast.Assign)
+                  and any(isinstance(t, ast.Name) and t.id == "CRITICAL_MUTMUT_CONFIG" for t in node.targets)
+              ]
+              if len(configs) != 1 or not isinstance(configs[0], str):
+                  raise ValueError("critical configuration unavailable")
+              root = output.parent / "critical-fixture"
+              root.mkdir()
+              for name in targets + tests:
+                  dst = root / name
+                  dst.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(repo / name, dst)
+              for name in ("voiage/__init__.py", "voiage/contracts/__init__.py"):
+                  (root / name).write_text("")
+              (root / "pyproject.toml").write_text(configs[0])
+          elif cohort == "broad":
+              root = repo
+              targets = ["voiage/contracts/capabilities.py", "voiage/contracts/digests.py"]
+              tests = ["tests/test_analysis_contracts.py", "tests/test_calculation_kernel.py",
+                       "tests/test_critical_invariants.py", "tests/test_mutation_score.py"]
+          else:
+              raise ValueError("unexpected cohort")
+
+          import hashlib
+          import importlib.metadata as metadata
+          import os
+          env = dict(os.environ, PYTHONPATH=str(root))
+          # Both engines see the same locked dependencies and synthetic test scope.
+          # No selection, coverage filtering, cloud cache or repository credentials.
+          env.pop("PYTEST_ADDOPTS", None)
+          env.pop("PYTEST_PLUGINS", None)
+          records = {}
+          def run(label, args, limit=480):
+              start = time.monotonic()
+              log = output / (label + ".log")
+              try:
+                  with log.open("w", encoding="utf-8") as handle:
+                      p = subprocess.run([sys.executable, "-m", *args], cwd=root,
+                                         env=env, stdout=handle, stderr=subprocess.STDOUT,
+                                         check=False, timeout=limit)
+                  code = p.returncode
+              except subprocess.TimeoutExpired:
+                  code = 124
+              records[label] = {"exit": code, "seconds": round(time.monotonic()-start, 3)}
+              print("OBSERVATION", label, json.dumps(records[label]), flush=True)
+              print(log.read_text(errors="replace")[-3000:], flush=True)
+              return code
+
+          manifest = {
+              "cohort": cohort, "acceptance": False,
+              "versions": {name: metadata.version(name) for name in
+                           ("pytest", "pytest-gremlins", "mutmut", "coverage")},
+              "sources": {name: hashlib.sha256((root/name).read_bytes()).hexdigest() for name in targets},
+              "tests": {name: hashlib.sha256((root/name).read_bytes()).hexdigest() for name in tests},
+              "config_sha256": hashlib.sha256((root/"pyproject.toml").read_bytes()).hexdigest(),
+              "runs": records,
+          }
+          try:
+              if run("ordinary", ["pytest", *tests, "-q", "--no-cov"], 180):
+                  raise ValueError("unmodified test cohort did not pass")
+              # Native existing Mutmut config and complete outcome export.
+              if run("mutmut", ["mutmut", "run"]):
+                  print("MUTMUT_NONPASSING", flush=True)
+              if run("mutmut_export", ["mutmut", "export-cicd-stats"], 60) == 0:
+                  shutil.copy2(root/"mutants/mutmut-cicd-stats.json", output/"mutmut-stats.json")
+              run("mutmut_universe", ["mutmut", "results", "--all", "true"], 60)
+
+              # No coverage-guided test selection: the full declared test cohort
+              # is the independent comparator for each generated gremlin.
+              report_path = root/"coverage/gremlins/gremlins.json"
+              report_path.unlink(missing_ok=True)
+              run("gremlins", ["pytest", *tests, "-q", "--no-cov", "--gremlins",
+                               "--gremlin-targets=" + ",".join(targets),
+                               "--gremlin-no-coverage-filter", "--gremlin-report=json",
+                               "--gremlin-workers=2", "--gremlin-mutant-timeout=10",
+                               "--gremlin-coverage-timeout=60", "--strict-pardons", "--max-pardons=0"])
+              if report_path.is_file():
+                  shutil.copy2(report_path, output/"gremlins.json")
+                  report = json.loads(report_path.read_text())
+                  rows = report["results"]
+                  statuses = {"zapped", "survived", "error", "timeout", "pardoned"}
+                  expected = {(root/name).resolve() for name in targets}
+                  ids = [row["gremlin_id"] for row in rows]
+                  counts = Counter(row["status"] for row in rows)
+                  if (not rows or len(set(ids)) != len(ids) or not set(counts) <= statuses
+                      or {Path(name).resolve() for name in report["files"]} != expected
+                      or {Path(row["file_path"]).resolve() for row in rows} != expected
+                      or report["summary"]["total"] != len(rows)
+                      or any(report["summary"][status] != counts[status] for status in statuses)
+                      or report.get("skipped_files") or report.get("timeout_warning")):
+                      raise ValueError("incomplete Gremlins inventory or verdicts")
+                  manifest["gremlins_verdicts"] = dict(counts)
+                  manifest["gremlins_mutants"] = len(rows)
+                  print("GREMLINS_RAW_VERDICTS", json.dumps(dict(counts), sort_keys=True), flush=True)
+              else:
+                  print("GREMLINS_REPORT_MISSING", flush=True)
+              if (output/"mutmut-stats.json").is_file():
+                  manifest["mutmut_stats"] = json.loads((output/"mutmut-stats.json").read_text())
+                  print("MUTMUT_RAW_VERDICTS", json.dumps(manifest["mutmut_stats"], sort_keys=True), flush=True)
+              if any(record["exit"] for record in records.values()) or "gremlins_verdicts" not in manifest or "mutmut_stats" not in manifest:
+                  raise ValueError("comparison incomplete; retain adverse observations")
+          finally:
+              (output/"manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True))
+          PY
+          sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" -- \
+            env -i PATH="$RUNNER_TEMP/mutation-venv/bin:/usr/bin:/bin" \
+            HOME="$RUNNER_TEMP/mutation-home" LANG=C.UTF-8 CI=true \
+            OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+            "$RUNNER_TEMP/mutation-venv/bin/python" -B "$RUNNER_TEMP/compare.py" \
+            "$GITHUB_WORKSPACE" "$RUNNER_TEMP/mutation-evidence" "$COHORT"
+      - name: Retain public synthetic comparison
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: mutation-comparison-${{ matrix.cohort }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mutation-evidence/
+          if-no-files-found: warn
+          retention-days: 14
