@@ -308,7 +308,9 @@ def test_selection_reports_complete_ordered_failure_reasons() -> None:
     )
     with pytest.raises(UnsupportedCapabilityError) as empty:
         select_backend([], requirements)
-    assert str(empty.value) == "No backend satisfies kernel requirements (no candidates)"
+    assert (
+        str(empty.value) == "No backend satisfies kernel requirements (no candidates)"
+    )
 
 
 def test_array_digest_is_layout_invariant_but_binds_dtype_shape_and_values() -> None:
