@@ -18,3 +18,15 @@ Existing test, platform, coverage, security and source-identity contracts remain
 This is a bounded follow-up to the completed G04 measurement work in
 `agent_safe_engineering_20260907`; it does not change that historical evidence
 or reopen the deferred HPC programme.
+
+
+## 10 December — local selector correctness
+
+See [bounded local feedback](../../../../docs/release/test-acceleration-profiles.md)
+and #1028. Separate cache invalidation from empty-run identity: Python edits
+may still trigger selective testing, but empty success requires an exact
+completed source/database witness. Eight red and ten green synthetic cases
+on Python 3.13.5 / pytest 9.0.2; pinned runtime and hosted protection remain
+separate. Reuse the already locked Gremlins experiment before any proposed
+Mutmut replacement; no required gate or dependency change. References:
+central repository-standards #19 and merged #402.

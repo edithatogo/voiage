@@ -25,9 +25,17 @@ signature includes the checkout path, interpreter, installed distributions,
 selected paths, tracked and unignored file inventory, and non-Python file
 contents. Dependency, configuration, fixture, native-source and test-inventory
 changes rebuild the baseline. Testmon tracks edits to existing Python code.
-Failed or interrupted runs invalidate the completed-run signature. Exit code 5
-is accepted only for an empty selection against an unchanged successful
-baseline. A cold empty collection remains an error.
+Failed or interrupted runs invalidate the completed-run signature. Python
+edits do not force full re-collection merely to compute the invalidation
+fingerprint. A separate completed witness binds the tracked/unignored Python
+file bytes and the nonempty local database to that fingerprint. Exit zero or
+five with no tests is an unchanged local no-op only if that witness matches
+at invocation; missing, changed or journal-bearing databases cannot supply
+it. The witness is removed before execution and regenerated only after
+successful nonempty feedback or an unchanged no-op. A changed-source or
+cold empty run is an error, even if the plugin exits zero. These checks assume
+a stable local checkout during each invocation; they do not make a selective
+run a correctness or integration result.
 
 Run ordinary tests after changes involving runtime-generated code, subprocess
 behavior, dynamic imports, environment-dependent behavior or external state.
@@ -106,3 +114,28 @@ trace arcs differed, so only the reportable totals are equivalent. Sysmon took
 to promote it. Gremlins initially exposed a dynamic-context incompatibility;
 explicit ctrace removed that warning and exposed missing candidate/baseline
 zero-denominator assertions, now covered by an additional regression.
+
+
+## December 2026 assurance follow-up
+
+The central [language-maintenance standard](https://github.com/edithatogo/repository-standards/blob/124cd50b74fc455a293f3070f4bb3ffdee4dd52c/docs/language-maintenance-assurance.md)
+retains observed Testmon empty-success failures on resource and subprocess
+changes, the static selector comparison, and the independent full-suite
+requirement. Reuse the existing local profile rather than install another
+selector. The ten new synthetic cases distinguish a genuine unchanged no-op
+from changed Python bytes, changed or missing database bytes and an unexpected
+journal, with both exit zero and exit five. On Python 3.13.5 / pytest 9.0.2,
+the old exact script (blob `ab20a75f459731fbc6b59a33975a19ee67d65395`)
+failed eight cases; the corrected script and same tests passed all ten.
+This is isolated wrapper evidence, not Python 3.15.2 or installed Voiage
+runtime qualification. Retain the current required tox and Mutmut gates.
+
+The maintainer prefers pytest-gremlins for future Python mutation work.
+The already locked `test-acceleration` extra and existing Gremlins policy
+experiment are the migration starting point. Before replacing the broad
+and critical Mutmut gates, compare exact target bytes, admitted operators,
+test inventories, per-mutant outcomes, independent negative controls and
+wall/runner time against the existing baseline. Keep all survivors,
+instrumentation errors, timeouts and exclusions visible. Do not compare
+unmatched mutation percentages or remove the historical baseline. No
+dependency or required-check change follows from this local wrapper fix.
