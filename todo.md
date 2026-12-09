@@ -26,6 +26,10 @@ This document lists the actionable tasks for `voiage` development. Agents should
 - [~] Record comparable hosted queue and execution timings for the merged
   [CI efficiency changes](conductor/tracks/agent_safe_engineering_20260907/ci-efficiency-20261115/index.md).
   PR #1332 passed its local and hosted gates; an end-to-end speedup is not yet claimed.
+  Qualify the local Testmon empty-result witness correction and compare the
+  existing Gremlins experiment with the required Mutmut cohorts before
+  proposing a migration; see [local feedback](docs/release/test-acceleration-profiles.md).
+  No required test selection or mutation gate change.
 
 Current priority: [24 November reconciliation](conductor/reconciliation-20261124.md).
 Further HPC work is deferred to the [roadmap](roadmap.md#deferred-hpc-qualification).
