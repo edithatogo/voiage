@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+
 import numpy as np
 from pydantic import ValidationError
 import pytest
@@ -13,9 +15,11 @@ from voiage.contracts.capabilities import (
     BackendCapabilities,
     Capability,
     CapabilityBackend,
+    KernelRequirements,
     UnsupportedCapabilityError,
     select_backend,
 )
+from voiage.contracts.digests import array_digest
 from voiage.contracts.kernel import EvpiKernel, dispatch_calculation, run_evpi
 from voiage.main_backends import get_backend
 
@@ -240,3 +244,85 @@ def test_declared_normalized_digest_does_not_mask_calculation_input_identity() -
         if item.code == "normalized_input_provenance"
     )
     assert "declared" in warning.message.lower()
+
+
+def test_backend_descriptor_json_preserves_sorted_capability_sets() -> None:
+    capabilities = BackendCapabilities(
+        backend_name="synthetic",
+        backend_version="1",
+        method_families=frozenset({"evppi", "evpi"}),
+        dtypes=frozenset({"float64", "float32"}),
+        devices=frozenset({"cuda", "cpu"}),
+        features=frozenset({Capability.JIT, Capability.DETERMINISTIC}),
+    )
+    serialized = capabilities.model_dump(mode="json")
+    assert serialized["method_families"] == ["evpi", "evppi"]
+    assert serialized["dtypes"] == ["float32", "float64"]
+    assert serialized["devices"] == ["cpu", "cuda"]
+    assert serialized["features"] == ["deterministic", "jit"]
+    assert BackendCapabilities.model_validate_json(capabilities.model_dump_json()) == (
+        capabilities
+    )
+
+
+def test_kernel_requirements_json_preserves_sorted_required_features() -> None:
+    requirements = KernelRequirements(
+        method_family="evpi",
+        dtype="float64",
+        required_features=frozenset({Capability.JIT, Capability.DETERMINISTIC}),
+    )
+    assert requirements.model_dump(mode="json")["required_features"] == [
+        "deterministic",
+        "jit",
+    ]
+    assert KernelRequirements.model_validate_json(requirements.model_dump_json()) == (
+        requirements
+    )
+
+
+def test_selection_returns_first_capable_backend_in_preference_order() -> None:
+    first, second = _JitBackend(), _JitBackend()
+    requirements = KernelRequirements(
+        method_family="evpi",
+        dtype="float64",
+        required_features=frozenset({Capability.JIT}),
+    )
+    assert select_backend([_UnsupportedBackend(), first, second], requirements) is first
+    assert select_backend([second, first], requirements) is second
+
+
+def test_selection_reports_complete_ordered_failure_reasons() -> None:
+    requirements = KernelRequirements(
+        method_family="evpi",
+        dtype="float64",
+        device="cpu",
+        required_features=frozenset({Capability.JIT}),
+    )
+    with pytest.raises(UnsupportedCapabilityError) as error:
+        select_backend(
+            [_UnsupportedBackend(), _UnvalidatedEmptyDeviceBackend()], requirements
+        )
+    assert str(error.value) == (
+        "No backend satisfies kernel requirements (limited: dtype:float64, "
+        "capability:jit; empty-device: device:unavailable, device:cpu, capability:jit)"
+    )
+    with pytest.raises(UnsupportedCapabilityError) as empty:
+        select_backend([], requirements)
+    assert (
+        str(empty.value) == "No backend satisfies kernel requirements (no candidates)"
+    )
+
+
+def test_array_digest_is_layout_invariant_but_binds_dtype_shape_and_values() -> None:
+    values = np.array([[1, 2], [3, 4]], dtype="<i2")
+    noncontiguous = np.array([[1, 99, 2, 99], [3, 99, 4, 99]], dtype="<i2")[:, ::2]
+    assert not noncontiguous.flags.c_contiguous
+    expected = hashlib.sha256(
+        b'{"dtype":"<i2","shape":[2,2]}\0\x01\x00\x02\x00\x03\x00\x04\x00'
+    ).hexdigest()
+    assert array_digest(values) == expected
+    assert array_digest(np.asfortranarray(values)) == expected
+    assert array_digest(noncontiguous) == expected
+    assert array_digest(values.astype("<i4")) != expected
+    assert array_digest(values.reshape(1, 4)) != expected
+    assert array_digest(values + 1) != expected
