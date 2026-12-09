@@ -1,4 +1,4 @@
-name: One-shot mutation engine comparison
+name: One-shot mutation follow-up and coverage guidance
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
       - qualification/gremlins-migration-20261210
     paths:
       - .github/workflows/gremlins-migration-qualification.yml
+      - tests/test_calculation_kernel.py
 
 permissions:
   contents: read
@@ -112,7 +113,8 @@ jobs:
           import os
           env = dict(os.environ, PYTHONPATH=str(root))
           # Both engines see the same locked dependencies and synthetic test scope.
-          # No selection, coverage filtering, cloud cache or repository credentials.
+          # Mutmut and unfiltered Gremlins provide comparison evidence;
+          # a separate guided run uses only native Gremlins coverage selection.
           env.pop("PYTEST_ADDOPTS", None)
           env.pop("PYTEST_PLUGINS", None)
           records = {}
@@ -149,7 +151,26 @@ jobs:
                   print("MUTMUT_NONPASSING", flush=True)
               if run("mutmut_export", ["mutmut", "export-cicd-stats"], 60) == 0:
                   shutil.copy2(root/"mutants/mutmut-cicd-stats.json", output/"mutmut-stats.json")
-              run("mutmut_universe", ["mutmut", "results", "--all", "true"], 60)
+              if run("mutmut_universe", ["mutmut", "results", "--all", "true"], 60) == 0:
+                  import re
+                  universe = (output/"mutmut_universe.log").read_text()
+                  ids = re.findall(r"^\s*([\w.]+__mutmut_\d+): (?:killed|survived|no tests|suspicious|timeout|segfault|skipped)\s*$", universe, flags=re.M)
+                  expected_total = json.loads((output/"mutmut-stats.json").read_text())["total"]
+                  if len(ids) != expected_total or len(set(ids)) != expected_total or not 0 < expected_total <= 120:
+                      raise ValueError("incomplete or unexpected Mutmut universe")
+                  # Native show gives the actual changed expression. Do not infer
+                  # semantic operator equivalence from engine-specific identifiers.
+                  patches = {}
+                  for identifier in ids:
+                      show = subprocess.run([sys.executable, "-m", "mutmut", "show", identifier],
+                                            cwd=root, env=env, capture_output=True,
+                                            text=True, check=False, timeout=15)
+                      if show.returncode != 0 or not show.stdout.strip():
+                          raise ValueError("native mutant diff unavailable")
+                      patches[identifier] = show.stdout
+                  (output/"mutmut-diffs.json").write_text(json.dumps(patches, indent=2, sort_keys=True))
+                  manifest["native_mutmut_diffs"] = len(patches)
+                  print("MUTMUT_DIFFS", len(patches), flush=True)
 
               # No coverage-guided test selection: the full declared test cohort
               # is the independent comparator for each generated gremlin.
@@ -178,12 +199,62 @@ jobs:
                   manifest["gremlins_verdicts"] = dict(counts)
                   manifest["gremlins_mutants"] = len(rows)
                   print("GREMLINS_RAW_VERDICTS", json.dumps(dict(counts), sort_keys=True), flush=True)
+                  baseline_rows = {row["gremlin_id"]: row for row in rows}
+                  for row in rows:
+                      print("GREMLIN_IDENTITY", json.dumps({
+                          "id": row["gremlin_id"], "operator": row["operator"],
+                          "description": row["description"], "line": row["line_number"],
+                          "status": row["status"],
+                      }, sort_keys=True), flush=True)
+                  report_path.unlink()
+                  # Same inventory, workers and timeouts, with the plugin's
+                  # default native coverage guidance enabled.
+                  run("gremlins_guided", ["pytest", *tests, "-q", "--no-cov", "--gremlins",
+                                          "--gremlin-targets=" + ",".join(targets),
+                                          "--gremlin-report=json", "--gremlin-workers=2",
+                                          "--gremlin-mutant-timeout=10",
+                                          "--gremlin-coverage-timeout=60",
+                                          "--strict-pardons", "--max-pardons=0"])
+                  if not report_path.is_file():
+                      raise ValueError("missing guided report")
+                  shutil.copy2(report_path, output/"gremlins-guided.json")
+                  guided = json.loads(report_path.read_text())
+                  guided_rows = {row["gremlin_id"]: row for row in guided["results"]}
+                  guided_counts = Counter(row["status"] for row in guided["results"])
+                  if (len(guided_rows) != len(guided["results"])
+                      or set(guided_rows) != set(baseline_rows)
+                      or guided.get("skipped_files") or guided.get("timeout_warning")
+                      or {Path(name).resolve() for name in guided["files"]} != expected
+                      or guided["summary"]["total"] != len(guided_rows)
+                      or not set(guided_counts) <= statuses
+                      or any(guided["summary"][status] != guided_counts[status] for status in statuses)
+                      or any(any(before[key] != guided_rows[identity][key] for key in
+                                 ("file_path", "line_number", "operator", "description"))
+                             for identity, before in baseline_rows.items())):
+                      raise ValueError("guided and unfiltered mutant identities differ")
+                  changed = [{"id": identity, "unfiltered": before["status"],
+                              "guided": guided_rows[identity]["status"]}
+                             for identity, before in baseline_rows.items()
+                             if before["status"] != guided_rows[identity]["status"]]
+                  manifest["guided_verdicts"] = dict(guided_counts)
+                  manifest["verdict_differences"] = changed
+                  manifest["unfiltered_selected_test_obligations"] = sum(
+                      len(row["selected_tests"]) for row in baseline_rows.values())
+                  manifest["guided_selected_test_obligations"] = sum(
+                      len(row["selected_tests"]) for row in guided_rows.values())
+                  print("GUIDANCE_COMPARISON", json.dumps({
+                      "mutants": len(guided_rows), "guided_verdicts": dict(guided_counts),
+                      "differences": changed,
+                      "unfiltered_selected_test_obligations": manifest["unfiltered_selected_test_obligations"],
+                      "guided_selected_test_obligations": manifest["guided_selected_test_obligations"],
+                      "acceptance": False,
+                  }, sort_keys=True), flush=True)
               else:
                   print("GREMLINS_REPORT_MISSING", flush=True)
               if (output/"mutmut-stats.json").is_file():
                   manifest["mutmut_stats"] = json.loads((output/"mutmut-stats.json").read_text())
                   print("MUTMUT_RAW_VERDICTS", json.dumps(manifest["mutmut_stats"], sort_keys=True), flush=True)
-              if any(record["exit"] for record in records.values()) or "gremlins_verdicts" not in manifest or "mutmut_stats" not in manifest:
+              if any(record["exit"] for record in records.values()) or "guided_verdicts" not in manifest or "mutmut_stats" not in manifest or "native_mutmut_diffs" not in manifest:
                   raise ValueError("comparison incomplete; retain adverse observations")
           finally:
               (output/"manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True))
