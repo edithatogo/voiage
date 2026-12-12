@@ -518,6 +518,15 @@ to Conductor track `research_software_registry_readiness_20260721`. The
 synthetic health example now reports simulation uncertainty, prespecified
 study-value sensitivity scenarios, and machine-readable numerical results.
 
+For future template reuse, the consolidated successor is
+[repository-standards/publishing/arxiv](https://github.com/edithatogo/repository-standards/tree/539f273e84cc5c336caedb31be4915b2ab04c06b/publishing/arxiv).
+This immutable candidate awaits central main reception in
+[repository-standards #437](https://github.com/edithatogo/repository-standards/pull/437).
+Its source manifest retains the final donor revision
+`0334455cd2f930d995b62ebe96d0a6d79dc67bd6` and the component's licence scope.
+Voiage retains the manuscript build and venue gates described here; adopting
+additional component features requires Voiage's own qualification.
+
 The authenticated arXiv account was rechecked on 26 July 2026. Submission
 `7861466` is no longer present in the active-submission table. Replacement
 submission `7870358` exists only as an incomplete start-stage draft expiring
