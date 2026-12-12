@@ -1,5 +1,8 @@
 # Changelog
 
+- Record the consolidated successor of the historical arXiv template
+  architecture, with its immutable source record and receiving gates.
+
 - Preserve sequential VOI regression checks for input boundaries, sample
   counts and multi-step discounting.
 

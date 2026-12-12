@@ -23,6 +23,12 @@ This document lists the actionable tasks for `voiage` development. Agents should
   configured stability and current-revision gates for future updates.
   Renovate's retained native-manifest discovery repair is merged in PR #1331.
 
+- [~] Receive the consolidated arXiv architecture reference in `roadmap.md`
+  after [repository-standards #437](https://github.com/edithatogo/repository-standards/pull/437)
+  reaches main and this documentation change passes Voiage's required gates.
+  Retain the original architecture provenance and the existing manuscript
+  build, authorship and venue requirements.
+
 - [~] Record comparable hosted queue and execution timings for the merged
   [CI efficiency changes](conductor/tracks/agent_safe_engineering_20260907/ci-efficiency-20261115/index.md).
   PR #1332 passed its local and hosted gates; an end-to-end speedup is not yet claimed.
