@@ -23,6 +23,19 @@ This document lists the actionable tasks for `voiage` development. Agents should
   configured stability and current-revision gates for future updates.
   Renovate's retained native-manifest discovery repair is merged in PR #1331.
 
+- [~] Receive the consolidated arXiv architecture reference in `roadmap.md`
+  after this documentation change passes Voiage's required gates. Central
+  [repository-standards #437](https://github.com/edithatogo/repository-standards/pull/437)
+  is received on main at `c8ca38b069c7388303863fdc2d80080303dca2f9`;
+  the final local tox gate and updated-head hosted checks remain pending.
+  The original PR head `d70b6882857392b89b1a283df3f2409b60cd83cf` has
+  [successful required hosted checks](https://github.com/edithatogo/voiage/actions/runs/48989049948),
+  observed on 15 December 2026. Those results do not qualify this continuation.
+  Documentation builds remain active; publishing the site requires a separate
+  manual run on `main` with `confirm=PUBLISH`, outside this maintenance task.
+  Retain the original architecture provenance and the existing manuscript
+  build, authorship and venue requirements.
+
 - [~] Record comparable hosted queue and execution timings for the merged
   [CI efficiency changes](conductor/tracks/agent_safe_engineering_20260907/ci-efficiency-20261115/index.md).
   PR #1332 passed its local and hosted gates; an end-to-end speedup is not yet claimed.
