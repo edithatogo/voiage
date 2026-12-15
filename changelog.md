@@ -1,7 +1,10 @@
 # Changelog
 
-- Record the consolidated successor of the historical arXiv template
-  architecture, with its immutable source record and receiving gates.
+- Bind the consolidated successor of the historical arXiv template
+  architecture to its received central revision; Voiage's own receiving gates
+  remain pending.
+- Require a confirmed manual run on main before publishing documentation
+  to GitHub Pages; retain the existing documentation builds and quality gates.
 
 - Preserve sequential VOI regression checks for input boundaries, sample
   counts and multi-step discounting.

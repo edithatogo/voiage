@@ -519,13 +519,18 @@ synthetic health example now reports simulation uncertainty, prespecified
 study-value sensitivity scenarios, and machine-readable numerical results.
 
 For future template reuse, the consolidated successor is
-[repository-standards/publishing/arxiv](https://github.com/edithatogo/repository-standards/tree/539f273e84cc5c336caedb31be4915b2ab04c06b/publishing/arxiv).
-This immutable candidate awaits central main reception in
-[repository-standards #437](https://github.com/edithatogo/repository-standards/pull/437).
+[repository-standards/publishing/arxiv](https://github.com/edithatogo/repository-standards/tree/c8ca38b069c7388303863fdc2d80080303dca2f9/publishing/arxiv).
+The central component was received on main through
+[repository-standards #437](https://github.com/edithatogo/repository-standards/pull/437)
+at `c8ca38b069c7388303863fdc2d80080303dca2f9`.
 Its source manifest retains the final donor revision
 `0334455cd2f930d995b62ebe96d0a6d79dc67bd6` and the component's licence scope.
 Voiage retains the manuscript build and venue gates described here; adopting
-additional component features requires Voiage's own qualification.
+additional component features requires Voiage's own qualification. This
+continuation still requires the final local and current-revision hosted gates.
+Documentation builds retain their existing triggers. Publishing the site requires
+a separate manual `Deploy Documentation` run on `main` with `confirm=PUBLISH`;
+this maintenance does not authorize that publication.
 
 The authenticated arXiv account was rechecked on 26 July 2026. Submission
 `7861466` is no longer present in the active-submission table. Replacement
