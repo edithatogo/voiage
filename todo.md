@@ -4,6 +4,11 @@ This document lists the actionable tasks for `voiage` development. Agents should
 
 ## To Do
 
+- [~] Qualify the corrected runner audit additions in PR #1409. The candidate
+  preserves Renovate-only updates and the TagBot process-telemetry exclusion,
+  with a consistent existing action pin. Local and exact-revision hosted
+  acceptance remain required before merge.
+
 - [~] Qualify the P0 Grype caller rollout on its hosted revision and first
   retained release asset. Local binding/projection rejection controls and the
   repository harness cover the implementation; they do not establish release
