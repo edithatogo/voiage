@@ -1,5 +1,9 @@
 # Changelog
 
+- Align additional runner audit jobs with the repository's approved action pin,
+  retain Renovate as the dependency update authority, and preserve the TagBot
+  credential protection boundary.
+
 - Preserve sequential VOI regression checks for input boundaries, sample
   counts and multi-step discounting.
 
