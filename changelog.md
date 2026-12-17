@@ -1,5 +1,8 @@
 # Changelog
 
+- Align the readability-tool checks with the maintained regex and Pyphen pins,
+  and enforce the reviewed Pyphen license choice for the two isolated tools.
+
 - Preserve sequential VOI regression checks for input boundaries, sample
   counts and multi-step discounting.
 
