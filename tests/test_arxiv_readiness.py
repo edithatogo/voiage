@@ -71,11 +71,11 @@ def test_arxiv_template_tools_are_pinned_and_registered() -> None:
         assert {
             "defusedxml==0.7.1",
             "cloudpickle==3.1.3",
-            "regex==2026.11.19",
+            "regex==2026.12.10",
             "setuptools==84.2.1",
         } <= exact_pins
-    assert "pyphen==0.18.1" in requirements
-    assert "pyphen==0.18.1" in (root / "requirements-joss.txt").read_text()
+    assert "pyphen==0.19.0" in requirements
+    assert "pyphen==0.19.0" in (root / "requirements-joss.txt").read_text()
     assert "edithatogo/sourceright.git" in modules
     assert "edithatogo/authentext.git" in modules
 
