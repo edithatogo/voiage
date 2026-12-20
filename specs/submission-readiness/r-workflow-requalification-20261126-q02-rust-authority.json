@@ -1,6 +1,6 @@
 {
   "state": "hosted_pending",
-  "workflow_sha256": "019263de02d26f9ff8fbb22a4fe2c652080359bcaa01db6621c8ca134407946e",
+  "workflow_sha256": "47271d9205f87921220fbeab8cddddb12d74614f017afa7d213277ff930a6334",
   "historical_receipt": "specs/submission-readiness/r-distribution-evidence-20260902.json",
   "reason": "Python 3.15.2, workflow security instrumentation, and Q02 Rust EVPI numerical-authority alignment require fresh hosted qualification.",
   "current_workflow_qualified": false,
