@@ -1,5 +1,7 @@
 # Changelog
 
+- Keep the documented Astro version aligned with the 7.5.1 site dependency.
+
 - Preserve sequential VOI regression checks for input boundaries, sample
   counts and multi-step discounting.
 

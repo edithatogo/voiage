@@ -21,6 +21,8 @@ This document lists the actionable tasks for `voiage` development. Agents should
 
 - [~] Maintain the documentation lockfiles after merged PR #1327, with the
   configured stability and current-revision gates for future updates.
+  PR #1444 also synchronizes the technology stack and docs-platform versions;
+  final local and hosted acceptance remains required.
   Renovate's retained native-manifest discovery repair is merged in PR #1331.
 
 - [~] Record comparable hosted queue and execution timings for the merged
