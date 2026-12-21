@@ -58,17 +58,17 @@ subject to the evaluated extra and committed lock, not a promotion claim.
 
 ## Documentation (Current)
 - **Astro**: 7.5.1 — Sole documentation build platform
-- **@astrojs/starlight**: 0.43.1 — Docs framework with built-in search,
+- **@astrojs/starlight**: 0.43.3 — Docs framework with built-in search,
   navigation and MDX support; replaces Sphinx
 - **astro-polyglot**: source-pinned 0.1.0 at commit `054d11e` — generates
   Starlight-native API documentation from language-native source extraction;
   npm publication remains an external gate
-- **starlight-links-validator**: 0.27.0 — build-time internal-link validation
+- **starlight-links-validator**: 0.27.2 — build-time internal-link validation
 - **starlight-llms-txt**: 0.12.0 — LLM-friendly text export
 - **Griffe**: >=1.14,<2 — Python API extraction for the initial polyglot lane
 - **Vale**: prose linting for Markdown
 - **Node.js**: >=22.23.4 for the pinned Astro release; CI resolves the current 22.x patch
-- **pnpm**: 10.34.9 site package manager and full-gate bootstrap
+- **pnpm**: 10.34.10 site package manager and full-gate bootstrap
 
 - **cbindgen**: optional header generation for a narrow Rust C ABI edge
 
