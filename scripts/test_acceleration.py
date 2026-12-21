@@ -60,6 +60,34 @@ def invalidate_cache(cache: Path, current: str) -> bool:
     return True
 
 
+def completed_witness(
+    root: Path, cache: Path, files: list[str], current: str
+) -> str | None:
+    """Bind empty-run eligibility to Python bytes and a complete local database."""
+    database = cache / "testmon"
+    if (
+        database.is_symlink()
+        or not database.is_file()
+        or not database.stat().st_size
+        or any(
+            (cache / ("testmon" + suffix)).exists()
+            for suffix in ("-wal", "-shm", "-journal")
+        )
+    ):
+        return None
+    digest = hashlib.sha256(current.encode())
+    for name in sorted(set(files)):
+        path = root / name
+        if path.suffix == ".py":
+            if path.is_symlink() or not path.is_file():
+                return None
+            with path.open("rb") as handle:
+                digest.update(hashlib.file_digest(handle, "sha256").digest())
+    with database.open("rb") as handle:
+        digest.update(hashlib.file_digest(handle, "sha256").digest())
+    return digest.hexdigest()
+
+
 def validate_targets(root: Path, targets: list[str]) -> list[str]:
     """Allow test paths, never arbitrary pytest options or node selections."""
     for target in targets:
@@ -121,6 +149,17 @@ def run_profile(root: Path, cache: Path, profile: str, targets: list[str]) -> in
     ).splitlines()
     current = fingerprint(root, files, targets, packages)
     reset = invalidate_cache(cache, current) if profile == "testmon" else False
+    witness_path = cache / "completed-witness"
+    previous_witness = (
+        completed_witness(root, cache, files, current)
+        if profile == "testmon" and not reset
+        else None
+    )
+    unchanged = (
+        previous_witness is not None
+        and witness_path.is_file()
+        and witness_path.read_text() == previous_witness
+    )
     env = os.environ.copy()
     for key in (
         "PYTEST_ADDOPTS",
@@ -137,6 +176,7 @@ def run_profile(root: Path, cache: Path, profile: str, targets: list[str]) -> in
         # Testmon switches dynamic contexts; sysmon cannot support that safely.
         env["COVERAGE_CORE"] = "ctrace"
         (cache / "fingerprint").unlink(missing_ok=True)
+        witness_path.unlink(missing_ok=True)
     env["TESTMON_DATAFILE"] = str(cache / "testmon")
     env["PYTHONPATH"] = str(root)
     junit = cache / f"{profile}.xml"
@@ -213,24 +253,30 @@ def run_profile(root: Path, cache: Path, profile: str, targets: list[str]) -> in
         for suite in ElementTree.parse(junit).getroot().iter("testsuite"):
             for key in counts:
                 counts[key] += int(suite.get(key, "0"))
-    # Exit 5 only means cached no-selection when testmon reused a successful
-    # baseline; never translate failed collection or an empty cold run to success.
+    # Empty success is an unchanged local no-op only, never evidence that
+    # changed source passed. Keep selection available after Python edits.
     cached_empty = (
         profile == "testmon"
-        and not reset
+        and unchanged
         and result.returncode in (0, 5)
-        and counts["tests"] == 0
-        and counts["errors"] == 0
+        and not any(counts.values())
+        and junit.exists()
     )
-    passed = junit.exists() and (
-        (result.returncode == 0 and counts["tests"] > 0) or cached_empty
+    passed = (
+        junit.exists()
+        and counts["failures"] == counts["errors"] == 0
+        and ((result.returncode == 0 and counts["tests"] > 0) or cached_empty)
     )
     collected = re.search(r"collected (\d+) items?", output)
-    if profile == "testmon":
-        if passed:
-            (cache / "fingerprint").write_text(current)
-        else:
-            (cache / "fingerprint").unlink(missing_ok=True)
+    if (
+        profile == "testmon"
+        and passed
+        and (cached_empty or counts["tests"] > counts["skipped"])
+    ):
+        (cache / "fingerprint").write_text(current)
+        witness = completed_witness(root, cache, files, current)
+        if witness is not None:
+            witness_path.write_text(witness)
     evidence = {
         "profile": profile,
         "command": command,

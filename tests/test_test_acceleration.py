@@ -168,11 +168,16 @@ def test_cached_empty_requires_successful_unchanged_baseline(
     signature = fingerprint(root, ["tests/test_a.py"], ["tests"], [])
     if existing_baseline:
         (cache / "fingerprint").write_text(signature)
+        (cache / "testmon").write_bytes(b"synthetic database")
+        witness = runner.completed_witness(root, cache, ["tests/test_a.py"], signature)
+        assert witness is not None
+        (cache / "completed-witness").write_text(witness)
 
     def execute(
         command: list[str], **kwargs: object
     ) -> subprocess.CompletedProcess[str]:
         assert not (cache / "fingerprint").exists()
+        assert not (cache / "completed-witness").exists()
         Path(command[command.index("--junitxml") + 1]).write_text(
             '<testsuites><testsuite tests="0" failures="0" errors="0" skipped="0"/></testsuites>'
         )
