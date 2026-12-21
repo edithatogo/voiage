@@ -10,7 +10,6 @@ on:
   schedule:
     - cron: '0 6 * * 1'  # Weekly on Monday
 
-
 # Cancel obsolete pull-request runs while preserving independent main, schedule, and manual runs.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
@@ -35,11 +34,6 @@ jobs:
         language: ['python']
 
     steps:
-    - name: Harden the runner (Audit all outbound calls)
-      uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
-      with:
-        egress-policy: audit
-
     - name: Checkout repository
       uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
       with:
