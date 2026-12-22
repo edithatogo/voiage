@@ -20,6 +20,27 @@ jobs:
     permissions:
       contents: read
     steps:
+      - name: Checkout the current license policy
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}
+
+      - name: Read the current dependency diff
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPENDENCY_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+          DEPENDENCY_HEAD: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}
+        run: |
+          gh api --paginate --slurp -H 'Accept: application/vnd.github+json' \
+            "repos/${GITHUB_REPOSITORY}/dependency-graph/compare/${DEPENDENCY_BASE}...${DEPENDENCY_HEAD}" \
+            > "$RUNNER_TEMP/voiage-dependency-changes.json"
+
+      - name: Check the reviewed Pyphen license choice
+        run: |
+          python -I scripts/check_review_only_licenses.py \
+            --dependency-changes "$RUNNER_TEMP/voiage-dependency-changes.json"
+
       - name: Review dependency changes
         uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294
         with:
@@ -27,3 +48,6 @@ jobs:
           vulnerability-check: true
           license-check: true
           deny-licenses: GPL-2.0, GPL-3.0, AGPL-1.0, AGPL-3.0
+          # The preceding gate checks the actual version, license and manifest.
+          # The action itself ignores PURL versions when applying this exclusion.
+          allow-dependencies-licenses: pkg:pypi/pyphen@0.19.0
