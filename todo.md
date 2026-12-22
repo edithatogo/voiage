@@ -765,6 +765,10 @@ as recorded in the active task above; earlier route decisions below are historic
 
 ## Done
 
+- [x] Prepare the PR #1452 readability pin repair and the version/manifest-bound
+  [Pyphen license choice](docs/reviews/dependencies/pyphen-0.19.0-license.md).
+  Current-head hosted checks and complete repository qualification remain required.
+
 - [x] Add deterministic structural EVPI and EVPPI regression coverage for
   learning all structures, empty selections and invalid inputs.
 
