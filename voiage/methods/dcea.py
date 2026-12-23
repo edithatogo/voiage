@@ -85,8 +85,24 @@ def _kolm_edeh(
     alpha: float,
 ) -> float:
     active = [(w, v) for w, v in zip(weights, values, strict=True) if w > 0.0]
+    mean_v = math.fsum(w * v for w, v in active)
     if alpha == 0.0:
-        return math.fsum(w * v for w, v in active)
+        return mean_v
+    devs = [v - mean_v for _, v in active]
+    max_abs_d = max(abs(d) for d in devs)
+    if max_abs_d == 0.0:
+        return mean_v
+    # Cumulant expansion around mean_v avoids catastrophic cancellation near alpha = 0.
+    if alpha * max_abs_d < 1e-4:
+        m2 = math.fsum(w * (d**2) for (w, _), d in zip(active, devs, strict=True))
+        m3 = math.fsum(w * (d**3) for (w, _), d in zip(active, devs, strict=True))
+        m4 = math.fsum(w * (d**4) for (w, _), d in zip(active, devs, strict=True))
+        return (
+            mean_v
+            - 0.5 * alpha * m2
+            + (alpha**2 / 6.0) * m3
+            - (alpha**3 / 24.0) * (m4 - 3.0 * m2 * m2)
+        )
     # Shift by minimum value among positive-weight groups so exp(-alpha * (v - v_min)) stays in (0, 1].
     v_min = min(v for _, v in active)
     shifted = math.fsum(w * math.exp(-alpha * (v - v_min)) for w, v in active)

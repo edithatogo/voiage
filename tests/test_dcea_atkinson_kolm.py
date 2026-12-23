@@ -74,6 +74,12 @@ def test_kolm_log_sum_exp_stability_large_alpha_and_zero_weight() -> None:
     assert math.isclose(zero_wt.baseline.kolm_edeh, 1000.0, rel_tol=1e-12)
     assert math.isclose(zero_wt.baseline.atkinson_edeh, 1000.0, rel_tol=1e-12)
 
+    near_zero = dcea_atkinson_kolm([2.0, 8.0], [4.0, 9.0], kolm_alpha=1e-12)
+    assert near_zero.baseline.kolm_edeh <= near_zero.baseline.mean_health
+    assert near_zero.baseline.kolm_inequality_index >= 0.0
+    tiny = dcea_atkinson_kolm([2.0, 8.0], [4.0, 9.0], kolm_alpha=1e-18)
+    assert math.isclose(tiny.baseline.kolm_edeh, 5.0, rel_tol=1e-12)
+
 
 def test_rejects_invalid_inputs() -> None:
     with pytest.raises(InputError):
