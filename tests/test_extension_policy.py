@@ -11,6 +11,8 @@ import sys
 ROOT = Path(__file__).parents[1]
 POST_V1_METHOD_MODULES = {
     "voiage/methods/_subgroups.py",
+    "voiage/methods/blocker_bounty.py",
+    "voiage/methods/dcea.py",
     "voiage/methods/estimation.py",
 }
 
