@@ -1,4 +1,4 @@
-"""Unit tests for Blocker-Bounty EVPPI / EVSI / ENBS gate ranking."""
+"""Unit tests for Blocker-Bounty cross-fitted EVPPI and heuristic study ranking."""
 
 from __future__ import annotations
 
@@ -27,10 +27,13 @@ def test_blocker_bounty_ranking_and_evppi_bounds() -> None:
                 "gate_small",
                 ("small",),
                 study_cost=1_000.0,
-                sample_variance_reduction=0.5,
+                expected_evppi_capture_fraction=0.5,
             ),
             EvidenceGateSpec(
-                "gate_big", ("big",), study_cost=1_000.0, sample_variance_reduction=0.8
+                "gate_big",
+                ("big",),
+                study_cost=1_000.0,
+                expected_evppi_capture_fraction=0.8,
             ),
         ],
         population=1_000.0,
@@ -38,24 +41,61 @@ def test_blocker_bounty_ranking_and_evppi_bounds() -> None:
         discount_rate=0.05,
     )
     assert res.top_blocker_gate_id == "gate_big"
+    assert (
+        res.value_estimation_method
+        == "cross_fitted_polynomial_ridge_evppi_with_capture_fraction_heuristic"
+    )
     for row in res.blocker_bounty_table:
         assert 0.0 <= row.evppi_per_decision <= res.evpi_per_decision + 1e-12
-        assert row.evsi_population <= row.evppi_population + 1e-12
-    assert res.blocker_bounty_table[0].positive_enbs is True
+        assert row.heuristic_study_value_population <= row.evppi_population + 1e-12
+    assert res.blocker_bounty_table[0].positive_heuristic_enbs is True
+
+
+def test_cross_fitting_resists_independent_noise_and_rejects_saturation() -> None:
+    rng = np.random.default_rng(7)
+    n = 200
+    noise = rng.normal(0.0, 1.0, size=n)
+    nb_matrix = np.column_stack([np.zeros(n), rng.normal(0.0, 5.0, size=n)])
+
+    res = blocker_bounty_evppi(
+        nb_matrix=nb_matrix,
+        strategy_names=["A", "B"],
+        parameter_samples={"noise": noise},
+        gate_definitions=[EvidenceGateSpec("g_noise", ("noise",), 0.0, 1.0)],
+        population=100.0,
+        time_horizon_years=1.0,
+        discount_rate=0.0,
+    )
+    # Cross-fitted EVPPI for an independent noise parameter stays near zero.
+    assert res.blocker_bounty_table[0].evppi_per_decision < 0.25 * res.evpi_per_decision
+
+    # Too many parameters for sample count must fail instead of overfitting.
+    many_params = {f"p{i}": rng.normal(size=20) for i in range(5)}
+    with pytest.raises(InputError):
+        blocker_bounty_evppi(
+            nb_matrix=nb_matrix[:20],
+            strategy_names=["A", "B"],
+            parameter_samples=many_params,
+            gate_definitions=[
+                EvidenceGateSpec("g_sat", tuple(many_params.keys()), 0.0, 1.0)
+            ],
+            population=100.0,
+            time_horizon_years=1.0,
+        )
 
 
 def test_single_strategy_zero_evpi_and_evppi() -> None:
-    nb = [[1.0]] * 12
+    nb = [[1.0]] * 20
     res = blocker_bounty_evppi(
         nb_matrix=nb,
         strategy_names=["only"],
-        parameter_samples={"x": [float(i) for i in range(12)]},
+        parameter_samples={"x": [float(i) for i in range(20)]},
         gate_definitions=[
             {
                 "gate_id": "g1",
                 "parameters": ["x"],
                 "study_cost": 100.0,
-                "sample_variance_reduction": 0.5,
+                "expected_evppi_capture_fraction": 0.5,
             }
         ],
         population=100.0,
@@ -68,8 +108,8 @@ def test_single_strategy_zero_evpi_and_evppi() -> None:
 
 
 def test_rejects_invalid_gate_and_matrix_inputs() -> None:
-    nb = [[1.0, 2.0]] * 10
-    params = {"x": [float(i) for i in range(10)]}
+    nb = [[1.0, 2.0]] * 20
+    params = {"x": [float(i) for i in range(20)]}
     with pytest.raises(InputError):
         blocker_bounty_evppi(
             nb_matrix=nb[:4],
@@ -85,6 +125,16 @@ def test_rejects_invalid_gate_and_matrix_inputs() -> None:
             strategy_names=["A", "B"],
             parameter_samples=params,
             gate_definitions=[{"gate_id": "g1", "parameters": ["missing"]}],
+            population=100.0,
+            time_horizon_years=5.0,
+        )
+    # Typed EvidenceGateSpec must validate non-finite study_cost just like mappings.
+    with pytest.raises(InputError):
+        blocker_bounty_evppi(
+            nb_matrix=nb,
+            strategy_names=["A", "B"],
+            parameter_samples=params,
+            gate_definitions=[EvidenceGateSpec("g_nan", ("x",), float("nan"), 0.5)],
             population=100.0,
             time_horizon_years=5.0,
         )

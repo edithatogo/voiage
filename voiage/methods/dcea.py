@@ -45,18 +45,38 @@ def _atkinson_edeh(
 ) -> float:
     if any(v <= 0.0 for v in values):
         raise_input_error("Atkinson EDEH requires strictly positive health outcomes.")
+    active = [(w, v) for w, v in zip(weights, values, strict=True) if w > 0.0]
     if epsilon == 0.0:
-        return math.fsum(w * v for w, v in zip(weights, values, strict=True))
-    if math.isclose(epsilon, 1.0, rel_tol=0.0, abs_tol=1e-12):
-        log_mean = math.fsum(
-            w * math.log(v) for w, v in zip(weights, values, strict=True)
+        return math.fsum(w * v for w, v in active)
+
+    log_values = [math.log(v) for _, v in active]
+    u_bar = math.fsum(w * lv for (w, _), lv in zip(active, log_values, strict=True))
+    devs = [lv - u_bar for lv in log_values]
+    s = 1.0 - epsilon
+    max_abs_d = max(abs(d) for d in devs)
+    if s == 0.0 or max_abs_d == 0.0:
+        return math.exp(u_bar)
+
+    # Cumulant expansion around u_bar avoids catastrophic cancellation near epsilon = 1.
+    if abs(s) * max_abs_d < 1e-4:
+        m2 = math.fsum(w * (d**2) for (w, _), d in zip(active, devs, strict=True))
+        m3 = math.fsum(w * (d**3) for (w, _), d in zip(active, devs, strict=True))
+        m4 = math.fsum(w * (d**4) for (w, _), d in zip(active, devs, strict=True))
+        log_edeh = (
+            u_bar
+            + 0.5 * s * m2
+            + (s**2 / 6.0) * m3
+            + (s**3 / 24.0) * (m4 - 3.0 * m2 * m2)
         )
-        return math.exp(log_mean)
-    exponent = 1.0 - epsilon
-    scaled = math.fsum(w * (v**exponent) for w, v in zip(weights, values, strict=True))
-    if scaled <= 0.0 or not math.isfinite(scaled):
+        return math.exp(log_edeh)
+
+    m = max(s * d for d in devs)
+    shifted = math.fsum(
+        w * math.exp(s * d - m) for (w, _), d in zip(active, devs, strict=True)
+    )
+    if shifted <= 0.0 or not math.isfinite(shifted):
         raise_input_error("Atkinson EDEH computation underflowed or became non-finite.")
-    return scaled ** (1.0 / exponent)
+    return math.exp(u_bar + (m + math.log(shifted)) / s)
 
 
 def _kolm_edeh(
@@ -64,13 +84,12 @@ def _kolm_edeh(
     weights: Sequence[float],
     alpha: float,
 ) -> float:
+    active = [(w, v) for w, v in zip(weights, values, strict=True) if w > 0.0]
     if alpha == 0.0:
-        return math.fsum(w * v for w, v in zip(weights, values, strict=True))
-    # Shift by minimum value so exp(-alpha * (v - v_min)) stays in (0, 1].
-    v_min = min(values)
-    shifted = math.fsum(
-        w * math.exp(-alpha * (v - v_min)) for w, v in zip(weights, values, strict=True)
-    )
+        return math.fsum(w * v for w, v in active)
+    # Shift by minimum value among positive-weight groups so exp(-alpha * (v - v_min)) stays in (0, 1].
+    v_min = min(v for _, v in active)
+    shifted = math.fsum(w * math.exp(-alpha * (v - v_min)) for w, v in active)
     if shifted <= 0.0 or not math.isfinite(shifted):
         raise_input_error("Kolm EDEH computation underflowed or became non-finite.")
     return v_min - math.log(shifted) / alpha

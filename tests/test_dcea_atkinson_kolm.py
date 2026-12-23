@@ -41,12 +41,38 @@ def test_atkinson_and_kolm_monotone_in_aversion() -> None:
     assert mid.equity_efficiency_quadrant_kolm == "win_win"
 
 
-def test_kolm_log_sum_exp_stability_large_alpha() -> None:
+def test_atkinson_stable_near_unit_aversion() -> None:
+    uniform = dcea_atkinson_kolm(
+        [10.0, 10.0],
+        [10.0, 10.0],
+        atkinson_epsilon=1.0 + 2e-12,
+    )
+    assert math.isclose(uniform.baseline.atkinson_edeh, 10.0, rel_tol=1e-12)
+    assert math.isclose(uniform.baseline.atkinson_inequality_index, 0.0, abs_tol=1e-12)
+
+    skewed = dcea_atkinson_kolm(
+        [2.0, 8.0],
+        [2.0, 8.0],
+        atkinson_epsilon=1.0 + 2e-12,
+    )
+    assert math.isclose(skewed.baseline.atkinson_edeh, 4.0, rel_tol=1e-9)
+
+
+def test_kolm_log_sum_exp_stability_large_alpha_and_zero_weight() -> None:
     res = dcea_atkinson_kolm([1.0, 100.0], [2.0, 100.0], kolm_alpha=50.0)
     assert math.isfinite(res.baseline.kolm_edeh)
     assert math.isclose(
         res.baseline.kolm_edeh, 1.0 + math.log(2.0) / 50.0, rel_tol=1e-9
     )
+
+    zero_wt = dcea_atkinson_kolm(
+        [1.0, 1000.0],
+        [1.0, 1000.0],
+        group_weights=[0.0, 1.0],
+        kolm_alpha=1.0,
+    )
+    assert math.isclose(zero_wt.baseline.kolm_edeh, 1000.0, rel_tol=1e-12)
+    assert math.isclose(zero_wt.baseline.atkinson_edeh, 1000.0, rel_tol=1e-12)
 
 
 def test_rejects_invalid_inputs() -> None:
