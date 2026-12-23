@@ -210,12 +210,14 @@
     "voiage/experimental/paired_draws.py",
     "voiage/innovate_binding.py",
     "voiage/methods/_subgroups.py",
+    "voiage/methods/blocker_bounty.py",
+    "voiage/methods/dcea.py",
     "voiage/methods/perspective_diagnostics.py",
     "voiage/methods/perspective_tensor.py",
     "voiage/sampling_harm_agent_assurance.py"
   ],
   "removals": [],
-  "current_python_runtime_modules": 188,
+  "current_python_runtime_modules": 190,
   "classification": "Explicit per-module dispositions; no numerical execution authority added.",
   "scope": "Python module membership only; no new API, ABI, scientific, release or publication audit is claimed.",
   "t12_addition": {
@@ -234,6 +236,8 @@
     "voiage/innovate_binding.py": "optional_extension: Innovate decision-binding adapter",
     "voiage/methods/_subgroups.py": "implementation: private shared subgroup validation and numeric binning",
     "voiage/sampling_harm_agent_assurance.py": "assurance: verification support only",
+    "voiage/methods/blocker_bounty.py": "experimental: cross-fitted EVPPI and heuristic study ranking",
+    "voiage/methods/dcea.py": "experimental: Atkinson and Kolm EDEH distributional cost-effectiveness",
     "voiage/methods/perspective_diagnostics.py": "experimental: perspective Monte Carlo diagnostics",
     "voiage/methods/perspective_tensor.py": "experimental: labelled net benefit tensors and frontiers"
   }
