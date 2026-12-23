@@ -74,8 +74,6 @@ def _atkinson_edeh(
     shifted = math.fsum(
         w * math.exp(s * d - m) for (w, _), d in zip(active, devs, strict=True)
     )
-    if shifted <= 0.0 or not math.isfinite(shifted):
-        raise_input_error("Atkinson EDEH computation underflowed or became non-finite.")
     return math.exp(u_bar + (m + math.log(shifted)) / s)
 
 
@@ -106,8 +104,6 @@ def _kolm_edeh(
     # Shift by minimum value among positive-weight groups so exp(-alpha * (v - v_min)) stays in (0, 1].
     v_min = min(v for _, v in active)
     shifted = math.fsum(w * math.exp(-alpha * (v - v_min)) for w, v in active)
-    if shifted <= 0.0 or not math.isfinite(shifted):
-        raise_input_error("Kolm EDEH computation underflowed or became non-finite.")
     return v_min - math.log(shifted) / alpha
 
 

@@ -96,6 +96,7 @@ def test_single_strategy_zero_evpi_and_evppi() -> None:
                 "parameters": ["x"],
                 "study_cost": 100.0,
                 "expected_evppi_capture_fraction": 0.5,
+                "note": "extra_metadata",
             }
         ],
         population=100.0,
@@ -116,6 +117,7 @@ def test_single_strategy_zero_evpi_and_evppi() -> None:
                 "parameters": ["x"],
                 "study_cost": 100.0,
                 "expected_evppi_capture_fraction": 0.5,
+                "note": "extra_metadata",
             }
         ],
         population=100.0,
