@@ -101,6 +101,37 @@ impl fmt::Display for SimulationOutcomeError {
 
 impl std::error::Error for SimulationOutcomeError {}
 
+/// Reconciliation failures against an independently retained decision inventory.
+///
+/// This error is separate from the existing profile error to preserve the
+/// original public profile validation API.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum SimulationOutcomeInventoryError {
+    /// The received profile failed its existing structural checks.
+    Profile(SimulationOutcomeError),
+    /// The independently supplied strategy order differs from the profile.
+    StrategyInventoryMismatch,
+    /// The expected draw inventory is empty, duplicated, or has an invalid weight.
+    InvalidExpectedInventory,
+    /// Entire draws are missing or unexpected, including mismatched namespaces.
+    DrawInventoryMismatch {
+        /// Independently expected identities absent from the received profile.
+        missing: Vec<DrawIdentity>,
+        /// Received identities absent from the independent inventory.
+        unexpected: Vec<DrawIdentity>,
+    },
+    /// A received draw's declared weight differs from the independently expected one.
+    DrawWeightMismatch(DrawIdentity),
+}
+
+impl fmt::Display for SimulationOutcomeInventoryError {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(formatter, "decision inventory reconciliation failed: {self:?}")
+    }
+}
+
+impl std::error::Error for SimulationOutcomeInventoryError {}
+
 /// Objective optimization direction declared by an outcome producer.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -668,6 +699,62 @@ impl ValidatedSimulationOutcomeProfile {
             draw_weights,
             parameter_samples,
         })
+    }
+
+    /// Validate a profile against an independently retained decision inventory.
+    ///
+    /// Supply the original ordered strategy IDs and namespaced draw identities
+    /// with their already-declared binary64 weights, not an inventory rebuilt
+    /// from the received outcomes. The caller must select one decision scope
+    /// (scenario, perspective, subgroup and any conditional replication handling)
+    /// and independently admit its producer, parameter lineage and draw status.
+    /// Zero-weight draws still belong to the inventory. No draw or strategy is
+    /// dropped, imputed, pooled or reweighted. Signed zero is canonicalized
+    /// consistently with the existing profile validation.
+    ///
+    /// # Errors
+    ///
+    /// Returns a reconciliation error for invalid profile data,
+    /// mismatched strategy order, empty or duplicate expected draw identities,
+    /// invalid expected weights, missing/surplus draws or changed prior weights.
+    pub fn validate_expected_panel(
+        input: &SimulationOutcomeProfileInput,
+        expected_strategy_ids: &[String],
+        expected_draws: &[(DrawIdentity, f64)],
+    ) -> Result<Self, SimulationOutcomeInventoryError> {
+        if input.strategy_ids != expected_strategy_ids {
+            return Err(SimulationOutcomeInventoryError::StrategyInventoryMismatch);
+        }
+        if expected_draws.is_empty() {
+            return Err(SimulationOutcomeInventoryError::InvalidExpectedInventory);
+        }
+        let mut expected = BTreeMap::new();
+        for (identity, weight) in expected_draws {
+            let normalized = normalize_nonnegative_finite(*weight)
+                .ok_or(SimulationOutcomeInventoryError::InvalidExpectedInventory)?;
+            if expected.insert(identity.clone(), normalized).is_some() {
+                return Err(SimulationOutcomeInventoryError::InvalidExpectedInventory);
+            }
+        }
+
+        let validated = Self::validate(input).map_err(SimulationOutcomeInventoryError::Profile)?;
+        let identities = validated.draw_identities();
+        let received: BTreeSet<_> = identities.iter().cloned().collect();
+        let declared: BTreeSet<_> = expected.keys().cloned().collect();
+        if declared != received {
+            return Err(SimulationOutcomeInventoryError::DrawInventoryMismatch {
+                missing: declared.difference(&received).cloned().collect(),
+                unexpected: received.difference(&declared).cloned().collect(),
+            });
+        }
+        for (identity, weight) in identities.iter().zip(validated.draw_weights()) {
+            if expected[identity].to_bits() != weight.to_bits() {
+                return Err(SimulationOutcomeInventoryError::DrawWeightMismatch(
+                    identity.clone(),
+                ));
+            }
+        }
+        Ok(validated)
     }
 
     /// Declared profile version string.
