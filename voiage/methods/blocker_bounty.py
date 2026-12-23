@@ -152,7 +152,9 @@ def _coerce_gate_spec(gate: EvidenceGateSpec | Mapping[str, Any]) -> EvidenceGat
     if isinstance(gate, EvidenceGateSpec):
         return gate
     if not isinstance(gate, Mapping):
-        raise_input_error("Each gate definition must be an EvidenceGateSpec or mapping.")
+        raise_input_error(
+            "Each gate definition must be an EvidenceGateSpec or mapping."
+        )
     gate_id = str(gate.get("gate_id", "")).strip()
     if not gate_id:
         raise_input_error("Each gate definition requires a non-empty `gate_id`.")
@@ -172,8 +174,20 @@ def _coerce_gate_spec(gate: EvidenceGateSpec | Mapping[str, Any]) -> EvidenceGat
         gate.get("sample_variance_reduction", 1.0),
         f"gate[{gate_id}].sample_variance_reduction",
     )
-    reserved = {"gate_id", "parameter", "parameters", "study_cost", "study_cost_aud", "sample_variance_reduction", "metadata"}
-    meta = dict(gate.get("metadata", {})) if isinstance(gate.get("metadata"), Mapping) else {}
+    reserved = {
+        "gate_id",
+        "parameter",
+        "parameters",
+        "study_cost",
+        "study_cost_aud",
+        "sample_variance_reduction",
+        "metadata",
+    }
+    meta = (
+        dict(gate.get("metadata", {}))
+        if isinstance(gate.get("metadata"), Mapping)
+        else {}
+    )
     for k, v in gate.items():
         if k not in reserved and k not in meta:
             meta[k] = v

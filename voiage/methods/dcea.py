@@ -53,9 +53,7 @@ def _atkinson_edeh(
         )
         return math.exp(log_mean)
     exponent = 1.0 - epsilon
-    scaled = math.fsum(
-        w * (v**exponent) for w, v in zip(weights, values, strict=True)
-    )
+    scaled = math.fsum(w * (v**exponent) for w, v in zip(weights, values, strict=True))
     if scaled <= 0.0 or not math.isfinite(scaled):
         raise_input_error("Atkinson EDEH computation underflowed or became non-finite.")
     return scaled ** (1.0 / exponent)
@@ -71,8 +69,7 @@ def _kolm_edeh(
     # Shift by minimum value so exp(-alpha * (v - v_min)) stays in (0, 1].
     v_min = min(values)
     shifted = math.fsum(
-        w * math.exp(-alpha * (v - v_min))
-        for w, v in zip(weights, values, strict=True)
+        w * math.exp(-alpha * (v - v_min)) for w, v in zip(weights, values, strict=True)
     )
     if shifted <= 0.0 or not math.isfinite(shifted):
         raise_input_error("Kolm EDEH computation underflowed or became non-finite.")

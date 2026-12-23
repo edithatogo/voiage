@@ -23,8 +23,15 @@ def test_blocker_bounty_ranking_and_evppi_bounds() -> None:
         strategy_names=["A", "B"],
         parameter_samples={"big": theta_big, "small": theta_small},
         gate_definitions=[
-            EvidenceGateSpec("gate_small", ("small",), study_cost=1_000.0, sample_variance_reduction=0.5),
-            EvidenceGateSpec("gate_big", ("big",), study_cost=1_000.0, sample_variance_reduction=0.8),
+            EvidenceGateSpec(
+                "gate_small",
+                ("small",),
+                study_cost=1_000.0,
+                sample_variance_reduction=0.5,
+            ),
+            EvidenceGateSpec(
+                "gate_big", ("big",), study_cost=1_000.0, sample_variance_reduction=0.8
+            ),
         ],
         population=1_000.0,
         time_horizon_years=5.0,
@@ -43,7 +50,14 @@ def test_single_strategy_zero_evpi_and_evppi() -> None:
         nb_matrix=nb,
         strategy_names=["only"],
         parameter_samples={"x": [float(i) for i in range(12)]},
-        gate_definitions=[{"gate_id": "g1", "parameters": ["x"], "study_cost": 100.0, "sample_variance_reduction": 0.5}],
+        gate_definitions=[
+            {
+                "gate_id": "g1",
+                "parameters": ["x"],
+                "study_cost": 100.0,
+                "sample_variance_reduction": 0.5,
+            }
+        ],
         population=100.0,
         time_horizon_years=3.0,
         discount_rate=0.0,
