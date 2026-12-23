@@ -118,7 +118,10 @@ fn rare_venomics_coherent_draws_preserve_parameters_and_evpi() {
         &expected,
     )
     .unwrap();
-    assert_eq!(validated.payoff_matrix(), &[vec![30.0, 40.0], vec![40.0, 20.0]]);
+    assert_eq!(
+        validated.payoff_matrix(),
+        &[vec![30.0, 40.0], vec![40.0, 20.0]]
+    );
     assert_eq!(
         validated.parameter_samples().unwrap().matrix(),
         &[vec![30.0], vec![60.0]]
