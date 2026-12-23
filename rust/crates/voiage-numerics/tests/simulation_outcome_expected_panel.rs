@@ -232,3 +232,75 @@ fn inconsistent_prior_or_namespace_and_duplicate_inventory_fail_closed() {
         Err(SimulationOutcomeInventoryError::DrawInventoryMismatch { .. })
     ));
 }
+
+#[test]
+fn independent_inventory_reports_exact_missing_and_surplus_keys() {
+    let mut input = rare_venomics();
+    let expected = inventory(RV, &[("draw-a", 1.0), ("draw-b", 1.0)]);
+    for row in &mut input.outcomes {
+        if row.draw_key == "draw-b" {
+            row.draw_key = "unplanned".into();
+        }
+    }
+    for row in input.parameter_samples.as_mut().unwrap() {
+        if row.draw_key == "draw-b" {
+            row.draw_key = "unplanned".into();
+        }
+    }
+    assert_eq!(
+        ValidatedSimulationOutcomeProfile::validate_expected_panel(
+            &input,
+            &strategies(),
+            &expected
+        ),
+        Err(SimulationOutcomeInventoryError::DrawInventoryMismatch {
+            missing: vec![DrawIdentity::new(RV, "draw-b").unwrap()],
+            unexpected: vec![DrawIdentity::new(RV, "unplanned").unwrap()],
+        })
+    );
+}
+
+#[test]
+fn invalid_inventory_and_existing_structural_errors_are_retained() {
+    let input = rare_venomics();
+    assert!(matches!(
+        ValidatedSimulationOutcomeProfile::validate_expected_panel(
+            &input,
+            &strategies(),
+            &[]
+        ),
+        Err(SimulationOutcomeInventoryError::InvalidExpectedInventory)
+    ));
+    for weight in [-1.0, f64::NAN, f64::INFINITY] {
+        let expected = inventory(RV, &[("draw-a", 1.0), ("draw-b", weight)]);
+        assert!(matches!(
+            ValidatedSimulationOutcomeProfile::validate_expected_panel(
+                &input,
+                &strategies(),
+                &expected
+            ),
+            Err(SimulationOutcomeInventoryError::InvalidExpectedInventory)
+        ));
+    }
+    let expected = inventory(RV, &[("draw-a", 1.0), ("draw-b", 1.0)]);
+    let mut wrong_order = strategies();
+    wrong_order.reverse();
+    assert!(matches!(
+        ValidatedSimulationOutcomeProfile::validate_expected_panel(
+            &input,
+            &wrong_order,
+            &expected
+        ),
+        Err(SimulationOutcomeInventoryError::StrategyInventoryMismatch)
+    ));
+    let mut incomplete = input;
+    incomplete.outcomes.pop();
+    assert!(matches!(
+        ValidatedSimulationOutcomeProfile::validate_expected_panel(
+            &incomplete,
+            &strategies(),
+            &expected
+        ),
+        Err(SimulationOutcomeInventoryError::Profile(_))
+    ));
+}
