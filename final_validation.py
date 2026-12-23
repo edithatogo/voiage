@@ -6,7 +6,7 @@ This script validates that all the enhancements made to the voiage repository
 are working correctly, including:
 - Security scanning with safety
 - Code quality with ruff
-- Type checking with mypy
+- Type checking with ty
 - Testing with pytest
 - Package imports
 - CLI functionality
@@ -85,10 +85,10 @@ def main():
     ):
         return 1
     
-    # 5. Test that mypy is available
+    # 5. Test that ty is available
     if not run_command(
-        "mypy --version",
-        "MyPy version check"
+        "ty --version",
+        "ty version check"
     ):
         return 1
     
