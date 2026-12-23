@@ -27,6 +27,12 @@ if TYPE_CHECKING:
         BeliefStateInformationResult,
         belief_state_information_value,
     )
+    from .blocker_bounty import (
+        BlockerBountyGateResult,
+        BlockerBountyResult,
+        EvidenceGateSpec,
+        blocker_bounty_evppi,
+    )
     from .calibration import voi_calibration
     from .capacity_budget_constrained import (
         CapacityBudgetConstrainedResult,
@@ -39,6 +45,11 @@ if TYPE_CHECKING:
     from .ceaf import CEAFResult, calculate_ceaf
     from .computational import ComputationalResult, value_of_computational_refinement
     from .data_quality import DataQualityResult, value_of_data_quality
+    from .dcea import (
+        AtkinsonKolmDCEAResult,
+        AtkinsonKolmStrategyMetrics,
+        dcea_atkinson_kolm,
+    )
     from .deterministic_sensitivity import (
         DeterministicSensitivityResult,
         DsaParameterSummary,
@@ -207,12 +218,14 @@ _MODULES = (
     "ambiguity_distribution_shift",
     "basic",
     "belief_state_information",
+    "blocker_bounty",
     "calibration",
     "capacity_budget_constrained",
     "causal_transportability",
     "ceaf",
     "computational",
     "data_quality",
+    "dcea",
     "distributional",
     "distributional_information",
     "dominance",
@@ -272,7 +285,12 @@ __all__ = [  # noqa: RUF022 - public export order is a compatibility contract
     "AIAssistedEvidenceTriageResult",
     "AdaptiveLearningBanditResult",
     "AmbiguityDistributionShiftResult",
+    "AtkinsonKolmDCEAResult",
+    "AtkinsonKolmStrategyMetrics",
     "BeliefStateInformationResult",
+    "BlockerBountyGateResult",
+    "BlockerBountyResult",
+    "EvidenceGateSpec",
     "CEAFResult",
     "CapacityBudgetConstrainedResult",
     "CausalTransportabilityResult",
@@ -327,6 +345,8 @@ __all__ = [  # noqa: RUF022 - public export order is a compatibility contract
     "ValueOfPerspectiveResult",
     "adaptive_evsi",
     "belief_state_information_value",
+    "blocker_bounty_evppi",
+    "dcea_atkinson_kolm",
     "calculate_ceaf",
     "calculate_dominance",
     "calculate_extended_dominance",
