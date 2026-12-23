@@ -3,8 +3,9 @@
 use std::collections::BTreeMap;
 use voiage_domain::{
     DrawIdentity, OutcomeRecordInput, ParameterSampleInput, ProducerProvenanceInput,
-    SimulationOutcomeInventoryError, SimulationOutcomeProfileInput, ValidatedSimulationOutcomeProfile,
-    ValueDeclarationInput, SIMULATION_OUTCOME_PROFILE_VERSION_V1,
+    SimulationOutcomeInventoryError, SimulationOutcomeProfileInput,
+    ValidatedSimulationOutcomeProfile, ValueDeclarationInput,
+    SIMULATION_OUTCOME_PROFILE_VERSION_V1,
 };
 use voiage_numerics::simulation_outcome_evpi;
 
@@ -111,9 +112,12 @@ fn digital_equity() -> SimulationOutcomeProfileInput {
 fn rare_venomics_coherent_draws_preserve_parameters_and_evpi() {
     let mut input = rare_venomics();
     let expected = inventory(RV, &[("draw-b", 1.0), ("draw-a", 1.0)]);
-    let validated =
-        ValidatedSimulationOutcomeProfile::validate_expected_panel(&input, &strategies(), &expected)
-            .unwrap();
+    let validated = ValidatedSimulationOutcomeProfile::validate_expected_panel(
+        &input,
+        &strategies(),
+        &expected,
+    )
+    .unwrap();
     assert_eq!(validated.payoff_matrix(), &[vec![30.0, 40.0], vec![40.0, 20.0]]);
     assert_eq!(
         validated.parameter_samples().unwrap().matrix(),
@@ -124,9 +128,12 @@ fn rare_venomics_coherent_draws_preserve_parameters_and_evpi() {
     assert!((result.evpi() - 5.0).abs() <= TOLERANCE);
     input.outcomes.reverse();
     input.parameter_samples.as_mut().unwrap().reverse();
-    let reordered =
-        ValidatedSimulationOutcomeProfile::validate_expected_panel(&input, &strategies(), &expected)
-            .unwrap();
+    let reordered = ValidatedSimulationOutcomeProfile::validate_expected_panel(
+        &input,
+        &strategies(),
+        &expected,
+    )
+    .unwrap();
     assert_eq!(validated, reordered);
 }
 
@@ -137,9 +144,12 @@ fn digital_equity_weighted_draws_preserve_zero_weight_and_evpi() {
         DE,
         &[("d0", 0.25), ("d1", 0.5), ("d2", 0.25), ("d3-zero", 0.0)],
     );
-    let validated =
-        ValidatedSimulationOutcomeProfile::validate_expected_panel(&input, &strategies(), &expected)
-            .unwrap();
+    let validated = ValidatedSimulationOutcomeProfile::validate_expected_panel(
+        &input,
+        &strategies(),
+        &expected,
+    )
+    .unwrap();
     assert_eq!(validated.draw_weights(), &[0.25, 0.5, 0.25, 0.0]);
     // Perfect information 87.5, current best strategy mean 77.5.
     assert!((simulation_outcome_evpi(&validated).unwrap().evpi() - 10.0).abs() <= TOLERANCE);
@@ -162,7 +172,11 @@ fn missing_entire_draw_and_missing_strategy_fail_without_denominator_repair() {
     let mut input = rare_venomics();
     let expected = inventory(RV, &[("draw-a", 1.0), ("draw-b", 1.0)]);
     input.outcomes.retain(|row| row.draw_key != "draw-b");
-    input.parameter_samples.as_mut().unwrap().retain(|row| row.draw_key != "draw-b");
+    input
+        .parameter_samples
+        .as_mut()
+        .unwrap()
+        .retain(|row| row.draw_key != "draw-b");
     assert!(ValidatedSimulationOutcomeProfile::validate(&input).is_ok());
     assert!(matches!(
         ValidatedSimulationOutcomeProfile::validate_expected_panel(
@@ -264,11 +278,7 @@ fn independent_inventory_reports_exact_missing_and_surplus_keys() {
 fn invalid_inventory_and_existing_structural_errors_are_retained() {
     let input = rare_venomics();
     assert!(matches!(
-        ValidatedSimulationOutcomeProfile::validate_expected_panel(
-            &input,
-            &strategies(),
-            &[]
-        ),
+        ValidatedSimulationOutcomeProfile::validate_expected_panel(&input, &strategies(), &[]),
         Err(SimulationOutcomeInventoryError::InvalidExpectedInventory)
     ));
     for weight in [-1.0, f64::NAN, f64::INFINITY] {
@@ -286,11 +296,7 @@ fn invalid_inventory_and_existing_structural_errors_are_retained() {
     let mut wrong_order = strategies();
     wrong_order.reverse();
     assert!(matches!(
-        ValidatedSimulationOutcomeProfile::validate_expected_panel(
-            &input,
-            &wrong_order,
-            &expected
-        ),
+        ValidatedSimulationOutcomeProfile::validate_expected_panel(&input, &wrong_order, &expected),
         Err(SimulationOutcomeInventoryError::StrategyInventoryMismatch)
     ));
     let mut incomplete = input;
