@@ -80,3 +80,42 @@ tampering:
 - Shuffled input rows and multi-chunk / multi-row-group files must round-trip to
   identical keyed `(draw_key, strategy_id)` values and declarations. Dropping
   any required metadata key or required column raises `ValueError`.
+
+## Independent decision-inventory admission (opt-in Rust API)
+
+A receiving application that knows the planned strategy and draw design should
+call the Rust domain validator
+`ValidatedSimulationOutcomeProfile::validate_expected_panel` before passing
+the validated profile to the existing numerical adapter. This additive
+interface does not change the v1 wire profile or the ordinary validation API.
+
+The application supplies the ordered strategy IDs and a nonempty list of
+`(DrawIdentity, f64)` expected weights from its independently retained,
+admitted producer design. Do not derive that list from the received outcomes.
+The validator compares the complete namespaced draw inventory, including zero
+prior weights, and exact normalized binary64 weights. Missing and surplus keys,
+a changed strategy order, inconsistent prior weights, duplicate/invalid
+inventory entries, and all existing structural errors return typed errors;
+nothing is silently dropped or renormalized by the admission step.
+
+A Dapane D1/D2 application retains its exact six-axis keys, draw-set/valuation
+digests, parameter vectors, source versions and complete/failed/held
+dispositions before selecting one decision scope. It must bind the scope
+(scenario, perspective, subgroup and explicit replication handling) to the
+draw namespace and use the existing producer evidence gates. In particular,
+conditional simulation replications are not independent epistemic draws.
+A draw inventory comparison cannot authenticate that coupling or the truth of
+an outcome, or recover a failed or omitted estimate. A held or failed
+required draw blocks the corresponding complete-panel analysis, even if
+the remaining rows would pass ordinary within-draw validation.
+
+Use the existing Dapane valuation and Voiage EVPI implementation without a
+new numerical method. The test file
+`rust/crates/voiage-numerics/tests/simulation_outcome_expected_panel.rs`
+specifies two synthetic references and negative controls. The first projects
+the documented Dapane D1 synthetic costs and outcomes with a separately
+declared invented threshold; the second declares a weighted regional-access
+decision. Neither is an empirical study or an executed upstream producer
+receipt. Weighted EVPI, EVPPI, EVSI and credal analysis have distinct
+assumptions and qualification scopes; feasibility-only ensembles must not be
+relabeled as a calibrated PSA distribution.
