@@ -126,7 +126,10 @@ pub enum SimulationOutcomeInventoryError {
 
 impl fmt::Display for SimulationOutcomeInventoryError {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(formatter, "decision inventory reconciliation failed: {self:?}")
+        write!(
+            formatter,
+            "decision inventory reconciliation failed: {self:?}"
+        )
     }
 }
 
