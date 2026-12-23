@@ -106,6 +106,24 @@ def test_single_strategy_zero_evpi_and_evppi() -> None:
     assert res.annuity_factor == 3.0
     assert res.blocker_bounty_table[0].evppi_population == 0.0
 
+    near_zero = blocker_bounty_evppi(
+        nb_matrix=nb,
+        strategy_names=["only"],
+        parameter_samples={"x": [float(i) for i in range(20)]},
+        gate_definitions=[
+            {
+                "gate_id": "g1",
+                "parameters": ["x"],
+                "study_cost": 100.0,
+                "expected_evppi_capture_fraction": 0.5,
+            }
+        ],
+        population=100.0,
+        time_horizon_years=5.0,
+        discount_rate=1e-16,
+    )
+    assert abs(near_zero.annuity_factor - 5.0) < 1e-12
+
 
 def test_rejects_invalid_gate_and_matrix_inputs() -> None:
     nb = [[1.0, 2.0]] * 20

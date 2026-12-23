@@ -41,7 +41,7 @@ def _annuity_factor(time_horizon: float, discount_rate: float) -> float:
         raise_input_error("`discount_rate` must lie in [0, 1].")
     if discount_rate == 0.0:
         return time_horizon
-    return (1.0 - (1.0 + discount_rate) ** (-time_horizon)) / discount_rate
+    return -math.expm1(-time_horizon * math.log1p(discount_rate)) / discount_rate
 
 
 def _polynomial_feature_count(n_params: int) -> int:
