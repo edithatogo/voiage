@@ -81,12 +81,51 @@ def test_kolm_log_sum_exp_stability_large_alpha_and_zero_weight() -> None:
     assert math.isclose(tiny.baseline.kolm_edeh, 5.0, rel_tol=1e-12)
 
 
+def test_quadrants_labels_and_to_dict() -> None:
+    eq_tradeoff = dcea_atkinson_kolm(
+        [1.0, 10.0],
+        [4.0, 6.0],
+        group_labels=["rural", "metro"],
+        atkinson_epsilon=1.5,
+        kolm_alpha=0.5,
+    )
+    assert eq_tradeoff.equity_efficiency_quadrant_atkinson == "equity_tradeoff"
+    assert eq_tradeoff.to_dict()["group_labels"] == ["rural", "metro"]
+
+    eff_tradeoff = dcea_atkinson_kolm(
+        [4.0, 6.0],
+        [1.0, 10.0],
+        atkinson_epsilon=1.5,
+        kolm_alpha=0.5,
+    )
+    assert eff_tradeoff.equity_efficiency_quadrant_atkinson == "efficiency_tradeoff"
+
+    lose_lose = dcea_atkinson_kolm([5.0, 5.0], [1.0, 4.0], atkinson_epsilon=1.5)
+    assert lose_lose.equity_efficiency_quadrant_atkinson == "lose_lose"
+
+
 def test_rejects_invalid_inputs() -> None:
+    with pytest.raises(InputError):
+        dcea_atkinson_kolm([], [])
+    with pytest.raises(InputError):
+        dcea_atkinson_kolm([1.0, 2.0], [1.0, 2.0], group_labels=["only_one"])
+    with pytest.raises(InputError):
+        dcea_atkinson_kolm([True, 1.0], [1.0, 2.0])  # type: ignore[list-item]
+    with pytest.raises(InputError):
+        dcea_atkinson_kolm([float("nan"), 1.0], [1.0, 2.0])
     with pytest.raises(InputError):
         dcea_atkinson_kolm([0.0, 1.0], [1.0, 2.0], atkinson_epsilon=1.0)
     with pytest.raises(InputError):
         dcea_atkinson_kolm([1.0, 2.0], [1.0], atkinson_epsilon=1.0)
     with pytest.raises(InputError):
         dcea_atkinson_kolm([1.0, 2.0], [1.0, 2.0], atkinson_epsilon=-0.1)
+    with pytest.raises(InputError):
+        dcea_atkinson_kolm([1.0, 2.0], [1.0, 2.0], kolm_alpha=-0.1)
+    with pytest.raises(InputError):
+        dcea_atkinson_kolm([1.0, 2.0], [1.0, 2.0], quadrant_tolerance=-1.0)
+    with pytest.raises(InputError):
+        dcea_atkinson_kolm([1.0, 2.0], [1.0, 2.0], group_weights=[1.0])
+    with pytest.raises(InputError):
+        dcea_atkinson_kolm([1.0, 2.0], [1.0, 2.0], group_weights=[-1.0, 1.0])
     with pytest.raises(InputError):
         dcea_atkinson_kolm([1.0, 2.0], [1.0, 2.0], group_weights=[0.0, 0.0])
