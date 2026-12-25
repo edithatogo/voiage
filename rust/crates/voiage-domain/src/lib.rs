@@ -31,9 +31,9 @@ pub use num_rational::BigRational;
 pub use simulation_outcome::{
     validate_profile_version, AlignedParameterSamples, DrawIdentity, ObjectiveDirection,
     OutcomeRecordInput, ParameterSampleInput, ProducerProvenance, ProducerProvenanceInput,
-    SimulationOutcomeError, SimulationOutcomeProfileInput, ValidatedSimulationOutcomeProfile,
-    ValueConvention, ValueDeclaration, ValueDeclarationInput, WeightSemantics,
-    SIMULATION_OUTCOME_PROFILE_VERSION_V1,
+    SimulationOutcomeError, SimulationOutcomeInventoryError, SimulationOutcomeProfileInput,
+    ValidatedSimulationOutcomeProfile, ValueConvention, ValueDeclaration, ValueDeclarationInput,
+    WeightSemantics, SIMULATION_OUTCOME_PROFILE_VERSION_V1,
 };
 
 /// Rounds an exact rational to a finite binary64 value.
