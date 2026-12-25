@@ -72,7 +72,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
         with:
-          version: "0.13.6"
+          version: "0.13.13"
       - name: Prepare isolated graph tooling
         timeout-minutes: 15
         env:
@@ -146,7 +146,7 @@ jobs:
           submodules: recursive
       - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
         with:
-          version: "0.13.6"
+          version: "0.13.13"
           enable-cache: false
       - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
         with:
@@ -154,7 +154,7 @@ jobs:
           check-latest: true
       - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320
         with:
-          version: "10.34.9"
+          version: "10.34.10"
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
         with:
           cache: false
