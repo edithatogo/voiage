@@ -686,7 +686,7 @@ jobs:
 
     - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
       with:
-        toolchain: 1.99.1
+        toolchain: "1.99.1"
 
     - name: Set up Python
       uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
