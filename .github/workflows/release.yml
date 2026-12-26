@@ -151,7 +151,7 @@ jobs:
       - name: Install Rust 1.85
         uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
-          toolchain: "1.100.1"
+          toolchain: "1.99.1"
       - name: Install locked validation tooling
         run: uv sync --locked --extra ci --group producer-tests
       - name: Fail closed on release version
@@ -256,7 +256,7 @@ jobs:
       - name: Install Rust 1.85
         uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
-          toolchain: "1.100.1"
+          toolchain: "1.99.1"
       - name: Install locked release tooling
         run: uv sync --locked --extra ci --group producer-tests
       - name: Build native abi3 wheel
@@ -340,7 +340,7 @@ jobs:
       - name: Install Rust 1.85
         uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
-          toolchain: "1.100.1"
+          toolchain: "1.99.1"
       - name: Install locked release tooling
         run: uv sync --locked --extra ci --group producer-tests
       - name: Build source distribution

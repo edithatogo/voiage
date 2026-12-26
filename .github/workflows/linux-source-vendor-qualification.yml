@@ -128,7 +128,7 @@ jobs:
           version: "0.13.6"
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
-          toolchain: "1.100.1"
+          toolchain: "1.99.1"
       - name: Prepare source-only EasyBuild probe
         run: |
           sudo apt-get update -qq

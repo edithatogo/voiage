@@ -41,7 +41,7 @@ jobs:
           python-version: "3.15.2"
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
-          toolchain: stable
+          toolchain: "1.99.1"
           components: clippy,rustfmt
       - name: Verify current Proptest on stable Rust
         working-directory: rust
@@ -69,7 +69,7 @@ jobs:
           python-version: "3.15.2"
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
-          toolchain: "1.100.1"
+          toolchain: "1.99.1"
           components: llvm-tools-preview
       - name: Install pinned cargo-llvm-cov
         run: cargo install cargo-llvm-cov --version 0.6.16 --locked
@@ -101,7 +101,7 @@ jobs:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
-          toolchain: "1.100.1"
+          toolchain: "1.99.1"
       - name: Install pinned cargo-deny
         run: cargo install cargo-deny --version 0.20.2 --locked
       - name: Enforce supply-chain policy for current Proptest

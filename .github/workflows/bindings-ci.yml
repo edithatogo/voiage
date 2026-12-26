@@ -66,7 +66,7 @@ jobs:
           --candidate-layouts specs/abi/v1/layouts.txt
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
-          toolchain: stable
+          toolchain: "1.99.1"
           components: clippy,rustfmt
       - name: Restore exact Rust dependency and target cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
@@ -151,7 +151,7 @@ jobs:
           python-version: "3.15.2"
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
-          toolchain: stable
+          toolchain: "1.99.1"
       - name: Build the Rust C ABI used by Julia
         working-directory: rust
         run: cargo build --release --locked --package voiage-ffi
@@ -212,7 +212,7 @@ jobs:
           printf "### Exact source head\n\n\`%s\`\n" "${tested_head}" >> "${GITHUB_STEP_SUMMARY}"
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
-          toolchain: stable
+          toolchain: "1.99.1"
       - name: Set up Python for reticulate reference checks
         id: r-python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -263,7 +263,7 @@ jobs:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
-          toolchain: stable
+          toolchain: "1.99.1"
           targets: ${{ matrix.rust_target }}
       - name: Restore exact R native Rust cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
