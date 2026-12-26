@@ -39,6 +39,22 @@ def test_codecov_upload_uses_real_authoritative_report_and_oidc() -> None:
     assert "token" not in upload["with"]
 
 
+def test_python_input_updates_are_reviewed_separately_from_action_updates() -> None:
+    rules = json.loads((ROOT / "renovate.json").read_text())["packageRules"]
+    rule = next(
+        rule
+        for rule in rules
+        if rule.get("matchDepNames") == ["python"]
+        and rule.get("matchDepTypes") == ["uses-with"]
+    )
+    assert rule["matchManagers"] == ["github-actions"]
+    assert rule["matchCurrentVersion"] == (ROOT / ".python-version").read_text().strip()
+    assert "matchDatasources" not in rule
+    assert rule["groupName"] is None
+    assert rule["dependencyDashboardApproval"] is True
+    assert rule["automerge"] is False
+
+
 def test_renovate_inherits_owner_policy_without_changing_library_support() -> None:
     config = json.loads((ROOT / "renovate.json").read_text())
     assert config["extends"][0] == "github>edithatogo/renovate-config"
