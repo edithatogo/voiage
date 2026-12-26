@@ -1,11 +1,11 @@
 # Optional, isolated preparation tools. Core compilation has no Python dependency.
 arxiv-collector==0.4.1
-arxiv-latex-cleaner==1.4.3
+arxiv-latex-cleaner==1.4.5
 # arxiv-latex-cleaner 1.0.11 omits its runtime dependencies from package metadata.
 absl-py==2.5.1
 pillow==13.0.0
-pyyaml==6.0.4
-regex==2026.12.10
+pyyaml==6.0.5
+regex==2026.12.19
 textstat==0.7.13
 # Keep readability tools and their transitive dependencies exact for uv pip sync.
 nltk==3.10.4
@@ -16,4 +16,4 @@ cloudpickle==3.1.3
 defusedxml==0.7.1
 joblib==1.6.0
 setuptools==84.2.1
-tqdm==4.70.1
+tqdm==4.70.2
