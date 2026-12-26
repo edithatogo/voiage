@@ -56,7 +56,7 @@ jobs:
       - name: Select qualified Python runtime
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
-          python-version: "3.15.2"
+          python-version: "3.15.3"
       - name: Compare C ABI with the v2.1.0 release baseline
         run: >-
           python3 scripts/check_abi_compatibility.py
@@ -66,7 +66,7 @@ jobs:
           --candidate-layouts specs/abi/v1/layouts.txt
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
-          toolchain: "1.99.1"
+          toolchain: "1.100.1"
           components: clippy,rustfmt
       - name: Restore exact Rust dependency and target cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
@@ -95,7 +95,7 @@ jobs:
       - name: Select qualified Python runtime
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
-          python-version: "3.15.2"
+          python-version: "3.15.3"
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
           toolchain: "1.85.0"
@@ -148,10 +148,10 @@ jobs:
       - name: Select qualified Python runtime
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
-          python-version: "3.15.2"
+          python-version: "3.15.3"
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
-          toolchain: "1.99.1"
+          toolchain: "1.100.1"
       - name: Build the Rust C ABI used by Julia
         working-directory: rust
         run: cargo build --release --locked --package voiage-ffi
@@ -212,12 +212,12 @@ jobs:
           printf "### Exact source head\n\n\`%s\`\n" "${tested_head}" >> "${GITHUB_STEP_SUMMARY}"
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
-          toolchain: "1.99.1"
+          toolchain: "1.100.1"
       - name: Set up Python for reticulate reference checks
         id: r-python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
-          python-version: "3.15.2"
+          python-version: "3.15.3"
       - uses: r-lib/actions/setup-r@d3c5be51b12e724e68f33216ca3c148b66d5f0b6
       - uses: r-lib/actions/setup-r-dependencies@2a66450eb7b5bf0ee8fcdbcd70af690b43cb1b99
         with:
@@ -263,7 +263,7 @@ jobs:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
-          toolchain: "1.99.1"
+          toolchain: "1.100.1"
           targets: ${{ matrix.rust_target }}
       - name: Restore exact R native Rust cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
@@ -301,10 +301,10 @@ jobs:
       - name: Select qualified Python runtime
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
-          python-version: "3.15.2"
+          python-version: "3.15.3"
       - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
         with:
-          version: "0.13.6"
+          version: "0.13.15"
       - name: Document retained runtime boundaries
         run: |
           printf '%s\n' \
