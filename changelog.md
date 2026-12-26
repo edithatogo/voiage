@@ -5,8 +5,8 @@
 
 - Keep Python at its qualified version in CI alongside uv and Rust.
   The Renovate hold now covers the release package used by setup-python.
-  Updates to the readability pin shared by both papers require approval
-  on the dependency dashboard.
+  Both paper environments retain the regex 2026.12.23 check from #1489.
+  Future updates to that pin require dependency dashboard approval.
 
 - Run the read-only merge conflict check after CI finishes on pull requests,
   including changes outside the Arrow and R workflows.

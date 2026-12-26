@@ -783,8 +783,9 @@ as recorded in the active task above; earlier route decisions below are historic
 
 - [x] Keep the toolchain hold from #1487 and cover the package name
   Renovate uses for setup-python. Check both paper environments against
-  regex 2026.12.19 and require dashboard approval for that pin. Review
-  existing proposals separately. Full local and hosted checks remain open.
+  regex 2026.12.23 from #1485 and retain the exact pin check from #1489.
+  Require dashboard approval for the next change. Review existing proposals
+  separately. Full local and hosted checks remain open.
 
 - [x] Add the unfiltered CI workflow to the read-only merge conflict check.
   Hosted pull request checks and default branch verification remain pending.
