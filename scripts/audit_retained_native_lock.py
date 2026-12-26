@@ -21,7 +21,7 @@ NEW_DEPENDENCY = (
 GIT_SOURCE = f"git+https://github.com/edithatogo/innovate.git?rev={REVISION}#{REVISION}"
 FROZEN = {
     "Cargo.toml": "e74a1d4a73c0148fe7e08baac91405cf27c7342f93d2f7dbf9355639c63a2eff",
-    "Cargo.lock": "767684c75c3eac7f32b52460ee116926141035af9d7318ce2b28701168c33868",
+    "Cargo.lock": "0f267072dbbef002c4f42059e2cbc9788ee311a9b958cdbf59d5a9f633f5eaf7",
     "src/main.rs": "7c9f046bcf67da15a0e1c73e18db4eca06edbae7a58c7a733dd282e7a7a42c33",
 }
 
