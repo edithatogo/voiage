@@ -1,0 +1,53 @@
+name: Fix CI temporary
+on:
+  push: {branches: [edithatogo-patch-1]}
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pin setup-uv to frontier version
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          for p in pathlib.Path('.github/workflows').glob('*.y*ml'):
+              if p.name == 'fix-ci.yml': continue
+              lines = p.read_text().splitlines()
+              out = []
+              i = 0
+              while i < len(lines):
+                  line = lines[i]
+                  out.append(line)
+                  if 'astral-sh/setup-uv@' in line:
+                      indent = line[:len(line)-len(line.lstrip())]
+                      base = indent.replace('- ', '  ') if '- ' in indent else indent
+                      nxt = lines[i+1] if i+1 < len(lines) else ''
+                      if nxt.strip() == 'with:':
+                          out.append(nxt); i += 1
+                          found = False
+                          j = i+1
+                          while j < len(lines) and (lines[j].startswith(base+'    ') or not lines[j].strip()):
+                              if lines[j].strip().startswith('version:'):
+                                  lines[j] = base + '    version: "0.13.6"'
+                                  found = True
+                              j += 1
+                          if not found:
+                              out.append(base + '    version: "0.13.6"')
+                      else:
+                          out.append(base + '  with:')
+                          out.append(base + '    version: "0.13.6"')
+                  i += 1
+              p.write_text(chr(10).join(out) + chr(10))
+          PY
+          grep -R -A3 'setup-uv@' .github/workflows | head -n 120
+          git diff --stat
+      - name: Commit fixes
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet || git commit -m 'ci: pin setup-uv to 0.13.6 frontier version'
+          git push
