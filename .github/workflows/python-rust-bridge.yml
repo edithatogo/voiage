@@ -68,7 +68,7 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
         with:
-          version: "0.13.14"
+          version: "0.13.6"
           enable-cache: true
           cache-dependency-glob: "uv.lock"
       - name: Set up test Python
@@ -94,7 +94,7 @@ jobs:
           command: build
           docker-options: -e VOIAGE_SOURCE_REVISION -e VOIAGE_SOURCE_TREE_GIT_OID -e VOIAGE_SOURCE_CLEAN -e SOURCE_DATE_EPOCH
           manylinux: "2014"
-          maturin-version: v1.17.0
+          maturin-version: v1.17.1
           rust-toolchain: "1.85"
       - name: Inspect wheel tags and contents
         env:
@@ -192,13 +192,13 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
         with:
-          version: "0.13.14"
+          version: "0.13.6"
           enable-cache: true
           cache-dependency-glob: "uv.lock"
       - name: Set up Python 3.15.2 build runtime
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
-          python-version: "3.15.3"
+          python-version: "3.15.2"
       - name: Install Rust 1.85
         uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
@@ -220,7 +220,7 @@ jobs:
           command: build
           docker-options: -e VOIAGE_SOURCE_REVISION -e VOIAGE_SOURCE_TREE_GIT_OID -e VOIAGE_SOURCE_CLEAN -e SOURCE_DATE_EPOCH
           manylinux: "2014"
-          maturin-version: v1.17.0
+          maturin-version: v1.17.1
           rust-toolchain: "1.85"
       - name: Inspect wheel tags and contents
         env:
