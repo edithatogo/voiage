@@ -92,6 +92,19 @@
   },
   "packageRules": [
     {
+      "description": "Qualified toolchain versions (Python 3.15.2, uv 0.13.6, Rust 1.99.1) are pinned by qualification evidence; do not bump them via github-actions uses-with until re-qualified.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchPackageNames": [
+        "python",
+        "astral-sh/uv",
+        "uv",
+        "rust"
+      ],
+      "enabled": false
+    },
+    {
       "matchManagers": [
         "pep621",
         "pip_requirements",
@@ -234,14 +247,22 @@
     },
     {
       "description": "Hold sha2 at 0.11.0 because 0.11.1 requires rustc 1.88 while the workspace MSRV stays at 1.85; lift this hold only with a compatibility-policy review",
-      "matchManagers": ["cargo"],
-      "matchPackageNames": ["sha2"],
+      "matchManagers": [
+        "cargo"
+      ],
+      "matchPackageNames": [
+        "sha2"
+      ],
       "allowedVersions": "<=0.11.0"
     },
     {
       "description": "Hold automated Proptest updates below 1.12 for the Rust 1.85 lock; refresh and qualify the current-compiler lock separately",
-      "matchManagers": ["cargo"],
-      "matchPackageNames": ["proptest"],
+      "matchManagers": [
+        "cargo"
+      ],
+      "matchPackageNames": [
+        "proptest"
+      ],
       "allowedVersions": "<1.12.0"
     },
     {

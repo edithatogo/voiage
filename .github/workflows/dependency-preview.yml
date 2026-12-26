@@ -47,12 +47,12 @@ jobs:
       - name: Install pinned uv
         uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
         with:
-          version: "0.13.15"
+          version: "0.13.6"
           enable-cache: false
       - name: Set up stable Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
-          python-version: "3.15.3"
+          python-version: "3.15.2"
       - name: Install frozen stable reference environment
         run: uv sync --frozen --extra ci --extra experimental --group producer-tests
       - name: Overlay one isolated preview candidate
@@ -89,11 +89,11 @@ jobs:
           fetch-depth: 0
       - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
         with:
-          version: "0.13.15"
+          version: "0.13.6"
           enable-cache: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
-          python-version: "3.15.3"
+          python-version: "3.15.2"
       - name: Observe prerelease compatibility without publishing artifacts
         run: |
           uv sync --extra ci --group producer-tests
@@ -114,13 +114,13 @@ jobs:
           fetch-depth: 0
       - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
         with:
-          version: "0.13.15"
+          version: "0.13.6"
           enable-cache: true
           cache-suffix: preview-shard-${{ matrix.shard }}
           cache-dependency-glob: "uv.lock"
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
-          python-version: "3.15.3"
+          python-version: "3.15.2"
       - name: Install frozen test environment
         run: uv sync --frozen --extra ci --group producer-tests
       - name: Run one stable deterministic partition
@@ -147,7 +147,7 @@ jobs:
       - name: Select qualified Python runtime
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
-          python-version: "3.15.3"
+          python-version: "3.15.2"
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
           toolchain: stable
