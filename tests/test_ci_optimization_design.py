@@ -188,6 +188,8 @@ def test_local_hosted_and_precommit_ty_frontiers_use_the_same_rules() -> None:
         for hook in repo["hooks"]
         if hook["id"] == "ty"
     )
+    # The hook must still type-check source and stubs in mixed commits.
+    assert set(ty_hook["types_or"]) == {"python", "pyi"}
     hook_rules = {
         arg.removeprefix("--ignore=")
         for arg in ty_hook["args"]

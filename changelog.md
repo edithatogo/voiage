@@ -1,5 +1,8 @@
 # Changelog
 
+- Check Python files and type stubs with ty during commits. Documentation and
+  workflow files no longer produce Python syntax errors.
+
 - Bind the consolidated successor of the historical arXiv template
   architecture to its received central revision; Voiage's own receiving gates
   remain pending.
