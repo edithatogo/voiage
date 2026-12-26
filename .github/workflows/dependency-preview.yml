@@ -98,6 +98,12 @@ jobs:
         run: |
           uv sync --extra ci --group producer-tests
           uv run --no-sync pytest tests/test_numerical_reference_cases.py tests/test_contract_bundle.py --no-cov -q
+      - name: Compare Python 3.15.3 against the qualified numerical and contract cases
+        env:
+          UV_PROJECT_ENVIRONMENT: .venv-python-candidate
+        run: |
+          uv run --python 3.15.3 --frozen --extra ci --group producer-tests \
+            pytest tests/test_numerical_reference_cases.py tests/test_contract_bundle.py --no-cov -q
 
   deterministic-python-shards:
     name: Deterministic Python shard ${{ matrix.shard }} of 2
