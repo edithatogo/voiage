@@ -44,13 +44,13 @@ jobs:
     - name: Install pinned uv
       uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
       with:
-        version: "0.13.15"
+        version: "0.13.6"
         enable-cache: false
 
     - name: Set up Python
       uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
       with:
-        python-version: "3.15.3"
+        python-version: "3.15.2"
 
     - name: Resolve merged dependency graph
       run: uv lock
@@ -101,7 +101,7 @@ jobs:
     - name: Install uv
       uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
       with:
-        version: "0.13.15"
+        version: "0.13.6"
         enable-cache: true
         cache-suffix: ${{ github.job }}
         cache-dependency-glob: "uv.lock"
@@ -109,7 +109,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
       with:
-        python-version: "3.15.3"
+        python-version: "3.15.2"
 
     - name: Install dependencies
       run: uv sync --frozen --extra jax --group focused-tests
@@ -160,7 +160,7 @@ jobs:
     - name: Install uv
       uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
       with:
-        version: "0.13.15"
+        version: "0.13.6"
         enable-cache: true
         cache-suffix: ${{ github.job }}
         cache-dependency-glob: "uv.lock"
@@ -168,7 +168,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
       with:
-        python-version: "3.15.3"
+        python-version: "3.15.2"
 
     - name: Install locked version-check dependencies
       run: uv sync --frozen --only-group version-checks
@@ -191,7 +191,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
       with:
-        python-version: "3.15.3"
+        python-version: "3.15.2"
 
     - name: Run repository harness
       run: python scripts/repo_harness.py
@@ -208,7 +208,7 @@ jobs:
     - name: Install uv
       uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
       with:
-        version: "0.13.15"
+        version: "0.13.6"
         enable-cache: true
         cache-suffix: ${{ github.job }}
         cache-dependency-glob: "uv.lock"
@@ -216,7 +216,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
       with:
-        python-version: "3.15.3"
+        python-version: "3.15.2"
 
     - name: Install dependencies
       run: uv sync --frozen --extra ci --extra dev --group producer-tests
@@ -273,7 +273,7 @@ jobs:
     - name: Install uv
       uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
       with:
-        version: "0.13.15"
+        version: "0.13.6"
         enable-cache: true
         cache-suffix: ${{ github.job }}-${{ matrix.python }}
         cache-dependency-glob: "uv.lock"
@@ -320,7 +320,7 @@ jobs:
     - name: Install uv
       uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
       with:
-        version: "0.13.15"
+        version: "0.13.6"
         enable-cache: true
         cache-suffix: ${{ github.job }}
         cache-dependency-glob: "uv.lock"
@@ -328,7 +328,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
       with:
-        python-version: "3.15.3"
+        python-version: "3.15.2"
 
     - name: Install only locked verification tools
       run: uv sync --frozen --only-group verification
@@ -356,7 +356,7 @@ jobs:
     - name: Install uv
       uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
       with:
-        version: "0.13.15"
+        version: "0.13.6"
         enable-cache: true
         cache-suffix: pandas-free-${{ matrix.os }}
         cache-dependency-glob: "uv.lock"
@@ -364,7 +364,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
       with:
-        python-version: "3.15.3"
+        python-version: "3.15.2"
 
     - name: Install only locked verification tools
       run: uv sync --frozen --only-group verification
@@ -390,7 +390,7 @@ jobs:
     - name: Install uv
       uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
       with:
-        version: "0.13.15"
+        version: "0.13.6"
         enable-cache: true
         cache-suffix: ${{ github.job }}
         cache-dependency-glob: "uv.lock"
@@ -398,7 +398,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
       with:
-        python-version: "3.15.3"
+        python-version: "3.15.2"
 
     - name: Install explicit Excel extra
       run: uv sync --frozen --extra ci --extra excel --no-build-package python-calamine --no-build-package xlsxwriter --group producer-tests
@@ -429,7 +429,7 @@ jobs:
     - name: Install uv
       uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
       with:
-        version: "0.13.15"
+        version: "0.13.6"
         enable-cache: true
         cache-suffix: ${{ github.job }}
         cache-dependency-glob: "uv.lock"
@@ -437,7 +437,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
       with:
-        python-version: "3.15.3"
+        python-version: "3.15.2"
 
     - name: Install bounded example dependencies
       run: uv sync --frozen --extra ci --extra dev --group producer-tests
@@ -474,7 +474,7 @@ jobs:
     - name: Install uv
       uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
       with:
-        version: "0.13.15"
+        version: "0.13.6"
         enable-cache: true
         cache-suffix: ${{ github.job }}
         cache-dependency-glob: "uv.lock"
@@ -482,7 +482,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
       with:
-        python-version: "3.15.3"
+        python-version: "3.15.2"
 
     - name: Install only locked verification tools
       run: uv sync --frozen --only-group verification
@@ -514,7 +514,7 @@ jobs:
     - name: Install uv
       uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
       with:
-        version: "0.13.15"
+        version: "0.13.6"
         enable-cache: true
         cache-suffix: ${{ github.job }}
         cache-dependency-glob: "uv.lock"
@@ -551,7 +551,7 @@ jobs:
     - name: Install uv
       uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
       with:
-        version: "0.13.15"
+        version: "0.13.6"
         enable-cache: true
         cache-suffix: ${{ github.job }}
         cache-dependency-glob: "uv.lock"
@@ -559,7 +559,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
       with:
-        python-version: "3.15.3"
+        python-version: "3.15.2"
 
     - name: Install dependencies
       run: uv sync --frozen --extra ci --group producer-tests
@@ -619,14 +619,14 @@ jobs:
     - name: Install uv
       uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
       with:
-        version: "0.13.15"
+        version: "0.13.6"
         enable-cache: true
         cache-suffix: ${{ github.job }}
 
     - name: Set up Python
       uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
       with:
-        python-version: "3.15.3"
+        python-version: "3.15.2"
 
     - name: Install dependencies
       run: uv sync --frozen --extra ci --group producer-tests
@@ -654,14 +654,14 @@ jobs:
     - name: Install uv
       uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
       with:
-        version: "0.13.15"
+        version: "0.13.6"
         enable-cache: true
         cache-suffix: ${{ github.job }}
 
     - name: Set up Python
       uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
       with:
-        python-version: "3.15.3"
+        python-version: "3.15.2"
 
     - name: Install voiage
       run: uv sync --frozen --extra ci --extra dev --group producer-tests
@@ -686,12 +686,12 @@ jobs:
 
     - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
       with:
-        toolchain: stable
+        toolchain: 1.99.1
 
     - name: Set up Python
       uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
       with:
-        python-version: "3.15.3"
+        python-version: "3.15.2"
 
     - name: Run isolated simulation-outcome consumer verification
       run: python scripts/check_simulation_outcome_consumer.py
@@ -722,14 +722,14 @@ jobs:
     - name: Install uv
       uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
       with:
-        version: "0.13.15"
+        version: "0.13.6"
         enable-cache: true
         cache-suffix: ${{ github.job }}
 
     - name: Set up Python
       uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
       with:
-        python-version: "3.15.3"
+        python-version: "3.15.2"
 
     - name: Install dependencies
       run: uv sync --frozen --extra ci --extra dev --group producer-tests
@@ -826,14 +826,14 @@ jobs:
     - name: Install uv
       uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
       with:
-        version: "0.13.15"
+        version: "0.13.6"
         enable-cache: true
         cache-suffix: ${{ github.job }}
 
     - name: Set up Python
       uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
       with:
-        python-version: "3.15.3"
+        python-version: "3.15.2"
 
     - name: Install dependencies
       run: uv sync --frozen --extra dev
@@ -885,13 +885,13 @@ jobs:
     - name: Install uv
       uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
       with:
-        version: "0.13.15"
+        version: "0.13.6"
         enable-cache: false
 
     - name: Set up Python
       uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
       with:
-        python-version: "3.15.3"
+        python-version: "3.15.2"
 
     - name: Install polyglot documentation extractor
       run: uv sync --locked --extra docs --no-install-project

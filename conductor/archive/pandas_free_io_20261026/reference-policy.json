@@ -2478,7 +2478,7 @@
       "reason": "Explicit external producer/oracle, wire-metadata, absence-control or unpublished tooling boundary; no runtime imports permitted.",
       "lines": [
         {
-          "sha256": "0f2393e36f7b25ab89f9ccadf3f2b527adf9b8e06ed62626e0d6d8282a1e31d3",
+          "sha256": "0c79bb4147df72466094f4ad2f58b470b6d7807a1c287a9bd5bc660c69f59466",
           "count": 1
         },
         {
@@ -2486,11 +2486,11 @@
           "count": 1
         },
         {
-          "sha256": "204301b226ca483e5816644f1e4d28f21135ac48a10e642f789a84efce8f555a",
+          "sha256": "1c809716c9a641ed51088c62289b7b897a323e74f18001d1ef1cc31affb0a3f7",
           "count": 1
         },
         {
-          "sha256": "26d94f59947d139cb5a54067608492f5fd651fd567550fbe22a4a64e469dbcd3",
+          "sha256": "1f10de33cf50f483beac3c8aa7ed76f09453e013e0630b3e7402b35294bc48df",
           "count": 1
         },
         {
@@ -2498,43 +2498,31 @@
           "count": 2
         },
         {
-          "sha256": "43826597673899a2f79517f68e52572dd9f43e54fc228a9c10d2e0a43a190393",
+          "sha256": "3346ce9f3623a5edf81996dc9ed409c998ccb887fbb96d5d887682d608da3419",
           "count": 1
         },
         {
-          "sha256": "44a34f48bbe5807d37ab3f21eee20c7da044a56e3ef1050d8cb8d0ff88d29a09",
+          "sha256": "37d1889f4f92345839747d233a3d4bb8a1981b66d53868d4885329851e1dcd77",
           "count": 1
         },
         {
-          "sha256": "58c06e6a41841677287f7dfa5a7215ce2a647b68ce9377f94ea53840d930635d",
+          "sha256": "38319e985557f873c470abfd17b47ac4c01a05631eec8e6c7e64fcb451a45a4f",
           "count": 1
         },
         {
-          "sha256": "5aa732cf93914dcaf7f59f8dc4825239f73ef01dbaecb15c61da147ba8c983d5",
+          "sha256": "407a65528b1aba813034ca4614ababecf7cce29f774bea235b8898f0256bd7c4",
           "count": 1
         },
         {
-          "sha256": "6374577a1eeae5b9eab65ca09b774495fafb47e5cd2c2ac9b8da80a78135444e",
+          "sha256": "4bafc28baec89bdb0d70cb65488ccaf49844fb684a172513d662eff0af6b2861",
           "count": 1
         },
         {
-          "sha256": "63fa5257964f5f711c5c53eecfd9712aee7671865f2d954a76771d23fcce603c",
+          "sha256": "61e55a96815212f25c59ac3a6568fa196ee31831371a6e92eadd170fb21a193c",
           "count": 1
         },
         {
-          "sha256": "8bd16e9c43de039aed825dd4186f58152c57132f9af21c51782296c8c959bdd2",
-          "count": 1
-        },
-        {
-          "sha256": "8cf09a8b4b4eeb93ac7c31490805dbdf537c174f7f3a8eae79d347cb6dce710a",
-          "count": 1
-        },
-        {
-          "sha256": "8eb8016ae298331239cabe0e338c3f67cf1f97bd45e2dfa4052554ca8b3ac70b",
-          "count": 1
-        },
-        {
-          "sha256": "984e6d9b99877aff40ccbb7f25eb7b8612e93d8776915013c85deba61dad69d2",
+          "sha256": "81c7a146add2b5445f53aa7ae7b28507ae2b81b16cea95da1770d2f9f8a71656",
           "count": 1
         },
         {
@@ -2542,19 +2530,31 @@
           "count": 1
         },
         {
-          "sha256": "9c0996730e5642c6786e2572c87e9afd22abcd681e897b244a1ef42471ffa926",
+          "sha256": "a9d8384abd65e0eb1fe0c1469fefb256b3ba6b96bcd3859dc1cccd30ed655f2c",
           "count": 1
         },
         {
-          "sha256": "9ef31a2bfa0ee720880a12871ef57fbdb6707f93d900dbd11c638059c1e729fd",
+          "sha256": "c5b5fa0be0ca630a449bb7738f7cf0636343def91a067f94442f82e7a58fde5f",
           "count": 1
         },
         {
-          "sha256": "c684e11303a82bbee9c90974703dd9341b58a7bb90e952bc6f206c60c9a56c3a",
+          "sha256": "d2efdd485fd06195cdf54203c1b230241bf6f2dbf5787bd85f0bf46dd597598f",
           "count": 1
         },
         {
-          "sha256": "ce07eac51b7d14a0347873fa587f8b09920eee0ae9f843d51d24d0cda2e4b334",
+          "sha256": "de46f244526e5c8689656531072b43ebd82f1ca19a09c8e8bd1af850dc15f292",
+          "count": 1
+        },
+        {
+          "sha256": "df63b39f108a644c0e64f73c3d4fc491167273465ca4d6e9f20e9a5ee495524a",
+          "count": 1
+        },
+        {
+          "sha256": "e96f5aee1c4329f9e1625d8fad1ad0f0effb4f778c34e99a190f9bbdf25fc5ca",
+          "count": 1
+        },
+        {
+          "sha256": "ff8a2ebcd1e8e4c2c9acb486a40b75cf370a37b4854b34ade9cbe06af365df12",
           "count": 1
         }
       ]
