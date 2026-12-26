@@ -84,6 +84,37 @@ def test_linting_group_does_not_capture_runtime_or_stub_packages(package: str) -
     assert package not in lint["matchPackageNames"]
 
 
+def test_renovate_separates_updates_that_require_repository_requalification() -> None:
+    config = json.loads((ROOT / "renovate.json").read_text())
+    assert ":dependencyDashboard" in config["extends"]
+    rules = {
+        rule["groupSlug"]: rule
+        for rule in config["packageRules"]
+        if rule.get("dependencyDashboardApproval")
+    }
+    # setup-python's package name differs from its dependency name.
+    tools = rules["qualified-action-inputs"]
+    assert tools["matchManagers"] == ["github-actions"]
+    assert tools["matchDepTypes"] == ["uses-with"]
+    assert set(tools["matchPackageNames"]) == {
+        "actions/python-versions",
+        "astral-sh/uv",
+        "rust",
+    }
+    pattern = tools["matchCurrentValue"].strip("/")
+    for value in ("0.13.6", (ROOT / ".python-version").read_text().strip(), "1.99.1"):
+        assert re.fullmatch(pattern, value)
+    for value in ("stable", "1.85", "nightly-2026-12-12", "${{ matrix.toolchain }}"):
+        assert not re.fullmatch(pattern, value)
+    papers = rules["qualified-readability-regex"]
+    assert papers["matchManagers"] == ["pip_requirements"]
+    assert papers["matchPackageNames"] == ["regex"]
+    assert set(papers["matchFileNames"]) == {
+        "requirements-arxiv.txt",
+        "requirements-joss.txt",
+    }
+
+
 def test_renovate_uses_hosted_dashboard_schema() -> None:
     config = json.loads((ROOT / "renovate.json").read_text())
     # The hosted app now migrates the former flat option to this object.

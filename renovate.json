@@ -245,6 +245,25 @@
       "allowedVersions": "<1.12.0"
     },
     {
+      "description": "Coordinate exact action inputs with the Python, uv and Rust contracts before opening an update",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["uses-with"],
+      "matchPackageNames": ["actions/python-versions", "astral-sh/uv", "rust"],
+      "matchCurrentValue": "/^[0-9]+\\.[0-9]+\\.[0-9]+$/",
+      "groupName": "qualified action inputs",
+      "groupSlug": "qualified-action-inputs",
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Keep the shared readability pin and its exact readiness assertion together",
+      "matchManagers": ["pip_requirements"],
+      "matchFileNames": ["requirements-arxiv.txt", "requirements-joss.txt"],
+      "matchPackageNames": ["regex"],
+      "groupName": "qualified readability regex",
+      "groupSlug": "qualified-readability-regex",
+      "dependencyDashboardApproval": true
+    },
+    {
       "description": "Review executable source and lock changes through pull requests",
       "matchManagers": [
         "git-submodules",

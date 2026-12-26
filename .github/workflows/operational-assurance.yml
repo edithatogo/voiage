@@ -49,14 +49,14 @@ jobs:
     - name: Install uv
       uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
       with:
-        version: "0.13.15"
+        version: "0.13.6"
         enable-cache: true
         cache-dependency-glob: uv.lock
 
     - name: Set up Python
       uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
       with:
-        python-version: "3.15.3"
+        python-version: "3.15.2"
 
     - name: Install frozen dependencies
       run: uv sync --frozen --extra ci --extra dev --group producer-tests

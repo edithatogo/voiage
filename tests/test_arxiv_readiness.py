@@ -71,7 +71,7 @@ def test_arxiv_template_tools_are_pinned_and_registered() -> None:
         assert {
             "defusedxml==0.7.1",
             "cloudpickle==3.1.3",
-            "regex==2026.12.10",
+            "regex==2026.12.19",
             "setuptools==84.2.1",
         } <= exact_pins
     assert "pyphen==0.19.0" in requirements

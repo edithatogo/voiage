@@ -3,6 +3,10 @@
 - Check Python files and type stubs with ty during commits. Documentation and
   workflow files no longer produce Python syntax errors.
 
+- Restore the qualified Python, uv and Rust versions in CI. Renovate lists
+  these exact inputs and the shared paper readability pin separately on the
+  dependency dashboard so updates can include their compatibility checks.
+
 - Bind the consolidated successor of the historical arXiv template
   architecture to its received central revision; Voiage's own receiving gates
   remain pending.

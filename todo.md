@@ -781,6 +781,10 @@ as recorded in the active task above; earlier route decisions below are historic
 - [x] Limit the ty pre-commit hook to Python and stub files and test its
   selection alongside the existing local and hosted type rules.
 
+- [x] Restore the qualified action inputs and check both paper environments
+  against regex 2026.12.19. Separate their Renovate proposals for coordinated
+  updates. Full local and hosted qualification remains pending.
+
 - [x] Prepare the PR #1452 readability pin repair and the version/manifest-bound
   [Pyphen license choice](docs/reviews/dependencies/pyphen-0.19.0-license.md).
   Current-head hosted checks and complete repository qualification remain required.
