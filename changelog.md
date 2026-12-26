@@ -3,9 +3,10 @@
 - Check Python files and type stubs with ty during commits. Documentation and
   workflow files no longer produce Python syntax errors.
 
-- Restore the qualified Python, uv and Rust versions in CI. Renovate lists
-  these exact inputs and the shared paper readability pin separately on the
-  dependency dashboard so updates can include their compatibility checks.
+- Keep Python at its qualified version in CI alongside uv and Rust.
+  The Renovate hold now covers the release package used by setup-python.
+  Updates to the readability pin shared by both papers require approval
+  on the dependency dashboard.
 
 - Run the read-only merge conflict check after CI finishes on pull requests,
   including changes outside the Arrow and R workflows.

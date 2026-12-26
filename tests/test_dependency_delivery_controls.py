@@ -84,29 +84,33 @@ def test_linting_group_does_not_capture_runtime_or_stub_packages(package: str) -
     assert package not in lint["matchPackageNames"]
 
 
-def test_renovate_separates_updates_that_require_repository_requalification() -> None:
+def test_renovate_holds_qualified_action_inputs_until_requalification() -> None:
     config = json.loads((ROOT / "renovate.json").read_text())
-    assert ":dependencyDashboard" in config["extends"]
-    rules = {
-        rule["groupSlug"]: rule
+    # setup-python reports depName "python" but packageName "actions/python-versions".
+    tools = next(
+        rule
         for rule in config["packageRules"]
-        if rule.get("dependencyDashboardApproval")
-    }
-    # setup-python's package name differs from its dependency name.
-    tools = rules["qualified-action-inputs"]
-    assert tools["matchManagers"] == ["github-actions"]
-    assert tools["matchDepTypes"] == ["uses-with"]
+        if rule.get("matchManagers") == ["github-actions"]
+        and rule.get("enabled") is False
+    )
     assert set(tools["matchPackageNames"]) == {
         "actions/python-versions",
+        "python",
         "astral-sh/uv",
+        "uv",
         "rust",
     }
-    pattern = tools["matchCurrentValue"].strip("/")
-    for value in ("0.13.6", (ROOT / ".python-version").read_text().strip(), "1.99.1"):
-        assert re.fullmatch(pattern, value)
-    for value in ("stable", "1.85", "nightly-2026-12-12", "${{ matrix.toolchain }}"):
-        assert not re.fullmatch(pattern, value)
-    papers = rules["qualified-readability-regex"]
+
+
+def test_renovate_separates_readability_updates_for_requalification() -> None:
+    config = json.loads((ROOT / "renovate.json").read_text())
+    assert ":dependencyDashboard" in config["extends"]
+    papers = next(
+        rule
+        for rule in config["packageRules"]
+        if rule.get("groupSlug") == "qualified-readability-regex"
+    )
+    assert papers["dependencyDashboardApproval"] is True
     assert papers["matchManagers"] == ["pip_requirements"]
     assert papers["matchPackageNames"] == ["regex"]
     assert set(papers["matchFileNames"]) == {

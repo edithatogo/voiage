@@ -781,9 +781,10 @@ as recorded in the active task above; earlier route decisions below are historic
 - [x] Limit the ty pre-commit hook to Python and stub files and test its
   selection alongside the existing local and hosted type rules.
 
-- [x] Restore the qualified action inputs and check both paper environments
-  against regex 2026.12.19. Separate their Renovate proposals for coordinated
-  updates. Full local and hosted qualification remains pending.
+- [x] Keep the toolchain hold from #1487 and cover the package name
+  Renovate uses for setup-python. Check both paper environments against
+  regex 2026.12.19 and require dashboard approval for that pin. Review
+  existing proposals separately. Full local and hosted checks remain open.
 
 - [x] Add the unfiltered CI workflow to the read-only merge conflict check.
   Hosted pull request checks and default branch verification remain pending.
