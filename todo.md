@@ -785,6 +785,9 @@ as recorded in the active task above; earlier route decisions below are historic
   against regex 2026.12.19. Separate their Renovate proposals for coordinated
   updates. Full local and hosted qualification remains pending.
 
+- [x] Add the unfiltered CI workflow to the read-only merge conflict check.
+  Hosted pull request checks and default branch verification remain pending.
+
 - [x] Prepare the PR #1452 readability pin repair and the version/manifest-bound
   [Pyphen license choice](docs/reviews/dependencies/pyphen-0.19.0-license.md).
   Current-head hosted checks and complete repository qualification remain required.

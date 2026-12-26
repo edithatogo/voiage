@@ -7,6 +7,9 @@
   these exact inputs and the shared paper readability pin separately on the
   dependency dashboard so updates can include their compatibility checks.
 
+- Run the read-only merge conflict check after CI finishes on pull requests,
+  including changes outside the Arrow and R workflows.
+
 - Bind the consolidated successor of the historical arXiv template
   architecture to its received central revision; Voiage's own receiving gates
   remain pending.
