@@ -8,6 +8,18 @@ The application chooses the synthetic payoff and joins draws by ID.
 Consumer data and source checkouts live outside the producer environment.
 See the compact JSON receipts for expected numerical values and artifact hashes.
 
+## Native dependency refresh on 26 December 2026
+
+The historical receipts above used the lock at commit
+`d8d5af879b2542578f69cc1a862fc799942807f4` (SHA-256
+`767684c75c3eac7f32b52460ee116926141035af9d7318ce2b28701168c33868`). Use that
+revision to inspect the earlier dependency graph.
+
+The current replay lock updates pin-project-lite to 0.2.19, the three Serde
+crates to 1.0.230 and serde_json to 1.0.157. The Innovate revision, source,
+manifest and dependency edges are unchanged. The earlier numerical receipts
+cover the historical run only. A new replay is required for a current result.
+
 ## Inputs
 
 In a private replay directory, place this packet's files alongside an
