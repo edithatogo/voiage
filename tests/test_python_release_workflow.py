@@ -63,7 +63,7 @@ def test_python_release_workflow_builds_and_publishes_aggregated_artifacts() -> 
     assert "voiage/_core." in release_workflow
     assert "workflow_dispatch:" in release_workflow
     assert (
-        'description: "Existing signed release tag to stage or publish"'
+        'description: "Signed release tag at the selected workflow revision"'
         in release_workflow
     )
     assert (
@@ -160,7 +160,16 @@ def test_python_release_publish_job_is_exact_tag_and_least_privilege() -> None:
         'git rev-parse --verify "refs/tags/$RELEASE_TAG^{commit}"' in release_workflow
     )
     assert "TAG_SHA: ${{ needs.resolve-tag.outputs.tag_sha }}" in release_workflow
-    assert "ref: ${{ needs.resolve-tag.outputs.tag_sha }}" in release_workflow
+    assert 'if [[ "$tag_sha" != "$GITHUB_SHA" ]]; then' in release_workflow
+    assert 'git checkout --detach "$tag_sha"' not in release_workflow
+    jobs = yaml.safe_load(release_workflow)["jobs"]
+    for name, job in jobs.items():
+        for step in job.get("steps", []):
+            if step.get("uses", "").startswith("actions/checkout@"):
+                checkout = step["with"]
+                assert checkout["persist-credentials"] is False
+                if name != "resolve-tag":
+                    assert checkout["ref"] == "${{ github.sha }}"
     assert "needs: [resolve-tag, wheels, sdist]" in release_workflow
     assert "contents: write" in release_workflow
     assert "id-token: write" in release_workflow
