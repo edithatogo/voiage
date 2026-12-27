@@ -148,6 +148,9 @@ jobs:
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.15.2"
+
+          cache: ""
+      
       - name: Install Rust 1.85
         uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
@@ -194,6 +197,9 @@ jobs:
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.15.2"
+
+          cache: ""
+      
       - name: Install the immutable release environment
         run: uv sync --frozen --extra ci --group producer-tests
       - name: Run fresh non-sharded full coverage gate
@@ -253,6 +259,9 @@ jobs:
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.15.2"
+
+          cache: ""
+      
       - name: Install Rust 1.85
         uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
@@ -337,6 +346,9 @@ jobs:
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.15.2"
+
+          cache: ""
+      
       - name: Install Rust 1.85
         uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
@@ -410,6 +422,9 @@ jobs:
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.15.2"
+
+          cache: ""
+      
       - name: Generate resolved Python inventory
         run: |
           uv export --frozen --no-dev --no-emit-project --format requirements-txt \
@@ -482,6 +497,9 @@ jobs:
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.15.2"
+
+          cache: ""
+      
       - name: Revalidate remote tag binding
         shell: bash
         run: |
@@ -627,6 +645,9 @@ jobs:
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.15.2"
+
+          cache: ""
+      
       - name: Download reviewed private draft payload
         shell: bash
         env:
@@ -789,6 +810,7 @@ jobs:
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: ${{ matrix.python }}
+      
       - name: Download reviewed release payload
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
         with:
