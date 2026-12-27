@@ -165,6 +165,13 @@ publishes the signed SLSA bundle as a `.intoto.jsonl` release asset so
 independent tools can discover provenance without privileged access to
 GitHub's attestation store.
 
+For a manual release, select the signed release tag in the workflow ref
+selector and enter the same tag as the release input. With the GitHub CLI,
+use `--ref <tag>` for that run. Reusable callers must also run at the tagged
+commit. The release job checks the remote tag signature, approved tagger and
+commit identity before downstream jobs can run. Those jobs check out the
+event commit. Authentication-only checks do not require a tag.
+
 Selected GitHub-hosted jobs use the pinned StepSecurity Harden-Runner action in
 audit mode. Its agent sends telemetry to StepSecurity and can record network
 destinations, file-write paths, and process names and arguments; audit mode

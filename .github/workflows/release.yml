@@ -4,7 +4,7 @@ on:
   workflow_call:
     inputs:
       release_tag:
-        description: "Existing signed release tag to stage or publish"
+        description: "Signed release tag at the selected workflow revision"
         required: true
         type: string
       publish:
@@ -30,7 +30,7 @@ on:
         type: boolean
         default: false
       release_tag:
-        description: "Existing signed release tag to stage or publish"
+        description: "Signed release tag at the selected workflow revision"
         required: false
         type: string
       publish:
@@ -120,7 +120,10 @@ jobs:
           test "$(git rev-parse "refs/tags/$RELEASE_TAG")" = "$remote_oid"
           test "$(git cat-file -t "refs/tags/$RELEASE_TAG")" = tag
           tag_sha="$(git rev-parse --verify "refs/tags/$RELEASE_TAG^{commit}")"
-          git checkout --detach "$tag_sha"
+          if [[ "$tag_sha" != "$GITHUB_SHA" ]]; then
+            echo "::error::Run this workflow on the signed tag being released."
+            exit 1
+          fi
           test "$(git rev-parse HEAD)" = "$tag_sha"
           test -n "$APPROVED_TAGGER_EMAIL"
           gh api "repos/${GITHUB_REPOSITORY}/git/tags/$remote_oid" > tag-verification.json
@@ -150,7 +153,7 @@ jobs:
           python-version: "3.15.2"
 
           cache: ""
-      
+
       - name: Install Rust 1.85
         uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
@@ -183,7 +186,7 @@ jobs:
       - name: Check out immutable release commit
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
-          ref: ${{ needs.resolve-tag.outputs.tag_sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - name: Verify immutable checkout
@@ -199,7 +202,7 @@ jobs:
           python-version: "3.15.2"
 
           cache: ""
-      
+
       - name: Install the immutable release environment
         run: uv sync --frozen --extra ci --group producer-tests
       - name: Run fresh non-sharded full coverage gate
@@ -242,7 +245,7 @@ jobs:
       - name: Check out immutable release commit
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
-          ref: ${{ needs.resolve-tag.outputs.tag_sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - name: Bind build to immutable source tree
         run: echo "VOIAGE_SOURCE_TREE_GIT_OID=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_ENV"
@@ -261,7 +264,7 @@ jobs:
           python-version: "3.15.2"
 
           cache: ""
-      
+
       - name: Install Rust 1.85
         uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
@@ -329,7 +332,7 @@ jobs:
       - name: Check out immutable release commit
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
-          ref: ${{ needs.resolve-tag.outputs.tag_sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - name: Bind build to immutable source tree
         run: echo "VOIAGE_SOURCE_TREE_GIT_OID=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_ENV"
@@ -348,7 +351,7 @@ jobs:
           python-version: "3.15.2"
 
           cache: ""
-      
+
       - name: Install Rust 1.85
         uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
@@ -411,7 +414,7 @@ jobs:
       - name: Check out immutable release commit
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
-          ref: ${{ needs.resolve-tag.outputs.tag_sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - name: Install pinned uv
         uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
@@ -424,7 +427,7 @@ jobs:
           python-version: "3.15.2"
 
           cache: ""
-      
+
       - name: Generate resolved Python inventory
         run: |
           uv export --frozen --no-dev --no-emit-project --format requirements-txt \
@@ -491,7 +494,7 @@ jobs:
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
           fetch-depth: 0
-          ref: ${{ needs.resolve-tag.outputs.tag_sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - name: Select qualified Python runtime
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -499,7 +502,7 @@ jobs:
           python-version: "3.15.2"
 
           cache: ""
-      
+
       - name: Revalidate remote tag binding
         shell: bash
         run: |
@@ -583,7 +586,7 @@ jobs:
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
           fetch-depth: 0
-          ref: ${{ needs.resolve-tag.outputs.tag_sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - name: Revalidate exact signed remote release tag
         shell: bash
@@ -639,7 +642,7 @@ jobs:
       - name: Check out immutable release verification code
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
-          ref: ${{ needs.resolve-tag.outputs.tag_sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - name: Select qualified Python runtime
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -647,7 +650,7 @@ jobs:
           python-version: "3.15.2"
 
           cache: ""
-      
+
       - name: Download reviewed private draft payload
         shell: bash
         env:
@@ -755,7 +758,7 @@ jobs:
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
           fetch-depth: 0
-          ref: ${{ needs.resolve-tag.outputs.tag_sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - name: Download reviewed release payload
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
@@ -797,7 +800,7 @@ jobs:
       - name: Check out immutable release commit
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
-          ref: ${{ needs.resolve-tag.outputs.tag_sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - name: Bind smoke test to immutable source tree
         run: echo "VOIAGE_SOURCE_TREE_GIT_OID=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_ENV"
@@ -810,7 +813,7 @@ jobs:
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: ${{ matrix.python }}
-      
+
       - name: Download reviewed release payload
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
         with:
@@ -933,7 +936,7 @@ jobs:
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
           fetch-depth: 0
-          ref: ${{ needs.resolve-tag.outputs.tag_sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - name: Download reviewed release payload
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
@@ -970,7 +973,7 @@ jobs:
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
           fetch-depth: 0
-          ref: ${{ needs.resolve-tag.outputs.tag_sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - name: Revalidate remote tag binding
         shell: bash

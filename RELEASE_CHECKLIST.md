@@ -59,6 +59,8 @@ authoritative if this document drifts.
 
 ## 5. TestPyPI and PyPI publication
 
+- [ ] Select the reviewed signed tag as the workflow ref. For the CLI, pass
+  `--ref <tag>`. Verify the event commit matches that tag.
 - [ ] Manually dispatch the release workflow with `publish=true`, the exact
   signed tag, and the reviewed artifact digests.
 - [ ] Verify TestPyPI trusted publishing succeeds.
