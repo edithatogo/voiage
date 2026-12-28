@@ -778,6 +778,11 @@ as recorded in the active task above; earlier route decisions below are historic
 
 ## Done
 
+- [x] Add an owner-only maintenance preview using the existing repository
+  harness and one reviewed revision for the workflow and tools. Test both
+  publication defaults. Hosted receipt and a manual dry run remain separate
+  checks. No scientific or release gate changes.
+
 - [x] Limit the ty pre-commit hook to Python and stub files and test its
   selection alongside the existing local and hosted type rules.
 

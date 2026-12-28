@@ -86,3 +86,27 @@ def test_ci_measurements_bind_reproducibility_inputs() -> None:
             "status",
         }
         assert observation["status"] in {"observed", "pending"}
+
+
+def test_local_maintenance_pins_one_revision_and_defaults_to_preview() -> None:
+    """Keep manual proposals on the public owner branch and one tools revision."""
+    path = WORKFLOWS / "local-agent-maintenance.yml"
+    config = yaml.safe_load(path.read_text(encoding="utf-8"))
+    triggers = config[True]  # PyYAML reads the unquoted on key as a boolean.
+    assert list(triggers) == ["workflow_dispatch"]
+    inputs = triggers["workflow_dispatch"]["inputs"]
+    assert inputs["dry_run"]["default"] is True
+    assert inputs["allow_write_branch"]["default"] is False
+    job = config["jobs"]["maintain"]
+    assert "github.actor_id == github.repository_owner_id" in job["if"]
+    assert "github.event.repository.private == false" in job["if"]
+    assert "github.event.repository.default_branch" in job["if"]
+    options = job["with"]
+    assert job["uses"] == (
+        "edithatogo/repository-standards/.github/workflows/"
+        f"local-agent-maintenance.yml@{options['standards_ref']}"
+    )
+    assert "scripts/repo_harness.py" in options["precheck_command"]
+    assert options["dry_run"] == "${{ inputs.dry_run != false }}"
+    assert options["allow_write_branch"] == "${{ inputs.allow_write_branch == true }}"
+    assert "allow_write_pr" not in options
