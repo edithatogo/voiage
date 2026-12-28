@@ -1,5 +1,16 @@
 # Changelog
 
+- Check Python files and type stubs with ty during commits. Documentation and
+  workflow files no longer produce Python syntax errors.
+
+- Keep Python at its qualified version in CI alongside uv and Rust.
+  The Renovate hold now covers the release package used by setup-python.
+  Both paper environments retain the regex 2026.12.23 check from #1489.
+  Future updates to that pin require dependency dashboard approval.
+
+- Run the read-only merge conflict check after CI finishes on pull requests,
+  including changes outside the Arrow and R workflows.
+
 - Bind the consolidated successor of the historical arXiv template
   architecture to its received central revision; Voiage's own receiving gates
   remain pending.

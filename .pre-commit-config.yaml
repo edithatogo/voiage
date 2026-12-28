@@ -50,6 +50,7 @@ repos:
     name: ty (type check)
     entry: uv run ty check
     language: system
+    types_or: [python, pyi]
     args:
     - --python-version=3.15
     - --ignore=invalid-argument-type

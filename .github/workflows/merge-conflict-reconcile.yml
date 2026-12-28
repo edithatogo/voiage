@@ -5,7 +5,7 @@ on:
   push:
     branches: ["main"]
   workflow_run: # zizmor: ignore[dangerous-triggers] Wakeup only; no triggering-run artifacts, code or success-based authority.
-    workflows: ["Arrow Build Capacity Observation", "R CMD Check and Retained Bindings CI"]
+    workflows: ["Arrow Build Capacity Observation", "R CMD Check and Retained Bindings CI", "CI"]
     types: [completed]
   workflow_dispatch:
   schedule:
