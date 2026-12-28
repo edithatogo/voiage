@@ -98,6 +98,7 @@
       ],
       "matchPackageNames": [
         "python",
+        "actions/python-versions",
         "astral-sh/uv",
         "uv",
         "rust"
@@ -275,6 +276,15 @@
         "proptest"
       ],
       "allowedVersions": "<1.12.0"
+    },
+    {
+      "description": "Keep the shared readability pin and its exact readiness assertion together",
+      "matchManagers": ["pip_requirements"],
+      "matchFileNames": ["requirements-arxiv.txt", "requirements-joss.txt"],
+      "matchPackageNames": ["regex"],
+      "groupName": "qualified readability regex",
+      "groupSlug": "qualified-readability-regex",
+      "dependencyDashboardApproval": true
     },
     {
       "description": "Review executable source and lock changes through pull requests",

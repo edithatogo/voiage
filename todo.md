@@ -778,6 +778,18 @@ as recorded in the active task above; earlier route decisions below are historic
 
 ## Done
 
+- [x] Limit the ty pre-commit hook to Python and stub files and test its
+  selection alongside the existing local and hosted type rules.
+
+- [x] Keep the toolchain hold from #1487 and cover the package name
+  Renovate uses for setup-python. Check both paper environments against
+  regex 2026.12.23 from #1485 and retain the exact pin check from #1489.
+  Require dashboard approval for the next change. Review existing proposals
+  separately. Full local and hosted checks remain open.
+
+- [x] Add the unfiltered CI workflow to the read-only merge conflict check.
+  Hosted pull request checks and default branch verification remain pending.
+
 - [x] Prepare the PR #1452 readability pin repair and the version/manifest-bound
   [Pyphen license choice](docs/reviews/dependencies/pyphen-0.19.0-license.md).
   Current-head hosted checks and complete repository qualification remain required.

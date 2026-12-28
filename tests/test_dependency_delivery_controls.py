@@ -100,6 +100,41 @@ def test_linting_group_does_not_capture_runtime_or_stub_packages(package: str) -
     assert package not in lint["matchPackageNames"]
 
 
+def test_renovate_holds_qualified_action_inputs_until_requalification() -> None:
+    config = json.loads((ROOT / "renovate.json").read_text())
+    # setup-python reports depName "python" but packageName "actions/python-versions".
+    tools = next(
+        rule
+        for rule in config["packageRules"]
+        if rule.get("matchManagers") == ["github-actions"]
+        and rule.get("enabled") is False
+    )
+    assert set(tools["matchPackageNames"]) == {
+        "actions/python-versions",
+        "python",
+        "astral-sh/uv",
+        "uv",
+        "rust",
+    }
+
+
+def test_renovate_separates_readability_updates_for_requalification() -> None:
+    config = json.loads((ROOT / "renovate.json").read_text())
+    assert ":dependencyDashboard" in config["extends"]
+    papers = next(
+        rule
+        for rule in config["packageRules"]
+        if rule.get("groupSlug") == "qualified-readability-regex"
+    )
+    assert papers["dependencyDashboardApproval"] is True
+    assert papers["matchManagers"] == ["pip_requirements"]
+    assert papers["matchPackageNames"] == ["regex"]
+    assert set(papers["matchFileNames"]) == {
+        "requirements-arxiv.txt",
+        "requirements-joss.txt",
+    }
+
+
 def test_renovate_uses_hosted_dashboard_schema() -> None:
     config = json.loads((ROOT / "renovate.json").read_text())
     # The hosted app now migrates the former flat option to this object.
