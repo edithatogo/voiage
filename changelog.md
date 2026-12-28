@@ -1,5 +1,9 @@
 # Changelog
 
+- Preview a maintenance patch from the public default branch with the
+  repository harness. Only the owner can request a new proposal branch.
+  Use public or synthetic prompts and review the resulting diff.
+
 - Check Python files and type stubs with ty during commits. Documentation and
   workflow files no longer produce Python syntax errors.
 
