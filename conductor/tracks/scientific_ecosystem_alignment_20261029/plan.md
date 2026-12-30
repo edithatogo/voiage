@@ -22,6 +22,11 @@ The [v3 lint correction handoff](digital-equity-manski-20261230-v3.json)
 preserves the successful bounded native/installed tests and the failed full
 workspace Clippy gate. Its two source corrections retain the numerical and
 wire contracts; exact-successor checks and review remain required.
+The [v4 operational correction handoff](digital-equity-manski-20261230-v4.json)
+preserves the three failed operational assertions and records the new hosted
+job in workflow policy checks and the explicit module inventory. Historical
+audit bytes and numerical contracts remain unchanged; current-revision hosted
+and local acceptance gates remain open.
 
 - [x] Reconcile current source, active ownership and reusable evidence.
 - [~] Reconcile accepted provider and capacity packets through the existing integrator.

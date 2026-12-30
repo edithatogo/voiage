@@ -364,7 +364,11 @@ class TestQualityGatePolicyCompliance:
         )
 
         assert workflow["permissions"] == {}
-        assert set(workflow["jobs"]) == {"python-compatibility", "abi3-platforms"}
+        assert set(workflow["jobs"]) == {
+            "python-compatibility",
+            "abi3-platforms",
+            "bounded-outcome-provider",
+        }
         assert all(
             job["permissions"] == {"contents": "read"}
             for job in workflow["jobs"].values()
