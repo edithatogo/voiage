@@ -13,6 +13,8 @@ on:
       - "tests/test_python_rust_bridge.py"
       - "tests/test_python_rust_bridge_workflow.py"
       - "tests/test_runtime_adapter.py"
+      - "tests/test_manski.py"
+      - "specs/partial-identification/**"
       - "tests/test_rust_workspace_contract.py"
       - "tests/packaging/**"
       - "scripts/validate_wheel_tags.py"
@@ -29,6 +31,8 @@ on:
       - "tests/test_python_rust_bridge.py"
       - "tests/test_python_rust_bridge_workflow.py"
       - "tests/test_runtime_adapter.py"
+      - "tests/test_manski.py"
+      - "specs/partial-identification/**"
       - "tests/test_rust_workspace_contract.py"
       - "tests/packaging/**"
       - "scripts/validate_wheel_tags.py"
@@ -45,6 +49,73 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  bounded-outcome-provider:
+    name: Exact bounded-outcome provider
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      VOIAGE_SOURCE_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+      VOIAGE_SOURCE_CLEAN: "true"
+    steps:
+      - name: Check out exact provider revision
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind the reviewed source tree
+        run: |
+          test "$(git rev-parse HEAD)" = "$VOIAGE_SOURCE_REVISION"
+          echo "VOIAGE_SOURCE_TREE_GIT_OID=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_ENV"
+          echo "SOURCE_DATE_EPOCH=$(git show -s --format=%ct HEAD)" >> "$GITHUB_ENV"
+      - name: Install uv
+        uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
+        with:
+          version: "0.13.6"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.15.2"
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: "1.99.1"
+      - name: Install frozen provider and focused tests
+        run: uv sync --frozen --no-default-groups --group focused-tests
+      - name: Compare native bounds with the independent four-mean oracle
+        run: cargo test --manifest-path rust/Cargo.toml --locked -p voiage-numerics --test manski
+      - name: Test exact fraction parsing at the native boundary
+        run: PYO3_PYTHON="$PWD/.venv/bin/python" cargo test --manifest-path rust/Cargo.toml --locked -p voiage-python manski
+      - name: Verify installed typed interchange and provider contract
+        run: uv run --frozen --no-sync python -I scripts/run_installed_pytest.py -o addopts='' tests/test_manski.py --junitxml="$RUNNER_TEMP/manski-tests.xml"
+      - name: Record and verify the exact native provider identity
+        run: |
+          uv run --frozen --no-sync python -I - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from voiage._core import runtime_info
+
+          info = runtime_info()
+          assert info["source_revision"] == os.environ["VOIAGE_SOURCE_REVISION"]
+          assert info["source_tree_git_oid"] == os.environ["VOIAGE_SOURCE_TREE_GIT_OID"]
+          assert info["source_dirty"] is False
+          Path(os.environ["RUNNER_TEMP"], "manski-provider.json").write_text(json.dumps(info, indent=2))
+          PY
+      - name: Retain bounded provider evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: bounded-outcome-provider
+          path: |
+            ${{ runner.temp }}/manski-tests.xml
+            ${{ runner.temp }}/manski-provider.json
+          if-no-files-found: warn
+
   python-compatibility:
     name: Wheel contract (CPython ${{ matrix.python }})
     runs-on: ubuntu-24.04

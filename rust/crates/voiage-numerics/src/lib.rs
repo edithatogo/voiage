@@ -22,6 +22,7 @@ mod evsi_resume;
 mod evsi_study_models;
 mod frontier_research;
 mod heterogeneity;
+mod manski;
 mod sequential_evsi;
 mod signed_social_information;
 mod simulation_outcome_adapter;
@@ -72,6 +73,7 @@ pub use frontier_research::{
     JointResearchImplementationResult, TransportBiasEvsiBound,
 };
 pub use heterogeneity::{heterogeneity, HeterogeneityKernelResult};
+pub use manski::{manski_bounds, ManskiBounds, ManskiInput, MonotoneTreatmentResponse};
 pub use sequential_evsi::{sequential_evsi, ObservationChannel, SequentialEvsi};
 pub use signed_social_information::{
     evaluate_signed_social_information, SignedDesignEvaluation, SignedInformationDesign,

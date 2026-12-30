@@ -353,6 +353,15 @@ def compute_credal_decisions(problem_json: str, *, max_bases: int) -> dict[str, 
     return dict(result)
 
 
+def compute_manski_bounds(request_json: str) -> dict[str, object]:
+    """Calculate bounded-outcome intervals and preserve exact fractions."""
+    try:
+        result = _native().compute_manski_bounds(request_json)
+    except Exception as error:
+        _raise_native_error(error)
+    return dict(result)
+
+
 def compute_evsi_variance(
     prior_target_samples: list[float],
     posterior_variances: list[float],

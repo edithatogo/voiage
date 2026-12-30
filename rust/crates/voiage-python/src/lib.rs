@@ -7,6 +7,7 @@
 
 mod censored_evsi;
 mod credal;
+mod manski;
 mod signed_social_information;
 
 use pyo3::buffer::PyBuffer;
@@ -2206,6 +2207,7 @@ fn core_module(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(compute_structural_evppi, module)?)?;
     module.add_function(wrap_pyfunction!(compute_dominance, module)?)?;
     module.add_function(wrap_pyfunction!(credal::compute_credal_decisions, module)?)?;
+    module.add_function(wrap_pyfunction!(manski::compute_manski_bounds, module)?)?;
     module.add_function(wrap_pyfunction!(
         censored_evsi::compute_censored_sequential_evsi,
         module

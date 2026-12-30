@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0.0",
+  "handoff_id": "digital-equity-manski-20261230-v1",
+  "owning_repository": "edithatogo/voiage",
+  "upstream_base_revision": "cbe2af5bf092d0a2e03dba7b49dcdce0bb7d3c58",
+  "upstream_base_tree": "ae1d09a7559e7a67c17b2b4765f5c61062680f8c",
+  "consumer_control_repository": "edithatogo/digitalequity",
+  "consumer_control_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "method": "manski_four_conditional_means_v1",
+  "status": "implemented_not_qualified",
+  "stage_a_accepted": false,
+  "stage_b_authorised": false,
+  "empirical_acceptance": false,
+  "publication_authorised": false,
+  "ownership_evidence": "conductor/archive/tobac_credal_endogenous_voi_20261110/spec.md assigns generic credal/imprecise-probability calculation to Voiage; consumer restrictions and scientific acceptance remain consumer-owned.",
+  "precision_policy": "Exact canonical rational values; caller chooses decimal or binary64 semantics explicitly. Existing credal binary64 policy unchanged.",
+  "source_files_sha256": {
+    "rust/crates/voiage-numerics/src/lib.rs": "4ce96143247125685e62b4d4b199a522257269f2da1b45351adf391d9672c767",
+    "rust/crates/voiage-numerics/src/manski.rs": "fc4fe943c91d4ad32ce9b05d0cb975a6fab65c68c8b18790bfccf38b2c3abed3",
+    "rust/crates/voiage-numerics/tests/manski.rs": "466cbb5e19401da296d9829a157459422c5027d4843b3c57af3ef64ec160fdd8",
+    "rust/crates/voiage-python/src/lib.rs": "ecf80f18c1e697654f837a5d0bba88352c080d347eeae5142b1d2a6e6e23fe00",
+    "rust/crates/voiage-python/src/manski.rs": "89342073ddc2ea6cc97b9bd068ecc8a5c58e16d15326432cedbb2de14697bca6",
+    "voiage/_runtime.py": "bf562cf9d37e57a2b4a47c4f46bcf16f50fc878d61b2696113608380b7a7500b",
+    "voiage/experimental/__init__.py": "354b6b7eef01c2bdb07dd63b502c1d68aa22f701fa84e1caae7a28b813fe5e98",
+    "voiage/experimental/manski.py": "98dff0cb235fddd9a96d432596ad07453225d9c554df6319bd1aa081f8096d89",
+    "tests/test_manski.py": "b8fa29d14e093ecbf7a54fbe2f3c3e38e723356a745379ff188834c6a0c6955a",
+    "specs/partial-identification/v1/manski.schema.json": "de903dc642f40e2f18df6b333c9d88c56e655db16d608713a390b43ada0e62f6",
+    ".github/workflows/python-rust-bridge.yml": "bec87f613e7cba04d6bb6298f1d1df1e3920639455acef929a65d196323bbfac"
+  },
+  "local_environment": {
+    "python": "3.15.2",
+    "rustc": "1.99.0",
+    "ruff": "0.17.8",
+    "source_materialization": "Every materialized main blob verified by Git object ID; complete upstream tree and signed main commit reconstructed exactly; unmaterialized full-repository files not treated as present.",
+    "python_dependencies": "Read-only packages from an existing environment, including Arrow26.0.0, Polars2.1.0 and Pydantic2.14.2; not the frozen Voiage lock."
+  },
+  "passing_local_checks": [
+    "cargo fmt --all --check after formatting",
+    "ruff check on the changed Python adapter/runtime/tests",
+    "ruff format --check on the new Python method/tests",
+    "git diff --check",
+    "JSON Schema Draft2020-12 structural validation",
+    "5 pre-native strict-boundary tests"
+  ],
+  "terminal_checks": [
+    {
+      "name": "manski-native",
+      "command": [
+        "cargo",
+        "test",
+        "--manifest-path",
+        "rust/Cargo.toml",
+        "--locked",
+        "--offline",
+        "-p",
+        "voiage-numerics",
+        "--test",
+        "manski"
+      ],
+      "exit_code": 101,
+      "log_sha256": "9aa4a49215867ee166f335bc5cc5be095087cb43289a4d4f312fc82d1fd2c7b6",
+      "retained_local_log": "/workspace/scratch/743d1e6bd057/voiage-evidence/manski-native.log",
+      "status": "blocked",
+      "reason": "Existing workspace dependency opentelemetry is absent from the offline Cargo cache; compilation did not start."
+    },
+    {
+      "name": "manski-python",
+      "command": [
+        "/workspace/scratch/743d1e6bd057/voiage-manski/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "-o",
+        "addopts=",
+        "tests/test_manski.py",
+        "-q"
+      ],
+      "exit_code": 1,
+      "log_sha256": "3c56bd522ec67e46e70efca04d3be4fb74d91ac2ff1a9c80b3fa79e3e22649af",
+      "retained_local_log": "/workspace/scratch/743d1e6bd057/voiage-evidence/manski-python.log",
+      "status": "blocked",
+      "reason": "5 pre-native adapter controls passed; 19 tests failed because the candidate native voiage._core extension has not been built. No numerical or interchange parity acceptance is claimed.",
+      "passed": 5,
+      "failed": 19
+    },
+    {
+      "name": "full-local-tox",
+      "command": [
+        "/workspace/scratch/743d1e6bd057/voiage-manski/.venv/bin/python",
+        "-m",
+        "tox",
+        "run-parallel",
+        "-p",
+        "2"
+      ],
+      "exit_code": 1,
+      "log_sha256": "523cc461b142c8515221b1828f5648c9ef17928eaf1a0bb83b11cd77a28cf7a7",
+      "retained_local_log": "/workspace/scratch/743d1e6bd057/voiage-evidence/full-local-tox.log",
+      "status": "blocked",
+      "reason": "The required full local tox command could not start because tox is not installed. Sparse source materialization also cannot support the full repository gate."
+    }
+  ],
+  "required_native_checks": [
+    "cargo test --manifest-path rust/Cargo.toml --locked -p voiage-numerics --test manski",
+    "PYO3_PYTHON=.venv/bin/python cargo test --manifest-path rust/Cargo.toml --locked -p voiage-python manski",
+    "uv run --frozen --no-sync python -I scripts/run_installed_pytest.py -o addopts='' tests/test_manski.py",
+    "All existing protected repository gates and full tox final-candidate gate"
+  ],
+  "hosted_check": "Python Rust Bridge CI / Exact bounded-outcome provider checks out the explicit reviewed head, verifies native identity, runs the independent 432-case oracle and typed/known-answer tests, and retains JUnit plus native provenance. Execution is pending in this receipt.",
+  "remaining_acceptance": [
+    "Three independent frozen-tree agent reviews",
+    "Exact reviewed upstream revision merged through protection",
+    "Passing native and ArrowIPC/Parquet independent-decode qualification",
+    "Independent Digital Equity frozen-control comparison including decimal/binary64 distinction",
+    "Receiving acceptance and rollback receipt from Digital Equity integrator"
+  ],
+  "rollback": "Keep Digital Equity production Manski implementation active and retain independent historical controls. If this provider fails qualification or later regresses, do not receive it or revert only the receiving adapter/pin. No Digital Equity production path has been changed or retired."
+}

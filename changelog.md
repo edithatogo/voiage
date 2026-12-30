@@ -1,5 +1,11 @@
 # Changelog
 
+- Add experimental exact-rational bounded-outcome Manski intervals through
+  the Rust core and Arrow/Polars input boundary. Preserve missingness, MTR/MTS
+  incompatibility, outcome units, provider identity and publication holds.
+  Existing binary64 credal semantics remain unchanged; receiving qualification
+  is tracked in the scientific ecosystem alignment plan.
+
 - Preview a maintenance patch from the public default branch with the
   repository harness. Only the owner can request a new proposal branch.
   Use public or synthetic prompts and review the resulting diff.
