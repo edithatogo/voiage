@@ -120,3 +120,37 @@ from the safe hosted summary and are explicitly unverified. The Repository
 Standards owner must execute the recognizer, review any exact nonidentifier
 entries with neighboring positive controls, receive the shared change, and
 return a qualified pin. There is no consumer exclusion or privacy-gate waiver.
+
+## Build and provenance successor — 30 December 2026
+
+Candidate `25314a4309191e4afb16a888de3d7750c94827d5` resolves the original
+Q02 and TOBAC arithmetic failures. Its installed CPython 3.15.2 bridge passed
+30 smoke tests and 22 backend tests. R package checks and installed native
+smokes passed on Linux, macOS and Windows. These observations belong to that
+candidate; they do not qualify a later revision or the whole workflow.
+
+The same candidate exposed three further failures. New legacy-checkpoint tests
+formatted a digest array with an unsupported hexadecimal trait. A core test
+assertion did not match the Rust formatter. The R submission-readiness validator
+still pinned the previous R source tree. The [v3 handoff](evpi-common-offset-20261230-v3.json)
+preserves all failed logs and the independent request for changes.
+
+This successor uses the existing byte-wise digest encoding in the checkpoint
+tests and applies the required test formatting. The numerical implementation
+before the core test module is byte-identical. A new R requalification record
+pins the changed source tree and the observed failed workflow, including its
+four successful R jobs. It retains `hosted_pending` and explicitly denies
+whole-workflow qualification. All historical distribution and requalification
+receipts remain unchanged.
+
+The 24 focused provenance tests pass in the available Python 3.15.1 source
+profile. They use a real isolated Git snapshot to check the candidate tree and
+reject altered revision, run, job, source and qualification claims. All five
+Rust files changed by this PR pass the formatter. These local checks do not
+establish native compilation or installed-package acceptance.
+
+The corrected candidate still requires native and installed checks, independent
+review and the existing full-tox workflow before protected receiving. The prior
+local resource-guard refusal remains recorded. The workstream 2 privacy handoff,
+16 one-ULP oracle differences, accepted downstream pin and publication hold
+remain unchanged. No production implementation is retired.

@@ -208,14 +208,12 @@ mod tests {
         assert!(registered_tests_are_live(&case, "evpi::tests::exists: test\n", "").is_ok());
         assert!(registered_tests_are_live(&case, "evpi::tests::other: test\n", "").is_err());
         assert!(registered_tests_are_live(&case, "evpi::tests::exists: benchmark\n", "").is_err());
-        assert!(
-            registered_tests_are_live(
-                &case,
-                "evpi::tests::exists: test\n",
-                "evpi::tests::exists: test\n"
-            )
-            .is_err()
-        );
+        assert!(registered_tests_are_live(
+            &case,
+            "evpi::tests::exists: test\n",
+            "evpi::tests::exists: test\n"
+        )
+        .is_err());
         let mut wrong_path = case;
         wrong_path["independent_references"][0]["implementation_test"] =
             "elsewhere.rs::exists".into();

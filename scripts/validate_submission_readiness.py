@@ -104,9 +104,12 @@ R_DISTRIBUTION_OBJECTS = {
     "rust/crates/voiage-ffi": "b9f6728a6f7ae5ee8ef6018ca4dbbce404861266",
     "specs/numerical-reference": "bb3ca823420fbe8f95b85b9c92ce07b3988cea2b",
 }
-# The optional Python minimum and Q02 Rust EVPI authority alignment changed in
-# this exact R source tree; this is pending requalification, never inherited acceptance.
-R_Q02_PENDING_TREE = "ea0ab59da73a17d43deaeb5d098b40702b4c03a1"
+# The EVPI expected-regret correction changed this exact R source tree.
+# Partial hosted successes do not establish complete workflow qualification.
+R_EVPI_PENDING_TREE = "7c5c0b8bd716d344c202a0c71dae6cb3a43912bf"
+R_PENDING_REQUALIFICATION = Path(
+    "specs/submission-readiness/r-workflow-requalification-20261230-evpi-offset.json"
+)
 R_MANUAL_RECEIPT = {
     "path": "conductor/tracks/remaining_backlog_delivery_20260831/r-manual-check-20260901.json",
     "sha256": "520af27e4d3463d9e9404c06e64e86d5a38a9db66bb3cb77e8338ac014fdf3a7",
@@ -213,9 +216,9 @@ def validate_r_distribution_evidence(
         ):
             continue  # Historical execution only; no current-workflow claim.
         if relative == "r-package/voiageR" and not require_current_workflow:
-            if _git_object(root, "HEAD", relative) != R_Q02_PENDING_TREE:
+            if _git_object(root, "HEAD", relative) != R_EVPI_PENDING_TREE:
                 raise ValueError("R pending runtime source tree does not match")
-            continue  # Exact new metadata is unqualified; retain the old receipt.
+            continue  # Exact new runtime is pending; retain the old receipt.
         # Hosted pull-request checkouts are deliberately shallow and need not
         # contain either recorded commit.  The receipt and constants pin both
         # observations; resolve the exact checked-out candidate independently
@@ -625,10 +628,7 @@ def validate_ropensci_evidence(path: Path, root: Path) -> dict[str, Any]:
     pending = statuses.get("current-source-distribution-evidence") == "hosted_pending"
     if pending:
         record = json.loads(
-            (
-                root
-                / "specs/submission-readiness/r-workflow-requalification-20261126-q02-rust-authority.json"
-            ).read_text(encoding="utf-8")
+            (root / R_PENDING_REQUALIFICATION).read_text(encoding="utf-8")
         )
         content = (root / ".github/workflows/bindings-ci.yml").read_bytes()
         digest = hashlib.sha256(content).hexdigest()
@@ -644,13 +644,18 @@ def validate_ropensci_evidence(path: Path, root: Path) -> dict[str, Any]:
         prior_py315_digest = (
             "89049b7069a8a122a14322159a7790c8c3926d2819713ce7612b23dc4dca5eb7"
         )
-        previous_path = "specs/submission-readiness/r-workflow-requalification-20261116-stepsecurity.json"
-        previous_digest = (
+        prior_security_path = "specs/submission-readiness/r-workflow-requalification-20261116-stepsecurity.json"
+        prior_security_digest = (
             "26fe50862459d3e8a2fe8e086d33f37581a8ed980a3f907d9bb8065a82623318"
+        )
+        previous_path = "specs/submission-readiness/r-workflow-requalification-20261126-q02-rust-authority.json"
+        previous_digest = (
+            "d72118be6f0137aa9db5477b3011c00c30f96da8f07bd5faf1338ba9411ed7af"
         )
         for relative, expected in (
             (historical_path, historical_digest),
             (prior_py315_path, prior_py315_digest),
+            (prior_security_path, prior_security_digest),
             (previous_path, previous_digest),
         ):
             if hashlib.sha256((root / relative).read_bytes()).hexdigest() != expected:
@@ -658,17 +663,36 @@ def validate_ropensci_evidence(path: Path, root: Path) -> dict[str, Any]:
         if record != {
             "state": "hosted_pending",
             "workflow_sha256": digest,
-            "unqualified_r_source_tree": R_Q02_PENDING_TREE,
+            "unqualified_r_source_tree": R_EVPI_PENDING_TREE,
             "historical_receipt": R_DISTRIBUTION_RECEIPT.as_posix(),
             "reason": (
-                "Python 3.15.2, workflow security instrumentation, and Q02 Rust EVPI "
-                "numerical-authority alignment require fresh hosted qualification."
+                "EVPI expected-regret arithmetic, range policy and installed R controls "
+                "changed the R source tree. Scoped installed checks passed, but the "
+                "complete hosted workflow failed; qualification remains pending."
             ),
             "current_workflow_qualified": False,
-            "new_hosted_execution_claimed": False,
+            "new_hosted_execution_claimed": True,
             "previous_requalification": {
                 "path": previous_path,
                 "sha256": previous_digest,
+            },
+            "hosted_observation": {
+                "head_sha": "25314a4309191e4afb16a888de3d7750c94827d5",
+                "reviewed_tree": "de14c8bcba14ddb01a3e10c07860abde1e0aea7a",
+                "run_id": 52756852844,
+                "url": "https://github.com/edithatogo/voiage/actions/runs/52756852844",
+                "conclusion": "failure",
+                "successful_jobs": {
+                    "R package-development checks": 163287378051,
+                    "R installed native smoke (macos-latest)": 163287378309,
+                    "R installed native smoke (windows-latest)": 163287378350,
+                    "R installed native smoke (ubuntu-latest)": 163287378394,
+                },
+                "failed_jobs": {
+                    "Rust workspace (MSRV 1.85)": 163287378472,
+                    "Rust workspace": 163287378528,
+                },
+                "scope": "Partial execution for the exact unchanged R source tree; not complete workflow, distribution, scientific or publication acceptance.",
             },
         }:
             raise ValueError("R workflow requalification boundary is invalid")

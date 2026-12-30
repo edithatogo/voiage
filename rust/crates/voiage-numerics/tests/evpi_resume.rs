@@ -281,12 +281,12 @@ fn save_legacy_progress(input: &SampleMatrix, completed: usize, store: &Checkpoi
             input_digest.update(value.to_bits().to_le_bytes());
         }
     }
-    let identity = CheckpointIdentity::new(
-        format!("model:{:x}", input_digest.finalize()),
-        "deterministic",
-        "evpi:evpi-sorted-v1",
-    )
-    .unwrap();
+    let mut model_input = String::from("model:");
+    for byte in input_digest.finalize() {
+        write!(model_input, "{byte:02x}").unwrap();
+    }
+    let identity =
+        CheckpointIdentity::new(model_input, "deterministic", "evpi:evpi-sorted-v1").unwrap();
     let divisor = f64::from(u32::try_from(rows).unwrap());
     let mut payload = Vec::new();
     for row in input.rows().take(completed) {
@@ -295,11 +295,15 @@ fn save_legacy_progress(input: &SampleMatrix, completed: usize, store: &Checkpoi
             payload.extend_from_slice(&(value / divisor).to_bits().to_le_bytes());
         }
     }
+    let mut payload_digest = String::from("sha256:");
+    for byte in Sha256::digest(&payload) {
+        write!(payload_digest, "{byte:02x}").unwrap();
+    }
     let checkpoint = ExecutionCheckpoint::new(
         identity,
         u64::try_from(completed).unwrap(),
         u64::try_from(completed).unwrap(),
-        format!("sha256:{:x}", Sha256::digest(&payload)),
+        payload_digest,
     )
     .unwrap();
     store.save_with_payload(&checkpoint, &payload).unwrap();
