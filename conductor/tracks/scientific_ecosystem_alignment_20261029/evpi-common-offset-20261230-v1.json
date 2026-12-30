@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0.0",
+  "finding_id": "EVPI-COMMON-OFFSET-1",
+  "status": "implemented_not_qualified",
+  "owner_workstream": 3,
+  "repository": {
+    "full_name": "edithatogo/voiage",
+    "id": 1012862812,
+    "base_revision": "cbe2af5bf092d0a2e03dba7b49dcdce0bb7d3c58",
+    "accepted_provider_revision": "e69341fa6e38c41a9f7fa4b8ea094c699041c24d"
+  },
+  "candidate_source_sha256": {
+    "rust/crates/voiage-numerics/src/evpi.rs": "10d3a39af6d0d1afed690b2bf7b7e45449d0084a7bce47961e729eb1d305ef48",
+    "voiage/methods/blocker_bounty.py": "adb7663d76109327450a46783863a6bb5605b8d697a0fa6a438f1fdd04cdce07",
+    "tests/test_evpi_common_offset.py": "87dc84270b845a015af1bfadab3ec1db2214ffcb7057ec3add3e426a264544f5",
+    "tests/fixtures/evpi_common_offset/source_finite_family_v1.json": "a12ed055a6f191c8c0c49e5279998b06a4509cd07bdfc25e5d16ce5f62f6f933",
+    ".github/workflows/ci.yml": "0da0efe88669aea87c4826579035105a5d54234d0e36798dcc9ebb19a2960203"
+  },
+  "original_failure": {
+    "represented_binary64_matrix": [
+      [
+        10000000000000000,
+        10000000000000002
+      ],
+      [
+        10000000000000002,
+        10000000000000000
+      ]
+    ],
+    "exact_evpi": 1,
+    "local_reference_by_rows": {
+      "2": 2,
+      "20": 0,
+      "40": 0,
+      "200": 0
+    },
+    "provider_python_by_rows": {
+      "2": "minimum sample count refusal",
+      "20": 2,
+      "40": 2,
+      "200": 2
+    },
+    "standalone_accepted_rust_by_rows": {
+      "2": 2,
+      "20": 0,
+      "40": 0,
+      "200": 2
+    },
+    "provider_evppi_known_state_by_rows": {
+      "20": 0,
+      "40": 0,
+      "200": 0
+    }
+  },
+  "local_evidence": {
+    "profile": "source and standalone exact-source Rust arithmetic; not native provider acceptance",
+    "kernel_cases": 1029,
+    "kernel_exact_matches_or_refusals": 1029,
+    "kernel_input_sha256": "ce88145139a0448dae98b9f2bc0cd937799f259c45935f018806572e7dee912c",
+    "kernel_output_sha256": "78950b69dcd0c3a4b0300bb7a4e145380e08f69b573bef5c4943911c0b5f4129",
+    "source_profile_passed": 217,
+    "public_native_deselected": 22,
+    "focused_ci_cases": 239,
+    "finite_family_cases": 192,
+    "max_evppi_absolute_change": 2.220446049250313e-16,
+    "changed_gate_rankings": 0,
+    "unchanged_finite_family_absolute_tolerance": 1e-10,
+    "quadrature_matches": "exact",
+    "source_runtime": {
+      "python": "3.15.1",
+      "numpy": "2.5.4",
+      "pytest": "9.2.0"
+    },
+    "standalone_rust_version": "1.99.0"
+  },
+  "full_local_gate": {
+    "command": ".venv/bin/tox run-parallel -p 2",
+    "guard_exit_code": 125,
+    "reason": "insufficient_free_space",
+    "child_executed": false,
+    "minimum_free_mib": 2048,
+    "guard_interpreter": "3.12.16",
+    "resource_report_sha256": "88cff0ca96997cae2ab5ca007b385b62ec089858068297053d9bdec068666d5e",
+    "additional_limitation": "Repository Python 3.15 and tox environment unavailable after workspace reconnection; no substitute acceptance claimed."
+  },
+  "remaining_gates": [
+    "Exact-candidate native PyO3 and installed tests",
+    "Required protected CI and full local acceptance",
+    "Independent frozen-source panel",
+    "Sequential shared changelog/task/plan update by receiving integrator",
+    "Downstream pinned provider and reference correction, typed replay, acceptance and rollback evidence"
+  ],
+  "historical_receipts_changed": false,
+  "downstream_source_changed": false,
+  "production_implementations_retired": [],
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "public_promotion_hold": true
+}
