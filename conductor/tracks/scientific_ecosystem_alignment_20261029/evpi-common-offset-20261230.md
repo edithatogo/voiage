@@ -218,3 +218,44 @@ Those successes retain their parent identity. The test-only successor must
 pass its exact hosted checks before the final full-tox run, independent review,
 privacy receiving and protected upstream merge. No downstream change or
 production retirement is authorized by these synthetic controls.
+
+## CLI compatibility successor — 30 December 2026
+
+The frozen `80689a1` final full-tox run passed 6,598 tests, with 35 skips and
+one expected failure. Its only failing environment was type checking: newly
+resolved Typer 0.33.0 marks six `Option(min=1)` overloads as deprecated. The
+[v6 handoff](evpi-common-offset-20261230-v6.json) preserves the exact failed
+run, job, archive and log. Those successful test results do not turn the
+failed full gate into acceptance.
+
+One typed callback now checks the six ingestion resource-limit options after
+Typer's existing integer conversion. Values below one raise `BadParameter`;
+invalid input retains syntax exit code two and never reaches ingestion or
+output writes. Defaults, accepted integer representations and the absence of
+an upper clamp are preserved. This uses the existing callback API rather
+than the newer `ge` argument, which is absent from the locked Typer 0.30.1.
+Numerical implementations, frozen controls, dependency ranges, locks,
+workflow gates and typechecking rule policy remain unchanged.
+
+The 84 focused command-boundary tests pass with both Typer 0.30.1 and 0.33.0.
+All 28 existing ingestion CLI tests also pass in the source profile. The
+combined 112-test coverage run exercises all four callback lines and both
+branches. Independent predecessor/candidate invocation across 144 cases per
+version gives 576 total invocations and no differences in exit code, forwarded
+integer limits or output-file creation. Whole-source `ty` 0.0.115 passes with
+the same rule policy after reproducing all six predecessor diagnostics.
+
+The callback API and all 84 focused cases also work with Typer 0.9.0 and its
+historical Click 8.1.8 stack. This does not qualify that stack as a current
+dependency graph. Combining Typer 0.9.0 with today's Click 8.5.1 produces the
+same pre-existing help-construction error on both predecessor and successor.
+The declared dependency range is not claimed as fully qualified, and no range
+is narrowed to hide that limitation.
+
+These are bounded CPython 3.15.2 source checks. The local dependency profile
+uses read-only Digital Equity packages, including PyArrow 27.0.0, and does
+not establish installed-provider acceptance. The exact successor must pass
+native and installed checks, unchanged coverage gates, the final full-tox
+run and independent review before protected receiving. The integrator owns
+that dispatch and the existing privacy dependency. No production
+implementation is retired and no publication hold is lifted.
