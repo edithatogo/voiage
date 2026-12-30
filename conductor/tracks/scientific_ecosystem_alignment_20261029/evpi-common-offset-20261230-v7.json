@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0.0",
+  "finding_id": "EVPI-COMMON-OFFSET-1",
+  "successor_reason": "EVPI-GOV-007: native runner ANSI styling splits option names inside the V6 test display assertions",
+  "status": "implemented_not_qualified",
+  "owner_workstream": 3,
+  "repository": {
+    "full_name": "edithatogo/voiage",
+    "id": 1012862812,
+    "base_revision": "cbe2af5bf092d0a2e03dba7b49dcdce0bb7d3c58",
+    "parent_candidate": "cba43c9690eb8a9a7abc4ce89fd6e63a281b21b6",
+    "parent_tree": "34d64c76de85f55cf40fe2383db9718ec3318ff2",
+    "pull_request": "https://github.com/edithatogo/voiage/pull/1500"
+  },
+  "ownership": "Only the existing CLI resource-limit test file, this additive handoff and the scoped EVPI note change. The integrator retains workflows, shared registers, final full-tox dispatch, privacy dependencies and protected receiving.",
+  "test_file_sha256": {
+    "tests/test_standardized_ingestion_cli_limits.py": "35c4e842927665e4a1d183ad495ccf1e2fb1d834867dba1eeaddd71688817e10"
+  },
+  "unchanged_source_bindings_sha256": {
+    "rust/crates/voiage-numerics/src/evpi.rs": "b6d1dad374ae17d0e6553ff952198e8430c6f665a8fd336ae1ff2e170fae7f98",
+    "rust/crates/voiage-numerics/src/evpi_resume.rs": "78b896c3e9eb9e51314f79ca918d49d2b874719f9e94a126d088fc5e9fb973fb",
+    "voiage/methods/blocker_bounty.py": "adb7663d76109327450a46783863a6bb5605b8d697a0fa6a438f1fdd04cdce07",
+    "voiage/main_backends.py": "46dd8025985c08f05b7f21a93c6d69b5cc36bc850ade8954657a6fa9a079f2da",
+    "voiage/contracts/kernel.py": "3fab318d64ee079cf4ac16b86a739ad9bf2be771e8e9c788d49b58e16bc7f304",
+    "r-package/voiageR/src/rust/src/lib.rs": "106d4bebddc2ca51ee28b3256375f894499693cc25bb0abfe1d3dea302ee9305",
+    "tests/fixtures/evpi_common_offset/source_finite_family_v1.json": "a12ed055a6f191c8c0c49e5279998b06a4509cd07bdfc25e5d16ce5f62f6f933",
+    "tests/test_evpi_common_offset.py": "c371ae2cf0959ead0af5a12a61439c64a53220412be8c8c451c8a7e1a2b068f0",
+    "pyproject.toml": "bda607d935d8075df0413c319510a0c811955f5b35bbf2f520a0cc7490906850",
+    "uv.lock": "a33e4573226a0808932fe2d2408571ae2409e0f73584bb2a0555d5197e40d8a6",
+    "rust/Cargo.lock": "fe5e16ea30d4f59d1b9c37a5914238825309b3c12e196c5c5a53a0ec9e1be7ab",
+    "tox.ini": "27ace69f6a6b5ae07e505273faea8ca1403b8eed21b414888a104dfbc642490d",
+    ".github/workflows/ci.yml": "0da0efe88669aea87c4826579035105a5d54234d0e36798dcc9ebb19a2960203",
+    "voiage/ingestion/cli.py": "5c3decdc80deb4e9e9e0f12a99ccd92e116444876855322a57d7e89da0220c0a"
+  },
+  "correction": "Compare Click-unstyle normalized display text while preserving raw output, exit codes, captured policies and no-output assertions.",
+  "styled_regression": {
+    "additional_cases": 45,
+    "invalid_input_cases": 42,
+    "help_cases": 3,
+    "total_focused_cases": 129,
+    "assertion": "Every forced-style case requires actual ANSI bytes in the raw output.",
+    "fixture_controls": "Only forced-style cases clear NO_COLOR, set TERM=xterm-256color and FORCE_COLOR=1, enable the Typer cached FORCE_TERMINAL flag, and request color=True. Pytest monkeypatch restores settings after each case.",
+    "renderer_or_output_mocked": false,
+    "global_styling_disabled": false
+  },
+  "preserved_evidence": {
+    "handoff": "conductor/tracks/scientific_ecosystem_alignment_20261029/evpi-common-offset-20261230-v6.json",
+    "handoff_sha256": "2141036485bbf7149ca550b9e74f748033bda3edd288b429036d7b985378ac52",
+    "independent_governance_review_sha256": "9064f96f81ea58a6087293638b7b24e9d10a9a4b2eb0ae7b3b1144baccc818bf",
+    "original_hosted_failure": {
+      "run_id": 52783628248,
+      "job_id": 163378617842,
+      "conclusion": "failure",
+      "failed": 45,
+      "passed": 6637,
+      "skipped": 35,
+      "xfailed": 1,
+      "log_sha256": "034d84affa681abac1be721558349d576f6a5d9919570d7f59cee468ccccf6b9"
+    },
+    "superseded_full_tox": {
+      "run_id": 52784251868,
+      "head_sha": "cba43c9690eb8a9a7abc4ce89fd6e63a281b21b6",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "updated_at": "2026-12-30T15:57:09Z",
+      "cancellation_executed_by": "receiving integrator",
+      "qualification": false
+    },
+    "older_failures": "All previous numerical, coverage, typechecking, privacy and independent review records remain unchanged."
+  },
+  "source_qualification": {
+    "receipt_sha256": "9176515824ea97982e1f05d781fd0b69b6d13c3d7a0c28bd19600dcac2b89265",
+    "tested_test_tree": "aef67a686f24333241468c63a1b3a60368f7f044",
+    "python": "3.15.2",
+    "results": {
+      "typer0301": {
+        "focused": 129,
+        "existing_cli": 28,
+        "passed": 157
+      },
+      "typer0330": {
+        "focused": 129,
+        "existing_cli": 28,
+        "passed": 157
+      }
+    },
+    "negative_control": {
+      "typer": "0.30.1",
+      "mutation": "Omit only the two display-unstyle calls in a separate evidence copy.",
+      "failed": 45,
+      "passed": 84,
+      "all_failed_cases": "forced-style option-name comparisons",
+      "receipt_sha256": "bd920b2fd6dd3454a276889865866946d2476f0d2c24fe9ebc7ca320ce3254d2",
+      "repository_source_mutated": false
+    },
+    "ruff": "0.17.8; owned test file passes lint and formatting",
+    "profile": "Bounded source CLI checks reuse read-only DE dependencies including PyArrow27.0.0. These results do not establish installed/native acceptance.",
+    "retained_local_attempts": "The GITHUB_ACTIONS-only probe did not reproduce styling under NO_COLOR=1/TERM=dumb. An initial forced-style fixture correctly failed its ANSI-presence guard; the final fixture controls and restores those ambient settings. Initial formatting and diagnostic failures remain retained."
+  },
+  "remaining_gates": [
+    "Independently review this frozen test-only successor.",
+    "Pass exact-successor installed/native Operational Assurance and unchanged aggregate, critical, changed-line and branch coverage requirements.",
+    "The receiving integrator dispatches the unchanged final full-tox workflow; the cancelled predecessor run establishes no qualification.",
+    "Complete remaining privacy and protected upstream receiving requirements before downstream qualification or Stage B retirement."
+  ],
+  "runtime_source_changed": false,
+  "numerical_source_or_controls_changed": false,
+  "dependency_ranges_or_locks_changed": false,
+  "workflow_changed": false,
+  "gates_or_exclusions_changed": false,
+  "global_styling_disabled": false,
+  "historical_receipts_changed": false,
+  "downstream_source_changed": false,
+  "production_implementations_retired": [],
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "public_promotion_hold": true,
+  "stage_a_complete": false,
+  "stage_b_authorised": false
+}

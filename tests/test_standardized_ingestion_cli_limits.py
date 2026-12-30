@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, NoReturn
 
+from click import unstyle
 import pytest
+from typer import rich_utils
 from typer.testing import CliRunner
 
 from voiage.ingestion import cli
@@ -17,6 +19,21 @@ _COMMANDS = ("validate", "normalize", "calculate-from-dataset")
 _OPTIONS = ("--max-resource-bytes", "--max-resource-rows")
 _DEFAULT_BYTES = 512 * 1024 * 1024
 _DEFAULT_ROWS = 10_000_000
+
+
+@pytest.fixture(params=[False, True], ids=["ambient", "forced-style"])
+def force_styled_output(
+    request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch
+) -> bool:
+    """Exercise real Rich ANSI output as well as the ambient terminal mode."""
+    enabled = bool(request.param)
+    if enabled:
+        monkeypatch.delenv("NO_COLOR", raising=False)
+        monkeypatch.setenv("TERM", "xterm-256color")
+        monkeypatch.setenv("FORCE_COLOR", "1")
+        # Typer captures the force-terminal environment at import time.
+        monkeypatch.setattr(rich_utils, "FORCE_TERMINAL", True)
+    return enabled
 
 
 @pytest.fixture
@@ -114,13 +131,17 @@ def test_invalid_resource_limits_refuse_before_ingestion(
     raw_value: str,
     tmp_path: Path,
     captured_policies: list[SourceAccessPolicy],
+    force_styled_output: bool,
 ) -> None:
     arguments = [*_arguments(command, tmp_path), option, raw_value]
-    result = CliRunner().invoke(cli.app, arguments)
+    result = CliRunner().invoke(cli.app, arguments, color=force_styled_output)
+    output = unstyle(result.output)
 
-    assert result.exit_code == 2, result.output
-    assert "Invalid value" in result.output
-    assert option in result.output
+    assert result.exit_code == 2, output
+    assert "Invalid value" in output
+    assert option in output
+    if force_styled_output:
+        assert "\x1b[" in result.output
     assert captured_policies == []
     assert not (tmp_path / "output.arrow").exists()
 
@@ -129,10 +150,14 @@ def test_invalid_resource_limits_refuse_before_ingestion(
 def test_resource_limit_help_does_not_access_resources(
     command: str,
     captured_policies: list[SourceAccessPolicy],
+    force_styled_output: bool,
 ) -> None:
-    result = CliRunner().invoke(cli.app, [command, "--help"])
+    result = CliRunner().invoke(cli.app, [command, "--help"], color=force_styled_output)
+    output = unstyle(result.output)
 
-    assert result.exit_code == 0, result.output
-    assert "--max-resource-bytes" in result.output
-    assert "--max-resource-rows" in result.output
+    assert result.exit_code == 0, output
+    assert "--max-resource-bytes" in output
+    assert "--max-resource-rows" in output
+    if force_styled_output:
+        assert "\x1b[" in result.output
     assert captured_policies == []

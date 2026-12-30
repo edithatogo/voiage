@@ -259,3 +259,33 @@ native and installed checks, unchanged coverage gates, the final full-tox
 run and independent review before protected receiving. The integrator owns
 that dispatch and the existing privacy dependency. No production
 implementation is retired and no publication hold is lifted.
+
+## Styled CLI test successor — 30 December 2026
+
+Operational Assurance on `cba43c9` passed 6,637 tests but failed 45 new
+display assertions: ANSI styling split literal option names in 42 refusal
+cases and three help cases. The refusal exit codes and initial error checks
+passed, but later policy and no-output assertions were not reached. The
+[v7 handoff](evpi-common-offset-20261230-v7.json) preserves the failed job,
+its full log and independent finding `EVPI-GOV-007`.
+
+The tests now use Click's existing `unstyle` function for display comparisons.
+Raw output remains available, and exit codes, captured-policy checks and
+no-output assertions remain intact. Each refusal and help case also runs
+with forced styling and must contain actual ANSI bytes. The fixture enables
+the real Rich renderer and restores its terminal settings after each case;
+it does not mock output or disable styling globally.
+
+All 129 focused cases and 28 existing ingestion CLI tests pass with both
+Typer 0.30.1 and 0.33.0. A separate negative control omitting only the two
+normalization calls fails all 45 forced-style cases while the other 84 pass.
+This verifies that the regression cases detect the observed display failure.
+The initial local no-colour diagnostic and formatting failures are retained.
+CLI runtime, numerical source, dependency locks and workflow gates are unchanged.
+
+The superseded full-tox run `52784251868` was cancelled by the integrator;
+the API confirms completion as cancelled at `2026-12-30T15:57:09Z`. It provides
+no qualification. These local source checks do not replace exact-successor
+installed execution, Operational Assurance, unchanged coverage requirements,
+full tox, privacy receiving or protected merge. No numerical qualification
+is repeated and no production implementation is retired by this test repair.
