@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0.0",
+  "handoff_id": "digital-equity-manski-20261230-v3",
+  "owning_repository": "edithatogo/voiage",
+  "method": "manski_four_conditional_means_v1",
+  "status": "implemented_not_qualified",
+  "stage_a_accepted": false,
+  "stage_b_authorised": false,
+  "empirical_acceptance": false,
+  "publication_authorised": false,
+  "previous_handoffs": [
+    {
+      "path": "conductor/tracks/scientific_ecosystem_alignment_20261029/digital-equity-manski-20261230-v1.json",
+      "sha256": "4a57ce27e83e496d18a64a8b0f90624962a51d3957cb82df114072690ad4d9f7",
+      "preserved_unchanged": true
+    },
+    {
+      "path": "conductor/tracks/scientific_ecosystem_alignment_20261029/digital-equity-manski-20261230-v2.json",
+      "sha256": "60c1b8d996a8eb24f52125d6e1edbed30ce110775dc8b2d80b9ab590abf1ad7e",
+      "preserved_unchanged": true
+    }
+  ],
+  "previous_candidate": {
+    "commit": "09406b1635df1a58b836d42c74771dc778dec591",
+    "tree": "bab04a04acaa536efab5bc9fe98555e1ddcefcb0"
+  },
+  "corrections": [
+    {
+      "diagnostic": "clippy::struct_field_names",
+      "path": "rust/crates/voiage-python/src/manski.rs",
+      "cause": "Parameter.parameter_id repeats the struct name under the required -D warnings gate.",
+      "change": "Use internal id with #[serde(rename = \"parameter_id\")], preserving the exact versioned request field and deny_unknown_fields behaviour."
+    },
+    {
+      "diagnostic": "missing_docs",
+      "path": "rust/crates/voiage-numerics/tests/manski.rs",
+      "cause": "The integration-test crate lacked crate-level documentation.",
+      "change": "Add a crate documentation comment describing the known-answer and independent four-mean controls."
+    }
+  ],
+  "numerical_kernel_changed": false,
+  "wire_contract_changed": false,
+  "workflow_or_gate_changed": false,
+  "source_files_sha256": {
+    "rust/crates/voiage-numerics/src/lib.rs": "4ce96143247125685e62b4d4b199a522257269f2da1b45351adf391d9672c767",
+    "rust/crates/voiage-numerics/src/manski.rs": "fc4fe943c91d4ad32ce9b05d0cb975a6fab65c68c8b18790bfccf38b2c3abed3",
+    "rust/crates/voiage-numerics/tests/manski.rs": "c57bcdf67322f36defddf225cbf582f65f4386dae825930f2e59a586bcc3b994",
+    "rust/crates/voiage-python/src/lib.rs": "ecf80f18c1e697654f837a5d0bba88352c080d347eeae5142b1d2a6e6e23fe00",
+    "rust/crates/voiage-python/src/manski.rs": "d4a3ab3da578179f5c77d9b52162b6b25e3889f90d689cc89d5b59e11865780f",
+    "voiage/_runtime.py": "bf562cf9d37e57a2b4a47c4f46bcf16f50fc878d61b2696113608380b7a7500b",
+    "voiage/experimental/__init__.py": "354b6b7eef01c2bdb07dd63b502c1d68aa22f701fa84e1caae7a28b813fe5e98",
+    "voiage/experimental/manski.py": "98dff0cb235fddd9a96d432596ad07453225d9c554df6319bd1aa081f8096d89",
+    "tests/test_manski.py": "b8fa29d14e093ecbf7a54fbe2f3c3e38e723356a745379ff188834c6a0c6955a",
+    "specs/partial-identification/v1/manski.schema.json": "de903dc642f40e2f18df6b333c9d88c56e655db16d608713a390b43ada0e62f6",
+    ".github/workflows/python-rust-bridge.yml": "f6545343a997660d184268af8561ce7e2db701e2845387d8913d090f5ddb0530"
+  },
+  "previous_bounded_qualification": {
+    "workflow_run_id": 52746943492,
+    "job_id": 163253939303,
+    "url": "https://github.com/edithatogo/voiage/actions/runs/52746943492/job/163253939303",
+    "source_revision": "09406b1635df1a58b836d42c74771dc778dec591",
+    "source_tree": "bab04a04acaa536efab5bc9fe98555e1ddcefcb0",
+    "conclusion": "success",
+    "numerics_tests": {
+      "passed": 3,
+      "failed": 0,
+      "independent_four_mean_cases": 432
+    },
+    "native_parser_tests": {
+      "passed": 2,
+      "failed": 0
+    },
+    "installed_python_tests": {
+      "passed": 24,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "exact_runtime_provenance": {
+      "source_revision": "09406b1635df1a58b836d42c74771dc778dec591",
+      "source_tree_git_oid": "bab04a04acaa536efab5bc9fe98555e1ddcefcb0",
+      "source_dirty": false,
+      "source_state_sha256": "351d5a0e6f765b80c90d5bafa9db7bb3ead5068ea5614f0bc636faed6f32035a",
+      "build_id": "901f3d7cfcc1241e07c1ea5512a95ab6482f56ddc40e37ee695f6244de1e6df6",
+      "rustc_version": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "cargo_lock_sha256": "fe5e16ea30d4f59d1b9c37a5914238825309b3c12e196c5c5a53a0ec9e1be7ab"
+    },
+    "artifact": {
+      "id": 18238928285,
+      "name": "bounded-outcome-provider",
+      "sha256": "8dd4a498713a3b831d0ad605e93e1321767146589713166df67c467fa7b8f6f2",
+      "retained_local_zip": "/workspace/scratch/743d1e6bd057/voiage-evidence/pr1499-09406b/native-artifact-09406b1.zip"
+    },
+    "decoded_log_sha256": "dcf70f24db05ca47c2780eac3f86a8a8814e8562802989b538ca6d7f99d38136",
+    "retained_local_log": "/workspace/scratch/743d1e6bd057/voiage-evidence/pr1499-09406b/bounded-provider-job-163253939303.log"
+  },
+  "previous_workspace_failure": {
+    "workflow_run_id": 52746943499,
+    "job_id": 163254089230,
+    "url": "https://github.com/edithatogo/voiage/actions/runs/52746943499/job/163254089230",
+    "checkout_revision": "09406b1635df1a58b836d42c74771dc778dec591",
+    "checkout_revision_verified_in_log": true,
+    "conclusion": "failure",
+    "command": "cargo clippy --workspace --all-targets --all-features --locked -- -D warnings",
+    "working_directory": "rust",
+    "exit_code": 101,
+    "diagnostics": [
+      "clippy::struct_field_names",
+      "missing_docs"
+    ],
+    "decoded_log_sha256": "9e8226b067a53eca1ad7d73b835ca27b9f21342902e6aaed2018f145c110231b",
+    "retained_local_log": "/workspace/scratch/743d1e6bd057/voiage-evidence/pr1499-09406b/rust-workspace-job-163254089230.log"
+  },
+  "local_checks": [
+    {
+      "command": "cargo fmt --manifest-path rust/Cargo.toml --all --check",
+      "status": "passed"
+    },
+    {
+      "command": "git diff --check",
+      "status": "passed"
+    }
+  ],
+  "verification_limitations": [
+    "The previously successful bounded native result is evidence for 09406b, not for this successor.",
+    "No new local native or full-tox success is claimed; the recorded dependency/tooling blockers remain preserved in v1.",
+    "Native parser/interoperability and the complete Rust Clippy gate must pass on the exact successor."
+  ],
+  "remaining_acceptance": [
+    "All three independent reviewers must review the exact successor tree and add their dispositions.",
+    "The corrected job must pass native tests, all installed typed/known-answer tests and exact source identity verification at the successor revision.",
+    "Full local final-candidate gate and all protected hosted checks remain required; prior failures are retained in v1.",
+    "Signed, linear-history protected upstream merge and exact merged provider identity.",
+    "Digital Equity independent frozen-control and typed-manifest comparison, acceptance and rollback receipt before Stage B."
+  ],
+  "rollback": "Keep Digital Equity production Manski implementation active and retain independent historical controls. If this provider fails qualification or later regresses, do not receive it or revert only the receiving adapter/pin. No Digital Equity production path has been changed or retired."
+}

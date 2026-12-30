@@ -32,7 +32,8 @@ struct Request {
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Parameter {
-    parameter_id: String,
+    #[serde(rename = "parameter_id")]
+    id: String,
     numerator: String,
     denominator: String,
 }
@@ -48,7 +49,7 @@ fn exact(parameter: &Parameter, expected: &str) -> PyResult<BigRational> {
         .numerator
         .strip_prefix('-')
         .unwrap_or(&parameter.numerator);
-    if parameter.parameter_id != expected
+    if parameter.id != expected
         || parameter.numerator.len() > 1024
         || parameter.denominator.len() > 1024
         || !unsigned_integer(magnitude)
@@ -176,7 +177,7 @@ mod tests {
             ("1", ""),
         ] {
             let parameter = Parameter {
-                parameter_id: "y_min".into(),
+                id: "y_min".into(),
                 numerator: numerator.into(),
                 denominator: denominator.into(),
             };
@@ -187,7 +188,7 @@ mod tests {
     #[test]
     fn accepts_canonical_fractions_and_checks_ids_and_size() {
         let mut parameter = Parameter {
-            parameter_id: "y_min".into(),
+            id: "y_min".into(),
             numerator: "-7".into(),
             denominator: "13".into(),
         };

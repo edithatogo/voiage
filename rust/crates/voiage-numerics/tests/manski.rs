@@ -1,3 +1,5 @@
+//! Known-answer and independent four-mean controls for exact Manski bounds.
+
 use voiage_domain::BigRational;
 use voiage_numerics::{manski_bounds, ManskiInput, MonotoneTreatmentResponse};
 

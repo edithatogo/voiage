@@ -18,6 +18,10 @@ The [v2 correction handoff](digital-equity-manski-20261230-v2.json) retains the
 first reviewed tree and native results, and fixes its editable installation
 without changing the installed-package guard. Successor qualification remains
 required before receiving.
+The [v3 lint correction handoff](digital-equity-manski-20261230-v3.json)
+preserves the successful bounded native/installed tests and the failed full
+workspace Clippy gate. Its two source corrections retain the numerical and
+wire contracts; exact-successor checks and review remain required.
 
 - [x] Reconcile current source, active ownership and reusable evidence.
 - [~] Reconcile accepted provider and capacity packets through the existing integrator.
