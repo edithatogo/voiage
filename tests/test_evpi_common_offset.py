@@ -202,6 +202,46 @@ def test_cross_fitted_regression_refuses_unrepresentable_decision_differences() 
         _report(nb)
 
 
+def test_cross_fitted_regression_preserves_large_finite_gains() -> None:
+    gap = math.ldexp(1.0, 1018)
+    half = gap / 2.0
+    nb = np.tile([[-half, half], [half, -half]], (10, 1))
+    # Balanced payoffs have zero strategy means and exact known-state value half.
+    assert evpi(nb) == _exact_evpi(nb) == half
+    report = _report(nb)
+    assert report.evpi_per_decision == half
+    assert report.blocker_bounty_table[0].evppi_per_decision == half
+
+
+def test_cross_fitted_regression_refuses_nonfinite_predictions() -> None:
+    gap = math.ldexp(1.0, 1022)
+    half = gap / 2.0
+    nb = np.tile([[-half, half], [half, -half]], (10, 1))
+    assert evpi(nb) == _exact_evpi(nb) == half
+    # Finite differences and means can still overflow the regression reduction.
+    with (
+        np.errstate(over="ignore", invalid="ignore"),
+        pytest.raises(
+            InputError,
+            match="Cross-fitted predictions exceed the finite numerical range",
+        ),
+    ):
+        _report(nb)
+
+
+def test_cross_fitted_regression_refuses_overflowing_gain_sum() -> None:
+    gap = math.ldexp(7.0, 1018)
+    half = gap / 2.0
+    nb = np.tile([[-half, half], [half, -half]], (10, 1))
+    assert evpi(nb) == _exact_evpi(nb) == half
+    # Each fit sums eight losing observations; the final sum has ten positive
+    # gains. Only that gain sum overflows, even though its exact mean is finite.
+    with pytest.raises(
+        InputError, match="Cross-fitted gains exceed the finite numerical range"
+    ):
+        _report(nb)
+
+
 _FINITE_TRUTH = {
     "additive": {"x": 2.0, "z": 0.5, "noise": 0.0, "joint": 2.0},
     "interaction": {"x": 0.0, "z": 0.0, "noise": 0.0, "joint": 1.375},

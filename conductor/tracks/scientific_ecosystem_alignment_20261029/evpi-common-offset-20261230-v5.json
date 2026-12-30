@@ -1,0 +1,304 @@
+{
+  "schema_version": "1.0.0",
+  "finding_id": "EVPI-COMMON-OFFSET-1",
+  "successor_reason": "EVPI-GOV-006: real numerical refusal paths lacked required changed-line and branch coverage",
+  "status": "implemented_not_qualified",
+  "owner_workstream": 3,
+  "repository": {
+    "full_name": "edithatogo/voiage",
+    "id": 1012862812,
+    "base_revision": "cbe2af5bf092d0a2e03dba7b49dcdce0bb7d3c58",
+    "parent_candidate": "0ca5c81a69b134c3c9eebd086ab41351b9018759",
+    "parent_tree": "64e7f1b7da4459a0356c63b68fbc960a4bbd8825",
+    "pull_request": "https://github.com/edithatogo/voiage/pull/1500",
+    "accepted_provider_revision": "e69341fa6e38c41a9f7fa4b8ea094c699041c24d"
+  },
+  "candidate_test_sha256": {
+    "tests/test_evpi_common_offset.py": "c371ae2cf0959ead0af5a12a61439c64a53220412be8c8c451c8a7e1a2b068f0"
+  },
+  "unchanged_runtime_and_frozen_fixture_sha256": {
+    "rust/crates/voiage-numerics/src/evpi.rs": "b6d1dad374ae17d0e6553ff952198e8430c6f665a8fd336ae1ff2e170fae7f98",
+    "rust/crates/voiage-numerics/src/evpi_resume.rs": "78b896c3e9eb9e51314f79ca918d49d2b874719f9e94a126d088fc5e9fb973fb",
+    "voiage/methods/blocker_bounty.py": "adb7663d76109327450a46783863a6bb5605b8d697a0fa6a438f1fdd04cdce07",
+    "voiage/main_backends.py": "46dd8025985c08f05b7f21a93c6d69b5cc36bc850ade8954657a6fa9a079f2da",
+    "voiage/contracts/kernel.py": "3fab318d64ee079cf4ac16b86a739ad9bf2be771e8e9c788d49b58e16bc7f304",
+    "r-package/voiageR/src/rust/src/lib.rs": "106d4bebddc2ca51ee28b3256375f894499693cc25bb0abfe1d3dea302ee9305",
+    "tests/fixtures/evpi_common_offset/source_finite_family_v1.json": "a12ed055a6f191c8c0c49e5279998b06a4509cd07bdfc25e5d16ce5f62f6f933"
+  },
+  "changes": [
+    "Add a successful large finite known-state request and two finite-input public refusal controls to the existing EVPI test file.",
+    "Exercise real NumPy normal-equation/prediction arithmetic and math.fsum, with an independent Fraction oracle establishing finite exact EVPI for every control."
+  ],
+  "controls": {
+    "recipe": "Twenty rows alternating [-gap/2, gap/2] and [gap/2, -gap/2]; one binary state parameter, five existing interleaved folds, population and horizon one, no discount.",
+    "exact_evpi": "gap/2 for the represented inputs; known-state EVPPI has the same mathematical value.",
+    "large_finite_success": {
+      "gap_coefficient": 1,
+      "gap_binary_exponent": 1018,
+      "observed": "EVPI and returned known-state EVPPI equal the exact oracle."
+    },
+    "prediction_refusal": {
+      "gap_coefficient": 1,
+      "gap_binary_exponent": 1022,
+      "observed": "InputError: Cross-fitted predictions exceed the finite numerical range."
+    },
+    "gain_sum_refusal": {
+      "gap_coefficient": 7,
+      "gap_binary_exponent": 1018,
+      "observed": "InputError: Cross-fitted gains exceed the finite numerical range.",
+      "distinction": "Eight losing observations contribute to each training fit; ten positive held-out gains exceed the sum range although the exact average remains finite."
+    },
+    "range_contract": "The existing regression and raw gain-sum arithmetic domain is narrower than the EVPI-only kernel domain. These are explicit estimator refusals, not a claim that the exact EVPI is out of range.",
+    "prediction_or_summation_mocked_in_committed_tests": false,
+    "warning_handling": "Only the deliberate prediction-overflow call uses NumPy errstate to suppress expected intermediate warnings while asserting the public InputError. No coverage exclusion or warning policy changes are committed."
+  },
+  "preserved_previous_evidence": {
+    "handoff": "conductor/tracks/scientific_ecosystem_alignment_20261029/evpi-common-offset-20261230-v4.json",
+    "handoff_sha256": "69fc8e57dae9ca01e254e81eb4d7c7f46eb8fbd031d9747a7c9981efbd9e6019",
+    "governance_review_sha256": "e68896b6c86b73bbd2d6d757b2a4124344bf7c7e24779062e73b7e65b16f8615",
+    "governance_disposition": "REQUEST_CHANGES_RECEIVING_BLOCKED",
+    "coverage_failure_receipt_sha256": "bc7d9d0f47931b1d18542616687a8745f08ec417e8fbec69ccdff63de5205d90",
+    "coverage_failures": [
+      {
+        "revision": "c2f6aaa3f351bab16c3a57b09bdf0101f1cc8fd8",
+        "run_id": 52764027564,
+        "job_id": 163311733949,
+        "conclusion": "failure",
+        "log": "governance-parent-c2-operational-job-163311733949.log",
+        "log_sha256": "26f83829d32e1ad5ed91ad1ebd50c251ffa3d9c96fa83d700ad3893f4eb6a58d",
+        "pytest_summary": "6595 passed, 35 skipped, 1 xfailed, 44 warnings, 2 subtests passed in 229.37s (0:03:49)",
+        "coverage_policy": {
+          "aggregate": {
+            "minimum": 90.0,
+            "percent": 95.45837597062541
+          },
+          "base": "cbe2af5bf092d0a2e03dba7b49dcdce0bb7d3c58",
+          "changed": {
+            "branch_minimum": 100.0,
+            "branch_percent": 75.0,
+            "branches": 4,
+            "covered_branches": 3,
+            "covered_lines": 18,
+            "executable_lines": 21,
+            "line_minimum": 95.0,
+            "line_percent": 85.71428571428571,
+            "missing_branches": [
+              "voiage/methods/blocker_bounty.py:112->113"
+            ],
+            "missing_lines": [
+              "voiage/methods/blocker_bounty.py:113",
+              "voiage/methods/blocker_bounty.py:123",
+              "voiage/methods/blocker_bounty.py:124"
+            ],
+            "unmeasured_files": []
+          },
+          "critical_modules": [
+            {
+              "minimum": 100.0,
+              "passed": true,
+              "path": "voiage/assurance_policy.py",
+              "percent": 100.0
+            },
+            {
+              "minimum": 90.0,
+              "passed": true,
+              "path": "voiage/contracts/bundle.py",
+              "percent": 98.97435897435898
+            },
+            {
+              "minimum": 95.0,
+              "passed": true,
+              "path": "voiage/mutation_policy.py",
+              "percent": 100.0
+            }
+          ],
+          "exact_source_head": true,
+          "head": "c2f6aaa3f351bab16c3a57b09bdf0101f1cc8fd8",
+          "passed": false,
+          "schema_version": "1.0.0",
+          "source_head": "c2f6aaa3f351bab16c3a57b09bdf0101f1cc8fd8",
+          "tested_head": "c2f6aaa3f351bab16c3a57b09bdf0101f1cc8fd8"
+        }
+      },
+      {
+        "revision": "0ca5c81a69b134c3c9eebd086ab41351b9018759",
+        "run_id": 52767942853,
+        "job_id": 163325015648,
+        "conclusion": "failure",
+        "log": "repro-native-job-163325015648.log",
+        "log_sha256": "1c205054ced10bf1f5acc7e07cdae532b002b066a89dab3106d08214c9649a2a",
+        "pytest_summary": "6595 passed, 35 skipped, 1 xfailed, 44 warnings, 2 subtests passed in 184.98s (0:03:04)",
+        "coverage_policy": {
+          "aggregate": {
+            "minimum": 90.0,
+            "percent": 95.45837597062541
+          },
+          "base": "cbe2af5bf092d0a2e03dba7b49dcdce0bb7d3c58",
+          "changed": {
+            "branch_minimum": 100.0,
+            "branch_percent": 75.0,
+            "branches": 4,
+            "covered_branches": 3,
+            "covered_lines": 18,
+            "executable_lines": 21,
+            "line_minimum": 95.0,
+            "line_percent": 85.71428571428571,
+            "missing_branches": [
+              "voiage/methods/blocker_bounty.py:112->113"
+            ],
+            "missing_lines": [
+              "voiage/methods/blocker_bounty.py:113",
+              "voiage/methods/blocker_bounty.py:123",
+              "voiage/methods/blocker_bounty.py:124"
+            ],
+            "unmeasured_files": []
+          },
+          "critical_modules": [
+            {
+              "minimum": 100.0,
+              "passed": true,
+              "path": "voiage/assurance_policy.py",
+              "percent": 100.0
+            },
+            {
+              "minimum": 90.0,
+              "passed": true,
+              "path": "voiage/contracts/bundle.py",
+              "percent": 98.97435897435898
+            },
+            {
+              "minimum": 95.0,
+              "passed": true,
+              "path": "voiage/mutation_policy.py",
+              "percent": 100.0
+            }
+          ],
+          "exact_source_head": true,
+          "head": "0ca5c81a69b134c3c9eebd086ab41351b9018759",
+          "passed": false,
+          "schema_version": "1.0.0",
+          "source_head": "0ca5c81a69b134c3c9eebd086ab41351b9018759",
+          "tested_head": "0ca5c81a69b134c3c9eebd086ab41351b9018759"
+        }
+      }
+    ]
+  },
+  "parent_native_observation": {
+    "receipt_sha256": "6f9aed33c35a3677ab5b0228bc922e2afd715675e157f3fa481013cfb3f3cd7c",
+    "revision": "0ca5c81a69b134c3c9eebd086ab41351b9018759",
+    "passed_jobs": {
+      "rust_workspace_clippy_and_tests": 163325016236,
+      "rust_msrv": 163325016219,
+      "rust_coverage": 163325015296,
+      "installed_cpython_3152_bridge": 163325015020,
+      "r_installed_windows": 163325015789,
+      "r_installed_ubuntu": 163325016253,
+      "r_installed_macos": 163325016272
+    },
+    "scope": "Parent job successes, not successor acceptance or completed whole-workflow qualification. Cross-language differential conformance was still queued at observation."
+  },
+  "local_evidence": {
+    "focused_source_tests": {
+      "passed": 244,
+      "receipt_sha256": "f61e9d742f31b38b4d5cb19e5bb9024be65ff47b3bf16619217e866fcb9c0d2f",
+      "log_sha256": "1c6e565cba6b1bfd9653319b49b8939a819f410e32f6d79adb66da9098937b6c",
+      "driver_sha256": "db37ea52a0f468a381b6344bba175f3d284ced210e2f043acec68b625569ea4b",
+      "schema_version": "1.0.0",
+      "profile": "CPython source boundary tests with explicit standalone Rust EVPI substitution; not installed PyO3 or complete hosted qualification",
+      "parent_revision": "0ca5c81a69b134c3c9eebd086ab41351b9018759",
+      "python": "3.15.1 (main, Oct 21 2026, 17:48:50) [Clang 23.1.3 ]",
+      "numpy": "2.5.4",
+      "pytest": "9.2.0",
+      "coverage": "7.17.0",
+      "exit_code": 0,
+      "tested_files": [
+        "tests/test_blocker_bounty.py",
+        "tests/test_evpi_common_offset.py"
+      ],
+      "source_sha256": "adb7663d76109327450a46783863a6bb5605b8d697a0fa6a438f1fdd04cdce07",
+      "test_sha256": "c371ae2cf0959ead0af5a12a61439c64a53220412be8c8c451c8a7e1a2b068f0",
+      "standalone_kernel_binary_sha256": "722eb561e9eae05c8ab249384f5debb8cb70358b3550970b689b87ee023077c8",
+      "coverage_data_sha256": "a6231f06bc9eac5b54b5eab29371a4c9344d5cd179d3f39ae3e07971128ebfb9",
+      "coverage_report_sha256": "66cfba69322138f7e13cc3893c9bc56443a179b3af2bee835f0d7d5a8ee7339a",
+      "previously_missing_lines": [
+        113,
+        123,
+        124
+      ],
+      "previously_missing_lines_executed": true,
+      "previously_missing_branch": [
+        112,
+        113
+      ],
+      "previously_missing_branch_executed": true,
+      "coverage_scope": "Executed target-module lines and branches in this bounded source profile. No full-project or hosted changed-coverage acceptance is inferred.",
+      "blocker_bounty_summary": {
+        "covered_lines": 206,
+        "num_statements": 206,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 3,
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100",
+        "num_branches": 64,
+        "num_partial_branches": 0,
+        "covered_branches": 64,
+        "missing_branches": 0,
+        "percent_branches_covered": 100.0,
+        "percent_branches_covered_display": "100"
+      },
+      "runtime_implementation_changed": false,
+      "threshold_or_coverage_exclusion_changed": false
+    },
+    "format_and_lint": {
+      "passed": true,
+      "receipt_sha256": "8fd2bc4276097e8e1afcfd744f60c7c823ce84857235a4fce5d711a2f4b4ba05"
+    },
+    "hosted_changed_coverage_acceptance_claimed": false
+  },
+  "full_local_gate": {
+    "command": ".venv/bin/tox run-parallel -p 2",
+    "guard_exit_code": 125,
+    "reason": "insufficient_free_space",
+    "child_executed": false,
+    "minimum_free_mib": 2048,
+    "guard_interpreter": "3.12.16",
+    "resource_report_sha256": "a8727f73b0e5ccbe971dba24bc1a0c77ddc14bf3503dced5a20cc8b538b50fc2",
+    "attempt_repeated": false,
+    "scope": "Prior unchanged resource-guard refusal retained. No local full acceptance claimed for this successor.",
+    "hosted_route": {
+      "workflow": ".github/workflows/linux-graph-qualification.yml",
+      "event": "workflow_dispatch",
+      "inputs": {
+        "qualification": "full-tox"
+      },
+      "required_candidate": "Exact successor ref, to be recorded by the receiving integrator."
+    }
+  },
+  "privacy_dependency": {
+    "owner_workstream": 2,
+    "receiving_integrator": "Digital Equity root",
+    "historical_source_only_handoff": "conductor/tracks/scientific_ecosystem_alignment_20261029/evpi-privacy-ws2-20261230-v1.json",
+    "historical_handoff_sha256": "acf4654bc9eef21a8796d94fae6668377ea5eb976740fe645eb394285e19d91b",
+    "current_qualification": "The receiving integrator coordinates native scanner evidence and protected producer/consumer receiving; this author changes no scanner policy or exception."
+  },
+  "remaining_gates": [
+    "Pass exact-successor installed execution and the unchanged Operational Assurance changed-line and branch coverage gates.",
+    "Complete all required native and application checks for the frozen successor.",
+    "Then execute the existing final full-tox workflow with unchanged resource limits.",
+    "Receive the workstream 2 privacy producer/consumer dependency without waivers.",
+    "Complete independent frozen-candidate review and protected upstream receiving before downstream reference/pin changes, typed replay and any Stage B retirement."
+  ],
+  "runtime_implementation_changed": false,
+  "coverage_threshold_or_exclusion_changed": false,
+  "workflow_changed": false,
+  "historical_receipts_changed": false,
+  "downstream_source_changed": false,
+  "production_implementations_retired": [],
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "public_promotion_hold": true,
+  "stage_a_complete": false,
+  "stage_b_authorised": false
+}

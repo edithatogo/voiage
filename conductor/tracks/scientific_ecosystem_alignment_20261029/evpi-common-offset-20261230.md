@@ -181,3 +181,40 @@ The native Clippy, MSRV, checkpoint and installed checks must pass for the new
 revision. The existing full-tox gate, independent panel, privacy dependency and
 protected receiving remain required. Historical evidence and downstream code
 remain unchanged.
+
+## Refusal coverage successor — 30 December 2026
+
+The `c2f6aaa` and `0ca5c81` Operational Assurance jobs passed all 6,595 tests
+but failed changed-code coverage: 18 of 21 executable lines and three of four
+branches were covered. The missing paths reject non-finite regression
+predictions and overflow while summing held-out gains. The
+[v5 handoff](evpi-common-offset-20261230-v5.json) preserves both failed logs
+and their exact coverage-policy results.
+
+Three new public-request controls use balanced, finite two-state payoffs with
+zero strategy means and exact known-state value equal to half the action gap.
+A gap of `2^1018` succeeds. A gap of `2^1022` makes the regression prediction
+non-finite and is refused. A gap of `7 * 2^1018` leaves each training fit finite
+but overflows the final sum of ten positive gains and is refused. The exact
+average remains finite in both refusal controls: the existing regression and
+gain-sum arithmetic domain is narrower than the EVPI-only kernel domain.
+
+The committed tests run actual NumPy regression and `math.fsum` operations,
+with a separate exact `Fraction` oracle. They do not mock predictions or
+summation. A scoped NumPy error-state context handles expected intermediate
+warnings in the prediction-overflow test while requiring the public input
+error. Runtime code, coverage policy, workflows and the frozen fixture are
+unchanged.
+
+All 244 focused tests pass in the explicitly labeled Python 3.15.1 source
+profile with the standalone Rust adapter. Its target-module coverage records
+all 206 executable lines and all 64 branches, including the missing refusal
+paths. This bounded source result does not establish installed qualification
+or replace the hosted changed-coverage gate.
+
+The parent `0ca5c81` passed native Rust formatting, Clippy, workspace tests,
+MSRV and coverage, four Python wheel jobs and three installed R smokes.
+Those successes retain their parent identity. The test-only successor must
+pass its exact hosted checks before the final full-tox run, independent review,
+privacy receiving and protected upstream merge. No downstream change or
+production retirement is authorized by these synthetic controls.
