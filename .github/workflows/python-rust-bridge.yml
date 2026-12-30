@@ -85,7 +85,7 @@ jobs:
         with:
           toolchain: "1.99.1"
       - name: Install frozen provider and focused tests
-        run: uv sync --frozen --no-default-groups --group focused-tests
+        run: uv sync --frozen --no-editable --no-default-groups --group focused-tests
       - name: Compare native bounds with the independent four-mean oracle
         run: cargo test --manifest-path rust/Cargo.toml --locked -p voiage-numerics --test manski
       - name: Test exact fraction parsing at the native boundary

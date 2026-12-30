@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "handoff_id": "digital-equity-manski-20261230-v2",
+  "owning_repository": "edithatogo/voiage",
+  "method": "manski_four_conditional_means_v1",
+  "status": "implemented_not_qualified",
+  "stage_a_accepted": false,
+  "stage_b_authorised": false,
+  "empirical_acceptance": false,
+  "publication_authorised": false,
+  "previous_handoff": {
+    "path": "conductor/tracks/scientific_ecosystem_alignment_20261029/digital-equity-manski-20261230-v1.json",
+    "sha256": "4a57ce27e83e496d18a64a8b0f90624962a51d3957cb82df114072690ad4d9f7",
+    "preserved_unchanged": true
+  },
+  "previous_candidate": {
+    "commit": "c2a0ea2caf088833351018537b37bfcec73be842",
+    "tree": "66543a518be06ac9cb0bf82c415b8ea23864c0dd"
+  },
+  "correction": {
+    "finding_id": "MANSKI-GOV-001",
+    "scope": "Only the bounded qualification job changes: install the frozen provider with --no-editable. Preserve scripts/run_installed_pytest.py and its package location/native extension checks.",
+    "old_command": "uv sync --frozen --no-default-groups --group focused-tests",
+    "new_command": "uv sync --frozen --no-editable --no-default-groups --group focused-tests",
+    "runtime_kernel_binding_and_test_sources_changed": false,
+    "successor_execution_required": true
+  },
+  "source_files_sha256": {
+    "rust/crates/voiage-numerics/src/lib.rs": "4ce96143247125685e62b4d4b199a522257269f2da1b45351adf391d9672c767",
+    "rust/crates/voiage-numerics/src/manski.rs": "fc4fe943c91d4ad32ce9b05d0cb975a6fab65c68c8b18790bfccf38b2c3abed3",
+    "rust/crates/voiage-numerics/tests/manski.rs": "466cbb5e19401da296d9829a157459422c5027d4843b3c57af3ef64ec160fdd8",
+    "rust/crates/voiage-python/src/lib.rs": "ecf80f18c1e697654f837a5d0bba88352c080d347eeae5142b1d2a6e6e23fe00",
+    "rust/crates/voiage-python/src/manski.rs": "89342073ddc2ea6cc97b9bd068ecc8a5c58e16d15326432cedbb2de14697bca6",
+    "voiage/_runtime.py": "bf562cf9d37e57a2b4a47c4f46bcf16f50fc878d61b2696113608380b7a7500b",
+    "voiage/experimental/__init__.py": "354b6b7eef01c2bdb07dd63b502c1d68aa22f701fa84e1caae7a28b813fe5e98",
+    "voiage/experimental/manski.py": "98dff0cb235fddd9a96d432596ad07453225d9c554df6319bd1aa081f8096d89",
+    "tests/test_manski.py": "b8fa29d14e093ecbf7a54fbe2f3c3e38e723356a745379ff188834c6a0c6955a",
+    "specs/partial-identification/v1/manski.schema.json": "de903dc642f40e2f18df6b333c9d88c56e655db16d608713a390b43ada0e62f6",
+    ".github/workflows/python-rust-bridge.yml": "f6545343a997660d184268af8561ce7e2db701e2845387d8913d090f5ddb0530"
+  },
+  "initial_governance_review": {
+    "reviewer": "/root/provider_evidence_review",
+    "disposition": "request_changes",
+    "finding_id": "MANSKI-GOV-001",
+    "sha256": "cafe46d3dbe65526701bfd599be5c10e5e7ec9ba25bfd7d5d5d802782c4b952f",
+    "retained_local_record": "/workspace/scratch/743d1e6bd057/voiage-evidence/pr1499-c2a0ea2/governance-review.json"
+  },
+  "initial_native_job": {
+    "workflow_run_id": 52745060685,
+    "job_id": 163247615471,
+    "url": "https://github.com/edithatogo/voiage/actions/runs/52745060685/job/163247615471",
+    "source_revision": "c2a0ea2caf088833351018537b37bfcec73be842",
+    "source_tree": "66543a518be06ac9cb0bf82c415b8ea23864c0dd",
+    "conclusion": "failure",
+    "numerics_tests": {
+      "passed": 3,
+      "failed": 0,
+      "independent_four_mean_cases": 432
+    },
+    "native_parser_tests": {
+      "passed": 2,
+      "failed": 0
+    },
+    "installed_python_tests": "not_started: installed-package guard correctly refused editable source shadowing",
+    "runtime_provenance_artifact": "not_created: preceding installed-package step failed",
+    "failure_message": "The checkout shadows the installed voiage wheel; use python -I",
+    "decoded_log_sha256": "553a03b7e108b8721f5cedbf0b2019ceece222e9c24bcac1d3f8a493676f509c",
+    "retained_local_log": "/workspace/scratch/743d1e6bd057/voiage-evidence/pr1499-c2a0ea2/native-job-163247615471.log"
+  },
+  "remaining_acceptance": [
+    "All three independent reviewers must review the exact successor tree and add their dispositions.",
+    "The corrected job must pass native tests, all installed typed/known-answer tests and exact source identity verification at the successor revision.",
+    "Full local final-candidate gate and all protected hosted checks remain required; prior failures are retained in v1.",
+    "Signed, linear-history protected upstream merge and exact merged provider identity.",
+    "Digital Equity independent frozen-control and typed-manifest comparison, acceptance and rollback receipt before Stage B."
+  ],
+  "rollback": "Keep Digital Equity production Manski implementation active and retain independent historical controls. If this provider fails qualification or later regresses, do not receive it or revert only the receiving adapter/pin. No Digital Equity production path has been changed or retired."
+}
