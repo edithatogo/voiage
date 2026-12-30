@@ -154,3 +154,30 @@ review and the existing full-tox workflow before protected receiving. The prior
 local resource-guard refusal remains recorded. The workstream 2 privacy handoff,
 16 one-ULP oracle differences, accepted downstream pin and publication hold
 remain unchanged. No production implementation is retired.
+
+## Clippy successor — 30 December 2026
+
+Candidate `c2f6aaa3f351bab16c3a57b09bdf0101f1cc8fd8` passed native Rust
+coverage, including all nine resume tests, and the MSRV check. Its four installed
+Python bridge jobs passed, including the CPython 3.15.2 smoke and backend tests.
+Native Clippy then identified a manual integer logarithm and a resumable function
+above the existing line limit. The [v4 handoff](evpi-common-offset-20261230-v4.json)
+preserves the failed job and the independent request for changes.
+
+The scale calculation now uses `u64::ilog2`. The existing zero-regret return
+ensures that every subnormal operand reaching it is positive. The saved-payload
+validation loop moves unchanged into a private helper called at the same point.
+Expanding that call and removing the helper recreates the previous resumable
+source exactly. Validation order, errors, checkpoint bytes, budgets, cancellation
+and final refusal behavior retain their contract. No lint suppression is added.
+
+A fresh standalone Rust arithmetic build reproduces all 1,257 frozen outputs
+bit for bit. It retains 1,241 exact oracle matches and the same 16 one-ULP
+differences. All 155 zero and subnormal scale-boundary controls match the exact
+represented-input oracle. This is a bounded diagnostic, not installed-provider
+qualification or a universal rounding claim.
+
+The native Clippy, MSRV, checkpoint and installed checks must pass for the new
+revision. The existing full-tox gate, independent panel, privacy dependency and
+protected receiving remain required. Historical evidence and downstream code
+remain unchanged.

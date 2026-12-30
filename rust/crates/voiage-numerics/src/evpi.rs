@@ -66,7 +66,7 @@ pub fn evpi(net_benefit: &SampleMatrix) -> Result<f64, NumericalInputError> {
             let exponent = bits & 0x7ff0_0000_0000_0000;
             // Power-of-two normalization adds no ordinary division rounding.
             f64::from_bits(if exponent == 0 {
-                1_u64 << (63 - bits.leading_zeros())
+                1_u64 << bits.ilog2()
             } else {
                 exponent
             })

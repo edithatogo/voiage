@@ -104,6 +104,33 @@ fn initialize_checkpoint(
         .map_err(|e| e.to_string())
 }
 
+fn validate_saved_contributions(
+    input: &SampleMatrix,
+    payload: &[u8],
+    completed: usize,
+    count: u32,
+) -> Result<(), String> {
+    let [_, columns] = input.shape();
+    for (row, record) in input
+        .rows()
+        .take(completed)
+        .zip(payload.chunks_exact((columns + 1) * 8))
+    {
+        let maximum = row.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+        for (value, encoded) in row
+            .iter()
+            .copied()
+            .chain(std::iter::once(maximum))
+            .zip(record.chunks_exact(8))
+        {
+            if encoded != (value / f64::from(count)).to_bits().to_le_bytes() {
+                return Err("checkpoint payload does not match EVPI input".into());
+            }
+        }
+    }
+    Ok(())
+}
+
 /// Run or resume EVPI in bounded batches, persisting each completed batch.
 ///
 /// The evaluation budget counts newly processed input rows. Input hashing and
@@ -169,23 +196,7 @@ pub fn evpi_resumable(
         {
             return Err("invalid EVPI checkpoint".into());
         }
-        for (row, record) in input
-            .rows()
-            .take(completed)
-            .zip(payload.chunks_exact((columns + 1) * 8))
-        {
-            let maximum = row.iter().copied().fold(f64::NEG_INFINITY, f64::max);
-            for (value, encoded) in row
-                .iter()
-                .copied()
-                .chain(std::iter::once(maximum))
-                .zip(record.chunks_exact(8))
-            {
-                if encoded != (value / f64::from(count)).to_bits().to_le_bytes() {
-                    return Err("checkpoint payload does not match EVPI input".into());
-                }
-            }
-        }
+        validate_saved_contributions(input, &payload, completed, count)?;
         (completed, checkpoint.completed_batches, payload, budget)
     } else {
         initialize_checkpoint(store, &bound)?;
