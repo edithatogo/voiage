@@ -1,6 +1,6 @@
 //! Dependency-free Rust kernels linked into the `voiageR` source package.
 //!
-//! Deterministic `#![no_std]` vendored authority aligned with
+//! Deterministic `#![no_std]` vendored implementation aligned with
 //! `rust/crates/voiage-numerics/src/{evpi,enbs}.rs` and verified by
 //! `tests/test_q02_rust_authority_parity.py`.
 
@@ -33,6 +33,11 @@ fn panic(_info: &PanicInfo<'_>) -> ! {
 
 /// Compute EVPI for a finite row-major sample matrix.
 ///
+/// Uses the expected-regret binary64 policy of `voiage-numerics`. Finite
+/// intermediate sums or individual regrets may exceed the unscaled range;
+/// only an unrepresentable final EVPI is refused. Shape dimensions must fit
+/// positive `i32` values, as required by this retained R ABI.
+///
 /// @srrstats {G3.0} Floating-point results are compared only through explicit
 /// tolerances in the shared numerical-reference tests.
 ///
@@ -61,37 +66,63 @@ pub unsafe extern "C" fn voiage_rust_evpi(
 
     let divisor = f64::from(rows);
     let columns = columns as usize;
-    let mut perfect_sum = 0.0;
-    let mut perfect_comp = 0.0;
-    for row in samples.chunks_exact(columns) {
-        let mut row_best = f64::NEG_INFINITY;
-        for value in row.iter().copied() {
-            row_best = row_best.max(value);
-        }
-        (perfect_sum, perfect_comp) = neumaier_step(perfect_sum, perfect_comp, row_best / divisor);
-    }
-    let expected_perfect = perfect_sum + perfect_comp;
-    if !expected_perfect.is_finite() {
-        return INVALID_ARGUMENT;
-    }
-    let mut current_best = f64::NEG_INFINITY;
+    let mut result = f64::INFINITY;
+    // ponytail: this allocation-free offline ABI recomputes row maxima for
+    // each strategy, O(rows * columns^2); the main crate uses strategy vectors.
     for column in 0..columns {
-        let mut col_sum = 0.0;
-        let mut col_comp = 0.0;
-        for value in samples.iter().skip(column).step_by(columns).copied() {
-            (col_sum, col_comp) = neumaier_step(col_sum, col_comp, value / divisor);
+        let mut maximum = 0.0_f64;
+        let mut halved = false;
+        for row in samples.chunks_exact(columns) {
+            let row_best = row.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+            let regret = row_best - row[column];
+            let scaled = if regret.is_finite() {
+                if halved {
+                    0.5 * regret
+                } else {
+                    regret
+                }
+            } else {
+                if !halved {
+                    maximum *= 0.5;
+                    halved = true;
+                }
+                0.5 * row_best - 0.5 * row[column]
+            };
+            maximum = maximum.max(scaled);
         }
-        let col_mean = col_sum + col_comp;
-        if !col_mean.is_finite() {
-            return INVALID_ARGUMENT;
+        if maximum == 0.0 {
+            result = 0.0;
+            break;
         }
-        current_best = current_best.max(col_mean);
+        let bits = maximum.to_bits();
+        let exponent = bits & 0x7ff0_0000_0000_0000;
+        let scale = f64::from_bits(if exponent == 0 {
+            1_u64 << (63 - bits.leading_zeros())
+        } else {
+            exponent
+        });
+        let mut sum = 0.0;
+        let mut compensation = 0.0;
+        for row in samples.chunks_exact(columns) {
+            let row_best = row.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+            let regret = row_best - row[column];
+            let scaled = if halved {
+                if regret.is_finite() {
+                    0.5 * regret
+                } else {
+                    0.5 * row_best - 0.5 * row[column]
+                }
+            } else {
+                regret
+            };
+            (sum, compensation) = neumaier_step(sum, compensation, scaled / scale);
+        }
+        let mean = ((sum + compensation) / divisor) * scale;
+        result = result.min(if halved { 2.0 * mean } else { mean });
     }
-    let diff = expected_perfect - current_best;
-    if !current_best.is_finite() || !diff.is_finite() {
+    if !result.is_finite() {
         return INVALID_ARGUMENT;
     }
-    let result = diff.max(0.0);
     // SAFETY: the caller contract supplies one writable output double.
     unsafe { out.write(result) };
     OK

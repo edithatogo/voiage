@@ -52,9 +52,9 @@ is unchanged. The two exact quadrature controls and common-offset controls
 require equality. The frozen source baseline records its actual Python 3.15.1
 and NumPy 2.5.4 environment; it is not installed-provider qualification.
 
-The focused test files contain 239 cases, including the 192 finite-family
-replays. They are added to the existing CI unit command and remain covered by
-the installed-wheel coverage gate. Local diagnosis executed 217 source tests
+The initial candidate's focused test files contained 239 cases, including the
+192 finite-family replays. They were added to the existing CI unit command and
+remain covered by the installed-wheel coverage gate. Initial diagnosis executed 217 source tests
 with a standalone Rust arithmetic adapter and deliberately deselected 22
 public-native cases. An independent `Fraction(float(value))` expectation oracle
 matched all 1,029 arithmetic/refusal controls. Those diagnostics do not satisfy
@@ -72,3 +72,51 @@ and rollback record follow upstream receiving. No downstream production code
 or historical control is retired here. Reverting this upstream change and
 retaining the prior downstream pin is the rollback boundary. All evidence is
 synthetic and grants no research-publication authorization.
+
+## Successor after native review — 30 December 2026
+
+The first candidate, `9337fa1d5d7cf7e3bfb60b3bfa34d7ea95bdfb9d`, failed the
+native resume equality check and two operational boundary checks. These failures
+are retained in the v2 handoff. They exposed remaining copies of the old absolute
+mean reduction and an intermediate-overflow refusal witness whose actual EVPI is
+finite. The successor keeps that witness with its exact finite answer and adds
+a genuinely unrepresentable EVPI refusal. No tolerance is widened.
+
+The resumable entry point now calls the shared Rust kernel after validating its
+progress. Its payload bytes retain the legacy divided-contribution format;
+those rounded values are never used to reconstruct the final numerical answer.
+New progress records identify `evpi-expected-regret-v2`. Validated v1 records can
+resume, with subsequent batches saved under v2. Completed legacy records are
+read without rewriting them. Historical v1 output reproduction requires the
+historical provider revision. Tests retain exact input/digest checks, budget
+and cancellation behavior, and checkpoint preservation on refusal.
+
+The NumPy boundary now calls the existing native kernel, aligning the public
+and typed scenario results. The calculation envelope records kernel version
+`1.1.0`. Float32 inputs retain their represented values when promoted for the
+binary64 reduction; missing input precision is not recovered. Other optional
+accelerator backends are outside this scoped numerical acceptance.
+
+The offline R package remains an allocation-free, dependency-free vendored Rust
+implementation, rather than linking the main crate. It implements the same
+expected-regret arithmetic, with positive signed 32-bit shape dimensions. An
+actual offline native build and C-boundary execution match all 1,257 frozen
+shared-kernel review outputs bit for bit, plus 27 exact known-answer controls
+and four explicit refusals. The 16 one-ULP differences from the exact rational
+oracle in the mixed-exponent review family remain recorded. Neither implementation
+claims universal exact rounding. Installed R qualification remains separate.
+
+The successor's 241 focused Python cases pass in a diagnostic source environment
+with an explicitly substituted standalone Rust kernel. This exercises the
+scenario, float32 and Blocker-Bounty routes but is not installed PyO3 acceptance.
+The full local gate again stops before execution at the unchanged 2 GiB disk
+reserve. Current-revision hosted gates and independent panel addenda remain
+required before receiving.
+
+The privacy gate identified 16 numeric outputs in the unchanged synthetic
+fixture. The [versioned workstream 2 handoff](evpi-privacy-ws2-20261230-v1.json)
+records exact source spans and provenance. Actual recognizer offsets are missing
+from the safe hosted summary and are explicitly unverified. The Repository
+Standards owner must execute the recognizer, review any exact nonidentifier
+entries with neighboring positive controls, receive the shared change, and
+return a qualified pin. There is no consumer exclusion or privacy-gate waiver.

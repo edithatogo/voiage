@@ -15,7 +15,10 @@ from typing import Any
 import numpy as np
 import pytest
 
+from voiage.contracts.analysis import AnalysisSpec, NumericalPolicy
+from voiage.contracts.kernel import run_evpi
 from voiage.exceptions import InputError
+from voiage.main_backends import NumpyBackend
 from voiage.methods import EvidenceGateSpec, blocker_bounty_evppi
 from voiage.methods.basic import evpi
 from voiage.methods.blocker_bounty import (
@@ -61,6 +64,50 @@ def test_native_evpi_common_offsets_match_exact_oracle(
     nb = _matrix(offsets, repeats)
     assert _exact_evpi(nb) == 1.0
     assert evpi(nb) == 1.0
+    assert NumpyBackend().evpi(nb) == 1.0
+    result = run_evpi(
+        nb,
+        spec=AnalysisSpec(
+            analysis_id="evpi-common-offset-v2",
+            decision_problem_id="synthetic-two-state",
+            method_family="evpi",
+            method_contract_version="1.0.0",
+            strategy_names=("left", "right"),
+        ),
+        policy=NumericalPolicy(backend_preference=("numpy",)),
+    )
+    assert result.payload.value == 1.0
+    assert result.provenance.details["kernel_version"] == "1.1.0"
+
+
+def test_native_numpy_boundary_promotes_represented_float32_values() -> None:
+    values = np.array([[2**24, 2**24 + 2], [2**24 + 2, 2**24]], dtype=np.float32)
+    assert NumpyBackend().evpi(values) == evpi(values) == _exact_evpi(values) == 1.0
+    lost = np.array([[2**24, 2**24 + 1], [2**24 + 1, 2**24]], dtype=np.float32)
+    assert NumpyBackend().evpi(lost) == evpi(lost) == _exact_evpi(lost) == 0.0
+
+
+def test_native_scenario_retains_public_evpi_bits() -> None:
+    values = np.array(
+        [
+            [0.0, 0.2, 0.1, 0.05],
+            [0.0, -0.1, 0.3, 0.2],
+            [0.0, 0.4, 0.0, 0.1],
+            [0.0, 0.1, 0.2, 0.25],
+        ]
+    )
+    result = run_evpi(
+        values,
+        spec=AnalysisSpec(
+            analysis_id="evpi-scenario-v2",
+            decision_problem_id="synthetic-tobac-regression",
+            method_family="evpi",
+            method_contract_version="1.0.0",
+            strategy_names=("a", "b", "c", "d"),
+        ),
+        policy=NumericalPolicy(backend_preference=("numpy",)),
+    )
+    assert result.payload.value == evpi(values) == _exact_evpi(values) == 0.1375
 
 
 @pytest.mark.parametrize("repeats", [10, 20, 100])

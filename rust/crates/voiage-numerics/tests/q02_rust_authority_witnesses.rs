@@ -63,7 +63,7 @@ fn translation_scaling_ties_extreme_finite_and_enbs_identities_hold() {
 }
 
 #[test]
-fn catastrophic_cancellation_and_pre_clamp_overflow_are_handled_consistently() {
+fn catastrophic_cancellation_and_final_range_are_handled_consistently() {
     let cancelling = SampleMatrix::try_from(vec![
         vec![1.0e20, 1.0e20],
         vec![1.0, 0.0],
@@ -74,12 +74,29 @@ fn catastrophic_cancellation_and_pre_clamp_overflow_are_handled_consistently() {
     let evpi_val = evpi(&cancelling).expect("cancelling evpi");
     assert!((evpi_val - 0.25).abs() <= 1.0e-12);
 
-    // Three rows of f64::MAX cause M/3 * 3 to round above f64::MAX -> must fail rather than clamp NaN to 0.
-    let overflow = SampleMatrix::try_from(vec![
+    // The historical witness overflowed only in an absolute-mean intermediate.
+    // Its true EVPI is finite, so the expected-regret policy accepts it.
+    let finite_large = SampleMatrix::try_from(vec![
         vec![f64::MAX, 0.0],
         vec![0.0, f64::MAX],
         vec![0.0, f64::MAX],
     ])
+    .expect("finite matrix");
+    assert_eq!(
+        evpi(&finite_large).unwrap().to_bits(),
+        (f64::MAX / 3.0).to_bits()
+    );
+
+    // No strategy has finite mean regret here: final EVPI itself exceeds f64.
+    let overflow = SampleMatrix::try_from(
+        (0..4)
+            .map(|i| {
+                (0..4)
+                    .map(|j| if i == j { f64::MAX } else { -f64::MAX })
+                    .collect()
+            })
+            .collect::<Vec<_>>(),
+    )
     .expect("finite matrix");
     assert!(evpi(&overflow).is_err());
 }
