@@ -386,9 +386,50 @@ def test_pending_r_qualification_cannot_claim_current_success(
 
     def read_text(path: Path, *args: object, **kwargs: object) -> str:
         content = original(path, *args, **kwargs)
-        if path.name == "r-workflow-requalification-20261126-q02-rust-authority.json":
+        if path.name == "r-workflow-requalification-20261230-evpi-offset.json":
             payload = json.loads(content)
             payload["current_workflow_qualified"] = True
+            return json.dumps(payload)
+        return content
+
+    monkeypatch.setattr(Path, "read_text", read_text)
+    with pytest.raises(ValueError, match="requalification boundary"):
+        validate_ropensci_evidence(
+            ROOT / "specs/submission-readiness/ropensci-evidence.json", ROOT
+        )
+
+
+@pytest.mark.parametrize(
+    ("field_path", "value"),
+    [
+        (("unqualified_r_source_tree",), "0" * 40),
+        (("hosted_observation", "head_sha"), "0" * 40),
+        (("hosted_observation", "reviewed_tree"), "0" * 40),
+        (("hosted_observation", "run_id"), 1),
+        (("hosted_observation", "conclusion"), "success"),
+        (
+            (
+                "hosted_observation",
+                "successful_jobs",
+                "R installed native smoke (ubuntu-latest)",
+            ),
+            1,
+        ),
+    ],
+)
+def test_pending_r_qualification_rejects_rebound_partial_execution(
+    monkeypatch: pytest.MonkeyPatch, field_path: tuple[str, ...], value: object
+) -> None:
+    original = Path.read_text
+
+    def read_text(path: Path, *args: object, **kwargs: object) -> str:
+        content = original(path, *args, **kwargs)
+        if path.name == "r-workflow-requalification-20261230-evpi-offset.json":
+            payload = json.loads(content)
+            target = payload
+            for key in field_path[:-1]:
+                target = target[key]
+            target[field_path[-1]] = value
             return json.dumps(payload)
         return content
 
@@ -405,6 +446,7 @@ def test_pending_r_qualification_cannot_claim_current_success(
         "r-workflow-requalification-20261027.json",
         "r-workflow-requalification-20261115.json",
         "r-workflow-requalification-20261116-stepsecurity.json",
+        "r-workflow-requalification-20261126-q02-rust-authority.json",
     ],
 )
 def test_pending_r_qualification_rejects_changed_previous_evidence(

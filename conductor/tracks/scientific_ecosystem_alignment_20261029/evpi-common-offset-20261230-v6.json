@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0.0",
+  "finding_id": "EVPI-COMMON-OFFSET-1",
+  "successor_reason": "EVPI-CLI-COMPAT-001: final full-tox type checking failed on six Typer min=1 overloads after resolving Typer 0.33.0",
+  "status": "implemented_not_qualified",
+  "owner_workstream": 3,
+  "repository": {
+    "full_name": "edithatogo/voiage",
+    "id": 1012862812,
+    "base_revision": "cbe2af5bf092d0a2e03dba7b49dcdce0bb7d3c58",
+    "parent_candidate": "80689a1a4c14a815c6a02d373dbe957ad1eb10fd",
+    "parent_tree": "d7f56453ecd27dd3cf293d77e30dcaee34093dde",
+    "pull_request": "https://github.com/edithatogo/voiage/pull/1500",
+    "accepted_provider_revision": "e69341fa6e38c41a9f7fa4b8ea094c699041c24d"
+  },
+  "ownership": {
+    "runtime": "voiage/ingestion/cli.py",
+    "tests": "tests/test_standardized_ingestion_cli_limits.py",
+    "scope": "Narrow upstream runtime compatibility repair required by the existing EVPI final acceptance gate. The receiving integrator retains shared Conductor registers, full-tox dispatch, protected receiving and downstream changes."
+  },
+  "changes": [
+    "Replace six deprecated min=1 option arguments with one typed callback that runs after Typer integer conversion and rejects values below one using BadParameter.",
+    "Retain byte and row defaults, accepted integer representations, no upper clamp, syntax exit code two and refusal before ingestion or output writes.",
+    "Add command-boundary tests for validate, normalize and calculate-from-dataset, including minimum one, signed/zero-padded/whitespace/underscore integers, values above signed 64-bit range, defaults, invalid values and help."
+  ],
+  "candidate_file_sha256": {
+    "voiage/ingestion/cli.py": "5c3decdc80deb4e9e9e0f12a99ccd92e116444876855322a57d7e89da0220c0a",
+    "tests/test_standardized_ingestion_cli_limits.py": "32e7a83aa6a42ceb45d78dfbef4378a05194fa08fd21273df9d9edad50069eea"
+  },
+  "unchanged_numerical_dependency_and_workflow_sha256": {
+    "rust/crates/voiage-numerics/src/evpi.rs": "b6d1dad374ae17d0e6553ff952198e8430c6f665a8fd336ae1ff2e170fae7f98",
+    "rust/crates/voiage-numerics/src/evpi_resume.rs": "78b896c3e9eb9e51314f79ca918d49d2b874719f9e94a126d088fc5e9fb973fb",
+    "voiage/methods/blocker_bounty.py": "adb7663d76109327450a46783863a6bb5605b8d697a0fa6a438f1fdd04cdce07",
+    "voiage/main_backends.py": "46dd8025985c08f05b7f21a93c6d69b5cc36bc850ade8954657a6fa9a079f2da",
+    "voiage/contracts/kernel.py": "3fab318d64ee079cf4ac16b86a739ad9bf2be771e8e9c788d49b58e16bc7f304",
+    "r-package/voiageR/src/rust/src/lib.rs": "106d4bebddc2ca51ee28b3256375f894499693cc25bb0abfe1d3dea302ee9305",
+    "tests/fixtures/evpi_common_offset/source_finite_family_v1.json": "a12ed055a6f191c8c0c49e5279998b06a4509cd07bdfc25e5d16ce5f62f6f933",
+    "tests/test_evpi_common_offset.py": "c371ae2cf0959ead0af5a12a61439c64a53220412be8c8c451c8a7e1a2b068f0",
+    "pyproject.toml": "bda607d935d8075df0413c319510a0c811955f5b35bbf2f520a0cc7490906850",
+    "uv.lock": "a33e4573226a0808932fe2d2408571ae2409e0f73584bb2a0555d5197e40d8a6",
+    "rust/Cargo.lock": "fe5e16ea30d4f59d1b9c37a5914238825309b3c12e196c5c5a53a0ec9e1be7ab",
+    "tox.ini": "27ace69f6a6b5ae07e505273faea8ca1403b8eed21b414888a104dfbc642490d",
+    ".github/workflows/ci.yml": "0da0efe88669aea87c4826579035105a5d54234d0e36798dcc9ebb19a2960203"
+  },
+  "preserved_previous_evidence": {
+    "handoff": "conductor/tracks/scientific_ecosystem_alignment_20261029/evpi-common-offset-20261230-v5.json",
+    "handoff_sha256": "8979ae2b7949d53315023a63f366c3d93a28b64ea46ad5e5841fd6e006c5050e",
+    "full_tox_failure": {
+      "run_id": 52776590285,
+      "job_id": 163354564920,
+      "revision": "80689a1a4c14a815c6a02d373dbe957ad1eb10fd",
+      "conclusion": "failure",
+      "pytest_passed": 6598,
+      "pytest_skipped": 35,
+      "pytest_xfailed": 1,
+      "failed_environment": "typecheck",
+      "artifact_sha256": "21457a5f7612e096f2c44266f37efb07d0ecae5a4d78ad386a8f35de287cb9f2"
+    },
+    "failure_log_sha256": "3a2472ef862f9d5bd54d5bfc3a92aecac274c6c24616cc198a563bff91fc349b",
+    "old_coverage_and_privacy_receipts": "All earlier handoffs, failed logs, numerical controls, independent findings and the workstream 2 privacy handoff remain unchanged."
+  },
+  "local_source_qualification": {
+    "receipt_sha256": "111fa508bd7760b4f77369412474981a31b01010d16d67d2fcae4e7f8ce23a9b",
+    "tested_source_test_tree": "4f482b2a244fae7f0aeea2e3318cffdeacc44d4c",
+    "profile": "source CLI diagnostic; not installed native qualification",
+    "python": "3.15.2",
+    "ty": "0.0.115",
+    "typecheck_before": {
+      "returncode": 1,
+      "deprecated_diagnostics": 6
+    },
+    "typecheck_after": {
+      "returncode": 0,
+      "diagnostics": 0,
+      "scope": "whole voiage source with CI rule policy and explicitly selected Python environment; not full tox"
+    },
+    "tests": {
+      "predecessor_typer0330": 84,
+      "candidate_typer0330": 84,
+      "candidate_typer0301": 84,
+      "existing_cli_typer0330": 28,
+      "combined_coverage_run": 112,
+      "historical_api_typer090_click818": 84
+    },
+    "differential": {
+      "versions": [
+        "0.30.1",
+        "0.33.0"
+      ],
+      "comparisons_per_version": 144,
+      "actual_invocations": 576,
+      "mismatches": 0,
+      "compared_fields": [
+        "exit code",
+        "forwarded integer policy values",
+        "output file absence"
+      ]
+    },
+    "callback_line_coverage": "4/4 executable lines",
+    "callback_branch_coverage": "2/2 branches",
+    "ruff": "0.17.8; changed files pass lint and formatting",
+    "coverage_tool": "7.18.1; focused measurement only, no replacement for the unchanged repository coverage gate",
+    "source_dependencies": "The focused source profile reuses read-only DE dependencies including PyArrow 27.0.0. It is explicitly not the locked installed Voiage runtime and establishes no installed/native qualification."
+  },
+  "compatibility_boundary": {
+    "locked_typer": "0.30.1",
+    "resolved_failure_typer": "0.33.0",
+    "callback_api_present_since_at_least": "0.9.0",
+    "ge_parameter_absent_in": [
+      "0.9.0",
+      "0.30.1"
+    ],
+    "legacy_dependency_limit": {
+      "typer": "0.9.0",
+      "click": "8.5.1",
+      "baseline_and_candidate_help": "TypeError: TyperArgument.make_metavar() takes 1 positional argument but 2 were given",
+      "historical_api_probe_click": "8.1.8",
+      "historical_api_probe_is_supported_current_dependency_graph": false,
+      "whole_declared_dependency_range_qualified": false
+    },
+    "dependency_frontier_changes": "None. The declared ranges, uv.lock, Rust lock, typechecking rule policy, workflows and coverage thresholds are unchanged."
+  },
+  "primary_api_sources": [
+    {
+      "version": "0.9.0",
+      "url": "https://github.com/fastapi/typer/blob/0.9.0/typer/params.py",
+      "blob_sha": "a143f3f749d75702e9f32ab683edad38c093a33c"
+    },
+    {
+      "version": "0.30.1",
+      "url": "https://github.com/fastapi/typer/blob/0.30.1/typer/params.py",
+      "blob_sha": "ecd8559951debc4e54a11288b551cd966ea9b576"
+    },
+    {
+      "version": "0.33.0",
+      "url": "https://github.com/fastapi/typer/blob/0.33.0/typer/params.py",
+      "blob_sha": "eb37f9877a207fe47a6a1970881c92999a3586ce"
+    }
+  ],
+  "remaining_gates": [
+    "Pass exact-successor native/installed checks, including Operational Assurance and its unchanged changed-line and branch coverage requirements.",
+    "The receiving integrator dispatches the existing full-tox gate once for the frozen successor; this author has dispatched no duplicate full run.",
+    "Complete independent frozen-candidate review, required privacy dependencies and protected upstream receiving before downstream pin changes, typed replay or Stage B retirement."
+  ],
+  "runtime_implementation_changed": true,
+  "numerical_implementation_changed": false,
+  "dependency_ranges_or_locks_changed": false,
+  "coverage_threshold_or_exclusion_changed": false,
+  "workflow_changed": false,
+  "historical_receipts_changed": false,
+  "downstream_source_changed": false,
+  "production_implementations_retired": [],
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "public_promotion_hold": true,
+  "stage_a_complete": false,
+  "stage_b_authorised": false
+}

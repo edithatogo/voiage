@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING, Protocol, cast
 
 import numpy as np
 
+from voiage import _runtime
 from voiage.exceptions import raise_import_error, raise_value_error
 
 if TYPE_CHECKING:
@@ -120,24 +121,12 @@ class NumpyBackend(Backend):
         return np.__version__
 
     def evpi(self, net_benefit_array: ArrayLike) -> float:
-        """Calculate EVPI using NumPy."""
-        # Ensure input is a NumPy array
-        nb_array = np.asarray(net_benefit_array)
+        """Normalize NumPy inputs and use the shared binary64 Rust kernel.
 
-        # Calculate the maximum net benefit for each parameter sample
-        max_nb = np.max(nb_array, axis=1)
-
-        # Calculate the expected net benefit for each decision option
-        expected_nb_options = np.mean(nb_array, axis=0)
-
-        # Find the maximum expected net benefit
-        max_expected_nb = np.max(expected_nb_options)
-
-        # Calculate the expected maximum net benefit
-        expected_max_nb = np.mean(max_nb)
-
-        # EVPI is the difference
-        return cast("float", expected_max_nb - max_expected_nb)
+        Float32 inputs retain their represented values when promoted to
+        binary64; their previously lost input precision cannot be recovered.
+        """
+        return _runtime.compute_evpi(np.asarray(net_benefit_array, dtype=np.float64))
 
     def enbs_simple(
         self, net_benefit_array: ArrayLike, research_cost: ArrayLike

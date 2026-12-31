@@ -1,0 +1,4622 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "source-only baseline outputs for the two previously declared finite laws",
+  "accepted_source_revision": "e69341fa6e38c41a9f7fa4b8ea094c699041c24d",
+  "source_sha256": "185745209fccf9701df73f109f2e14ffebd439b94da41594f7d817869d1956b1",
+  "runtime": {
+    "python": "3.15.1",
+    "numpy": "2.5.4"
+  },
+  "native_provider_qualification": false,
+  "previous_declared_absolute_tolerance": 1e-10,
+  "cases": [
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 0,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "ff89cad30b48c0e2c5ac09d25d54ca0ea7a6689f3f97bf31f172f9c465ce8fc9",
+      "expected": {
+        "evpi": 1.8299999999999998,
+        "evppi": {
+          "joint": 1.8299999999999998,
+          "x": 1.8299999999999998,
+          "z": 0.33,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 0,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "5159cbeaddd6fe26e19238ea92637be62e485300a9ed4b939d478887e13f52b3",
+      "expected": {
+        "evpi": 1.8299999999999998,
+        "evppi": {
+          "joint": 1.8299999999999998,
+          "x": 1.8299999999999998,
+          "z": 0.33,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 0,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "247d1a695fb1eb128060ceef49097c1af333324633b91e483600534f1d9a28ba",
+      "expected": {
+        "evpi": 1.8299999999999998,
+        "evppi": {
+          "joint": 1.8299999999999998,
+          "x": 1.8299999999999998,
+          "z": 0.33,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 0,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "bd5995c917e78603c9e8a8fa25c186abbbeb9525cbab104e179f457dca26ab39",
+      "expected": {
+        "evpi": 1.8299999999999998,
+        "evppi": {
+          "joint": 1.8299999999999998,
+          "x": 1.8299999999999998,
+          "z": 0.33,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 1,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "8f5ba127a5ef71567ee3c3d6d32b88e461f96c78db0da9965fc82d5e2963301a",
+      "expected": {
+        "evpi": 2.01,
+        "evppi": {
+          "joint": 2.01,
+          "x": 2.01,
+          "z": 0.54,
+          "noise": 0.31
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 1,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "0c4bc238e64c1c93a2c2c4c35d1d97b8ea759106c8468e564212d428395f8a01",
+      "expected": {
+        "evpi": 2.01,
+        "evppi": {
+          "joint": 2.01,
+          "x": 2.01,
+          "z": 0.54,
+          "noise": 0.31
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 1,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "35d97320bce5471306bb53479a4e16f3c0017ebe2e5b3efb1ed1d40be92e096d",
+      "expected": {
+        "evpi": 2.01,
+        "evppi": {
+          "joint": 2.01,
+          "x": 2.01,
+          "z": 0.54,
+          "noise": 0.31
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 1,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "03452c3ec0e59965f6c499747aa4f359bf969e2204473ecf0778504426b8da1b",
+      "expected": {
+        "evpi": 2.01,
+        "evppi": {
+          "joint": 2.01,
+          "x": 2.01,
+          "z": 0.54,
+          "noise": 0.31
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 2,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "0ce709e86815113b1c2a70dc9f89d25a2b4cb6c8a2307958cf139f4445afe42e",
+      "expected": {
+        "evpi": 1.94,
+        "evppi": {
+          "joint": 1.94,
+          "x": 1.94,
+          "z": 0.29,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 2,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "6e53a9d398647d5409891f17a58da1ec6413eacda4387045db4f016b2f57f1bc",
+      "expected": {
+        "evpi": 1.94,
+        "evppi": {
+          "joint": 1.94,
+          "x": 1.94,
+          "z": 0.29,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 2,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "a4e22680fb7b7a287d402d48b537006cfebd2b300d5b79337ed279c04ea06743",
+      "expected": {
+        "evpi": 1.94,
+        "evppi": {
+          "joint": 1.94,
+          "x": 1.94,
+          "z": 0.29,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 2,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "d00f9eac5480b5134511bea6b4a8f425fc4bc3518b4ab45be1ddbf5031bdbb80",
+      "expected": {
+        "evpi": 1.94,
+        "evppi": {
+          "joint": 1.94,
+          "x": 1.94,
+          "z": 0.29,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 3,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "06664c202174c679094bf08e7ccde596a4641d97d2190a4b3cf91502e6a20040",
+      "expected": {
+        "evpi": 1.63,
+        "evppi": {
+          "joint": 1.63,
+          "x": 1.63,
+          "noise": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "noise",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 3,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "0d29d45d490585ae70b8d9360cdfb4d46c494df62d3bfc60b60314bcf44c3ca5",
+      "expected": {
+        "evpi": 1.63,
+        "evppi": {
+          "joint": 1.63,
+          "x": 1.63,
+          "z": 0.19,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 3,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "a69dc2cc6ffdf622c3c6b53b968fb793416ec78e722714b122124e93884df106",
+      "expected": {
+        "evpi": 1.63,
+        "evppi": {
+          "joint": 1.63,
+          "x": 1.63,
+          "noise": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "noise",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 3,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "39dcb8738bc9c9f7b4499f9b7cd2d37d202ff61fc60d4d1c95d3d691da821405",
+      "expected": {
+        "evpi": 1.63,
+        "evppi": {
+          "joint": 1.63,
+          "x": 1.63,
+          "noise": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "noise",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 4,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "4c46a3f7262de9272f295b234d9ed75314f5b424800981c4d50119008b002e80",
+      "expected": {
+        "evpi": 1.97,
+        "evppi": {
+          "joint": 1.97,
+          "x": 1.97,
+          "z": 0.53,
+          "noise": 0.19
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 4,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "d15fc53861b3d508fd4bb875e3299824bedb5ef0f17300ac6c18e43e93ae116b",
+      "expected": {
+        "evpi": 1.97,
+        "evppi": {
+          "joint": 1.97,
+          "x": 1.97,
+          "z": 0.53,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 4,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "6335032f6af08139410dce26a6d520da889679f7eb919c5f3dd8f9641b2ec637",
+      "expected": {
+        "evpi": 1.97,
+        "evppi": {
+          "joint": 1.97,
+          "x": 1.97,
+          "z": 0.53,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 4,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "9f669d3307881a308e067c064513c8721daa72cf291030087da0a982a1c6df6d",
+      "expected": {
+        "evpi": 1.97,
+        "evppi": {
+          "joint": 1.97,
+          "x": 1.97,
+          "z": 0.53,
+          "noise": 0.19
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 5,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "733911251f637b4005e88e66de0a2490c5b94f73789e7543885208402d5cdc10",
+      "expected": {
+        "evpi": 1.76,
+        "evppi": {
+          "joint": 1.76,
+          "x": 1.76,
+          "z": 0.35,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 5,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "cfb52f0dd28a2d09a10f3c82cd52a555ea2409e592e9dda1e8b0b8980f9b50fc",
+      "expected": {
+        "evpi": 1.76,
+        "evppi": {
+          "joint": 1.76,
+          "x": 1.76,
+          "z": 0.35,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 5,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "77a1269c7e2aaf0243590d7d5262d7d0d0d6207445c7f130c3a6f437054cb0e0",
+      "expected": {
+        "evpi": 1.76,
+        "evppi": {
+          "joint": 1.76,
+          "x": 1.76,
+          "z": 0.35,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 5,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "42be5bdd77ab5a1d0a06bf7d2667a23defc9715153820f3c4aa64d6ecfd08666",
+      "expected": {
+        "evpi": 1.76,
+        "evppi": {
+          "joint": 1.76,
+          "x": 1.76,
+          "z": 0.35,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 6,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "d92afb1c34d8143720d76c6405ead8e4566f9350ff8c6256941054485c7fcae3",
+      "expected": {
+        "evpi": 1.96,
+        "evppi": {
+          "joint": 1.96,
+          "x": 1.96,
+          "z": 0.4,
+          "noise": 0.31
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 6,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "8ccfe2e7bb934f970fbb5a2c00bcdc6ead3626a52b9ab35f743d5c487ff033a0",
+      "expected": {
+        "evpi": 1.96,
+        "evppi": {
+          "joint": 1.96,
+          "x": 1.96,
+          "z": 0.4,
+          "noise": 0.31
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 6,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "573319519a5847ede78fd8a7bf090e5f9457ce719bfec96c4a5a370df914958c",
+      "expected": {
+        "evpi": 1.96,
+        "evppi": {
+          "joint": 1.96,
+          "x": 1.96,
+          "z": 0.4,
+          "noise": 0.31
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 6,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "076c700840027aced954beccf55477602ee060a749ec3a32002495cdcd00826c",
+      "expected": {
+        "evpi": 1.96,
+        "evppi": {
+          "joint": 1.96,
+          "x": 1.96,
+          "z": 0.4,
+          "noise": 0.31
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 7,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "2a74ae708c0d0ec4d245f1b98ce38c3f2a29beb6ad5dfb170c21790c856f7dcf",
+      "expected": {
+        "evpi": 1.97,
+        "evppi": {
+          "joint": 1.97,
+          "x": 1.97,
+          "z": 0.41,
+          "noise": 0.3
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 7,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "060e1320d849dd07d54091f1e438a397ff5346d014c1ed8596f943ff9f9dcba3",
+      "expected": {
+        "evpi": 1.97,
+        "evppi": {
+          "joint": 1.97,
+          "x": 1.97,
+          "z": 0.41,
+          "noise": 0.3
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 7,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "694e380b74aa9bf11084429258392fe2579f7807d0520506f15aad432d667f8c",
+      "expected": {
+        "evpi": 1.97,
+        "evppi": {
+          "joint": 1.97,
+          "x": 1.97,
+          "z": 0.41,
+          "noise": 0.3
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 7,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "a099c414ec125c518aaceab0993e8730f34dee272531783dba97766b5d3e20f1",
+      "expected": {
+        "evpi": 1.97,
+        "evppi": {
+          "joint": 1.97,
+          "x": 1.97,
+          "z": 0.41,
+          "noise": 0.3
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 8,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "b9d6e4fbdd91407b0a65fed026ba93307b3f17d6d7f42a69db2283270316de43",
+      "expected": {
+        "evpi": 1.9200000000000002,
+        "evppi": {
+          "joint": 1.9200000000000002,
+          "x": 1.9200000000000002,
+          "z": 0.48000000000000004,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 8,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "68aa5e4cd66fc93b3e90d2091231630afdb0f2dea8ca2aff13b69c50308c9d8a",
+      "expected": {
+        "evpi": 1.9200000000000002,
+        "evppi": {
+          "joint": 1.9200000000000002,
+          "x": 1.9200000000000002,
+          "z": 0.48000000000000004,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 8,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "b5c2a4437e16a4e4f97387dd5f4a1c8b4212421c9731f85a0eee1d9a5cc40cfb",
+      "expected": {
+        "evpi": 1.9200000000000002,
+        "evppi": {
+          "joint": 1.9200000000000002,
+          "x": 1.9200000000000002,
+          "z": 0.48000000000000004,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 8,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "2db93b2566c2f7c8ccb56a0ea0e3f49edef94bb8f706abef4e3220359f968e98",
+      "expected": {
+        "evpi": 1.9200000000000002,
+        "evppi": {
+          "joint": 1.9200000000000002,
+          "x": 1.9200000000000002,
+          "z": 0.48000000000000004,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 9,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "d1a216b761e4de3f8696ba0549d987e3ec2ac575e76d4fb92e2ccd5802be88f2",
+      "expected": {
+        "evpi": 1.77,
+        "evppi": {
+          "joint": 1.77,
+          "x": 1.77,
+          "z": 0.39,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 9,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "9ae5569b04b4a8ea531b1f07e48cf616f79e38a78e57a55beab1df86c264ced8",
+      "expected": {
+        "evpi": 1.77,
+        "evppi": {
+          "joint": 1.77,
+          "x": 1.77,
+          "z": 0.39,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 9,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "5edfb19f47dc309a92fdda0887979200b88ca871c870b55a09a36814bce684e8",
+      "expected": {
+        "evpi": 1.77,
+        "evppi": {
+          "joint": 1.77,
+          "x": 1.77,
+          "z": 0.39,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 9,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "956b1d2d4e3198f4f45560597d8598ca3356d884432ab2c263bbce11987f3cd2",
+      "expected": {
+        "evpi": 1.77,
+        "evppi": {
+          "joint": 1.77,
+          "x": 1.77,
+          "z": 0.39,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 10,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "96764c7b17d4afa9ecf0b767b1113734468168b3f81d1e532ff3c9d853fd9d02",
+      "expected": {
+        "evpi": 1.97,
+        "evppi": {
+          "joint": 1.97,
+          "x": 1.97,
+          "z": 0.56,
+          "noise": 0.31
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 10,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "183af7dc264c11f2f38cf826b3565ef8d9fd9d9e9e2f68b0689541e78834c7f4",
+      "expected": {
+        "evpi": 1.97,
+        "evppi": {
+          "joint": 1.97,
+          "x": 1.97,
+          "z": 0.56,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 10,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "19831422994977875dc8dbe68a065333b39e271f9d6d68c0486901e2ae5e802b",
+      "expected": {
+        "evpi": 1.97,
+        "evppi": {
+          "joint": 1.97,
+          "x": 1.97,
+          "z": 0.56,
+          "noise": 0.31
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 10,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "7f45ed1bf1ba42f34530175fc9fa3da0f4453a1be97491dbcaf21d5a5c4de07b",
+      "expected": {
+        "evpi": 1.97,
+        "evppi": {
+          "joint": 1.97,
+          "x": 1.97,
+          "z": 0.56,
+          "noise": 0.31
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 11,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "947a55c1e76808d1bb9d5d85e8757bababb0951b0139604402dbf53a649dda45",
+      "expected": {
+        "evpi": 1.89,
+        "evppi": {
+          "joint": 1.89,
+          "x": 1.89,
+          "z": 0.36,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 11,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "e9209cc0783820ad842c9c23ff5029c0a7f7718aee08284d556cfbd298ff0192",
+      "expected": {
+        "evpi": 1.89,
+        "evppi": {
+          "joint": 1.89,
+          "x": 1.89,
+          "z": 0.36,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 11,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "a64965548f851520f613969efb74265da76fab457a3cf6844093597e8397116c",
+      "expected": {
+        "evpi": 1.89,
+        "evppi": {
+          "joint": 1.89,
+          "x": 1.89,
+          "z": 0.36,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 100,
+      "seed": 11,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "b7bea43bff2e525973072953fb30db584bf4a55a56ac06041715c2db10e252fb",
+      "expected": {
+        "evpi": 1.89,
+        "evppi": {
+          "joint": 1.89,
+          "x": 1.89,
+          "z": 0.36,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 0,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "650ed9ad54c7cc39ff84fcf490269d2ea4a73b71b3170f641995a71193cfa589",
+      "expected": {
+        "evpi": 1.907,
+        "evppi": {
+          "joint": 1.907,
+          "x": 1.907,
+          "z": 0.485,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 0,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "e6360d2fa7c2ffb3b5fc92604c3d2cd757f63bcf04bf09991dc2877f3d78edf3",
+      "expected": {
+        "evpi": 1.907,
+        "evppi": {
+          "joint": 1.907,
+          "x": 1.907,
+          "z": 0.485,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 0,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "8bcf9bf8185db00550c35918232cc2d6e20f28cca38556f64e7ed1df1a0420cf",
+      "expected": {
+        "evpi": 1.907,
+        "evppi": {
+          "joint": 1.907,
+          "x": 1.907,
+          "z": 0.485,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 0,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "ce2be00e6013dd86295f3580c5dd2d785a7cc49c29de5faf2721b76803e10644",
+      "expected": {
+        "evpi": 1.907,
+        "evppi": {
+          "joint": 1.907,
+          "x": 1.907,
+          "z": 0.485,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 1,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "fb64b67ae87973292e9a8133d21996656c767e039621a0b777296edd60c7982a",
+      "expected": {
+        "evpi": 2.019,
+        "evppi": {
+          "joint": 2.019,
+          "x": 2.019,
+          "z": 0.591,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 1,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "061530624ce058dbe9c644c6efccd78e23788aef60a33db785fecc8f580d7500",
+      "expected": {
+        "evpi": 2.019,
+        "evppi": {
+          "joint": 2.019,
+          "x": 2.019,
+          "z": 0.591,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 1,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "0bada9a9714c17b9eaf54a0ddd9026b402165b6b729b8f6961d72a5e02acbfa0",
+      "expected": {
+        "evpi": 2.019,
+        "evppi": {
+          "joint": 2.019,
+          "x": 2.019,
+          "z": 0.591,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 1,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "06381520b0a211df0830b7fed8c7823a9b42bffca94edab4d7de5277a671505a",
+      "expected": {
+        "evpi": 2.019,
+        "evppi": {
+          "joint": 2.019,
+          "x": 2.019,
+          "z": 0.591,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 2,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "08dde272e9fe254415aff2f85aeee89ed099a070ed43e804e14831a173de9381",
+      "expected": {
+        "evpi": 1.984,
+        "evppi": {
+          "joint": 1.984,
+          "x": 1.984,
+          "z": 0.454,
+          "noise": 0.081
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 2,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "471e2868ab8939356d59ee72aa896d5f644f1aaa0e5f4e494fe486d21ccd8519",
+      "expected": {
+        "evpi": 1.984,
+        "evppi": {
+          "joint": 1.984,
+          "x": 1.984,
+          "z": 0.454,
+          "noise": 0.081
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 2,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "e15ffe15b31aef10615b8ee1d0971f08a6b3dfe0d00fcb1f7ba5f02b839cd060",
+      "expected": {
+        "evpi": 1.984,
+        "evppi": {
+          "joint": 1.984,
+          "x": 1.984,
+          "z": 0.454,
+          "noise": 0.081
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 2,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "c5c737a302fb645a57268c1aa580dc0367fb6f48f81a7dfb05e2e9081d3a5b96",
+      "expected": {
+        "evpi": 1.984,
+        "evppi": {
+          "joint": 1.984,
+          "x": 1.984,
+          "z": 0.454,
+          "noise": 0.081
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 3,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "f007e728545f5f5ff74ca8b75b5ff67f756f58b8f7be48ab2d61608633d819fc",
+      "expected": {
+        "evpi": 1.99,
+        "evppi": {
+          "joint": 1.99,
+          "x": 1.99,
+          "z": 0.481,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 3,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "e43df9804401e4f4c294247160dc28b42a9d762f665fb7aa2b92c4c14c402db4",
+      "expected": {
+        "evpi": 1.99,
+        "evppi": {
+          "joint": 1.99,
+          "x": 1.99,
+          "z": 0.481,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 3,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "41450b405acf4f923583ada27d27c67eceda8333a0ea1ee54ea68cbc9fa3dedc",
+      "expected": {
+        "evpi": 1.99,
+        "evppi": {
+          "joint": 1.99,
+          "x": 1.99,
+          "z": 0.481,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 3,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "22c93f93941597fa6f8066be5505cd03b12f11073c7e076b73c7cea3d1539ccc",
+      "expected": {
+        "evpi": 1.99,
+        "evppi": {
+          "joint": 1.99,
+          "x": 1.99,
+          "z": 0.481,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 4,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "8d4025d80f356418a21be4026585fe11ce47b8898624a3dc4132d9252601a177",
+      "expected": {
+        "evpi": 1.998,
+        "evppi": {
+          "joint": 1.998,
+          "x": 1.998,
+          "z": 0.558,
+          "noise": 0.058
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 4,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "31a443bf78648c5c6206a395db767a87c5a67b924ea40d619ff3de1e9eb6d31d",
+      "expected": {
+        "evpi": 1.998,
+        "evppi": {
+          "joint": 1.998,
+          "x": 1.998,
+          "z": 0.558,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 4,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "72240eaa9e75ab7e67596bac406987aec841e7a5d5b6ab431d08b18ec44b58a7",
+      "expected": {
+        "evpi": 1.998,
+        "evppi": {
+          "joint": 1.998,
+          "x": 1.998,
+          "z": 0.558,
+          "noise": 0.058
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 4,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "721abb6e9417dcc93fb95a31a3d9ae8d59d3f64673eca6dba25af7f9f9fa5b6f",
+      "expected": {
+        "evpi": 1.998,
+        "evppi": {
+          "joint": 1.998,
+          "x": 1.998,
+          "z": 0.558,
+          "noise": 0.058
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 5,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "f7e9f1e941406601bd708a6fb56c021670b124b6458e4384535d4a2b8953ffbc",
+      "expected": {
+        "evpi": 1.933,
+        "evppi": {
+          "joint": 1.933,
+          "x": 1.933,
+          "z": 0.391,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 5,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "4776bfdf39aafc90a04223000c611d9a4876fb52bc5f0d93e69b58930492eac7",
+      "expected": {
+        "evpi": 1.933,
+        "evppi": {
+          "joint": 1.933,
+          "x": 1.933,
+          "z": 0.391,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 5,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "034e204531ae04058009a6701cbb9e93684f093acc66e7fe66be9483c68a97e1",
+      "expected": {
+        "evpi": 1.933,
+        "evppi": {
+          "joint": 1.933,
+          "x": 1.933,
+          "z": 0.391,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 5,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "063ca21b815c73331bda40ae4092ffb729d029b9e24a35440cd1ce1c3651cac2",
+      "expected": {
+        "evpi": 1.933,
+        "evppi": {
+          "joint": 1.933,
+          "x": 1.933,
+          "z": 0.391,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 6,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "94a02b4fcbafe38bb2d9372709d90704611e09cfd490468635a02047af887e90",
+      "expected": {
+        "evpi": 1.9359999999999997,
+        "evppi": {
+          "joint": 1.9359999999999997,
+          "x": 1.9359999999999997,
+          "z": 0.41500000000000004,
+          "noise": 0.139
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 6,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "9b8858dafe841b4790306bbe1876a189f28fe253c3b46a9cc935656b9ffcf8fc",
+      "expected": {
+        "evpi": 1.9359999999999997,
+        "evppi": {
+          "joint": 1.9359999999999997,
+          "x": 1.9359999999999997,
+          "z": 0.41500000000000004,
+          "noise": 0.139
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 6,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "1a7806711beecc21f676de099553dbaee0d9d4fff9b339dadb7ddd10a7f29de7",
+      "expected": {
+        "evpi": 1.9359999999999997,
+        "evppi": {
+          "joint": 1.9359999999999997,
+          "x": 1.9359999999999997,
+          "z": 0.41500000000000004,
+          "noise": 0.139
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 6,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "2c699f049481718093fdbed8f017029e4f889665731c802462e87eaf682ed9a3",
+      "expected": {
+        "evpi": 1.9359999999999997,
+        "evppi": {
+          "joint": 1.9359999999999997,
+          "x": 1.9359999999999997,
+          "z": 0.41500000000000004,
+          "noise": 0.139
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 7,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "1278e7047b6e6899fba72ddb4dd45155e0b54312cddb634e4deb245dfa00dfff",
+      "expected": {
+        "evpi": 1.979,
+        "evppi": {
+          "joint": 1.979,
+          "x": 1.979,
+          "z": 0.53,
+          "noise": 0.096
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 7,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "e77a43877597b2cc60835b2df18cb7844218d4fd1ac0bced52f6b956866dd803",
+      "expected": {
+        "evpi": 1.979,
+        "evppi": {
+          "joint": 1.979,
+          "x": 1.979,
+          "z": 0.53,
+          "noise": 0.096
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 7,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "9064af0dfc30e47886b345a017204ec0a135d20b16855f30fca29c9c31a313d7",
+      "expected": {
+        "evpi": 1.979,
+        "evppi": {
+          "joint": 1.979,
+          "x": 1.979,
+          "z": 0.53,
+          "noise": 0.096
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 7,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "2609e1782b948861716302c49258a6085e14c2535cffe615d35a7f732121dba6",
+      "expected": {
+        "evpi": 1.979,
+        "evppi": {
+          "joint": 1.979,
+          "x": 1.979,
+          "z": 0.53,
+          "noise": 0.096
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 8,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "9c68424e956827e313e35074b545024dd3df44f87e3e8e637d1f61c13445056e",
+      "expected": {
+        "evpi": 2.013,
+        "evppi": {
+          "joint": 2.013,
+          "x": 2.013,
+          "z": 0.579,
+          "noise": 0.076
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 8,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "7661f635228cf828dc0dcefeec18e8ab1433933ba431f4c65146cff2426dbf84",
+      "expected": {
+        "evpi": 2.013,
+        "evppi": {
+          "joint": 2.013,
+          "x": 2.013,
+          "z": 0.579,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 8,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "3a177bff93292863a9c7f4fa766a4c15288ed8c04f45b1614e43759a5d259e74",
+      "expected": {
+        "evpi": 2.013,
+        "evppi": {
+          "joint": 2.013,
+          "x": 2.013,
+          "z": 0.579,
+          "noise": 0.076
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 8,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "6124a434a0c72123be9fd01372a18ee77f5cf1c3be43a753970921432718a203",
+      "expected": {
+        "evpi": 2.013,
+        "evppi": {
+          "joint": 2.013,
+          "x": 2.013,
+          "z": 0.579,
+          "noise": 0.076
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 9,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "ecce0cbcd435380079d77523d5a6f40a4aeb3d7124a42f583cccb0c6f1deb937",
+      "expected": {
+        "evpi": 1.898,
+        "evppi": {
+          "joint": 1.898,
+          "x": 1.898,
+          "z": 0.359,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 9,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "c2a5661799977c6dcf4263fba31799d9506c5efcd0db3f972a1a3f2f3726d00d",
+      "expected": {
+        "evpi": 1.898,
+        "evppi": {
+          "joint": 1.898,
+          "x": 1.898,
+          "z": 0.359,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 9,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "a15e3d4e5ca8bbb61e995d0624857d6be0b58367a881882ef580ef83a8e6e031",
+      "expected": {
+        "evpi": 1.898,
+        "evppi": {
+          "joint": 1.898,
+          "x": 1.898,
+          "z": 0.359,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 9,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "975139acfd82572988fcc4693d43f753a7684774c208fb4aea2699fcef820534",
+      "expected": {
+        "evpi": 1.898,
+        "evppi": {
+          "joint": 1.898,
+          "x": 1.898,
+          "z": 0.359,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 10,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "14f295035d6837c737c0a903191534e6e373f649c1196b05516680ba18078c68",
+      "expected": {
+        "evpi": 1.927,
+        "evppi": {
+          "joint": 1.927,
+          "x": 1.927,
+          "z": 0.47500000000000003,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 10,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "c6096135073eac48349fb401c8d919e4f521aa991a79f2e864e0ee1307f7cdd7",
+      "expected": {
+        "evpi": 1.927,
+        "evppi": {
+          "joint": 1.927,
+          "x": 1.927,
+          "z": 0.47500000000000003,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 10,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "2637b3b3c2e7913d5ab98d04d33f69ef0d4dd0e735e8b3f031113ec1d5f51b3a",
+      "expected": {
+        "evpi": 1.927,
+        "evppi": {
+          "joint": 1.927,
+          "x": 1.927,
+          "z": 0.47500000000000003,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 10,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "4557984964f9cf4aff8d4a3cc8982fbd9e8c4477bf3187e1396d9ea680d4c205",
+      "expected": {
+        "evpi": 1.927,
+        "evppi": {
+          "joint": 1.927,
+          "x": 1.927,
+          "z": 0.47500000000000003,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 11,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "20b85454ad130e150516c50fb49669b8bb42961fea4eccd09a7e39825b23856e",
+      "expected": {
+        "evpi": 1.952,
+        "evppi": {
+          "joint": 1.952,
+          "x": 1.952,
+          "z": 0.428,
+          "noise": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 11,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "89d1d1ee3f957ebcc6aba99b0df6562d2f936e6ce78729754d54d90e75155b3c",
+      "expected": {
+        "evpi": 1.952,
+        "evppi": {
+          "joint": 1.952,
+          "x": 1.952,
+          "z": 0.428,
+          "noise": 0.065
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 11,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "b2fce57cda3b9804f9352a8ed870349745dd8da8d8b82e42ad97ab0c2b94acdc",
+      "expected": {
+        "evpi": 1.952,
+        "evppi": {
+          "joint": 1.952,
+          "x": 1.952,
+          "z": 0.428,
+          "noise": 0.065
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "additive",
+      "n": 1000,
+      "seed": 11,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "3b8338a37137d1ece090257563848eafed12bfa51945e71e9ad0f626251ec0db",
+      "expected": {
+        "evpi": 1.952,
+        "evppi": {
+          "joint": 1.952,
+          "x": 1.952,
+          "z": 0.428,
+          "noise": 0.065
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "z",
+          "noise"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 0,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "64f9b7adb9c08bea4d5d2e5e2f6b7097023e2c24161b6f7228bc9a978a235903",
+      "expected": {
+        "evpi": 1.265,
+        "evppi": {
+          "joint": 1.265,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 0,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "2bc4a45a2c82db2d318e88b7d4a5c9157f10f806938c0a43abdcbb1e6e705b1e",
+      "expected": {
+        "evpi": 1.265,
+        "evppi": {
+          "joint": 1.265,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 0,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "d6c7315efe06ff23200e0301cd3d0d6e51832584d22dca464cf7d8e273da8289",
+      "expected": {
+        "evpi": 1.265,
+        "evppi": {
+          "joint": 1.265,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 0,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "adb2c54b770e0b978a423c1dfb088cf2b90df0fcefb43967245e23362be849ef",
+      "expected": {
+        "evpi": 1.265,
+        "evppi": {
+          "joint": 1.265,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 1,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "0ec43997493dc1aef52e01f69e81041200a93f540fe26822d4d8e7e567050c12",
+      "expected": {
+        "evpi": 1.265,
+        "evppi": {
+          "joint": 1.265,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 1,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "a08b5c53203fc215959a05d740997a3d79c103c3f0aa0800c5321bffb8f1f605",
+      "expected": {
+        "evpi": 1.265,
+        "evppi": {
+          "joint": 1.265,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 1,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "985f9b47fb8f97fe0f8edc14ebbb8aba6bb37ec42ece532eb6f2a4414dbce2a5",
+      "expected": {
+        "evpi": 1.265,
+        "evppi": {
+          "joint": 1.265,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 1,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "3b17edff6c37fa5cc60b560f6cbf5151ca7fc8525b361e1dbd8b557b803edc37",
+      "expected": {
+        "evpi": 1.265,
+        "evppi": {
+          "joint": 1.265,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 2,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "eb8c4eb5124a974d2b3f9f3ffd9b07776bfb094933bacc441c102adc7b267389",
+      "expected": {
+        "evpi": 1.3199999999999998,
+        "evppi": {
+          "joint": 1.3199999999999998,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 2,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "8ebad33270110c6c7fb44c28085f4368d7a8a4c73ff7388183ab7078ada6f916",
+      "expected": {
+        "evpi": 1.3199999999999998,
+        "evppi": {
+          "joint": 1.3199999999999998,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 2,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "ed6276a5d09aa5bbac1735200fde98fbe82c3bc6b2939527c81654182dda156a",
+      "expected": {
+        "evpi": 1.3199999999999998,
+        "evppi": {
+          "joint": 1.3199999999999998,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 2,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "2ee186c2ba4643d20d406c4debd491c41a6719fe4204c463caaab92e39341fbd",
+      "expected": {
+        "evpi": 1.3199999999999998,
+        "evppi": {
+          "joint": 1.3199999999999998,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 3,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "d44e5601fedf27a08f9881f2fcb171af256a9077561eb8c929f0777ffe48e900",
+      "expected": {
+        "evpi": 1.3475,
+        "evppi": {
+          "joint": 1.3475,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 3,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "becba01c2d32e8ed15d2a8f579dab2e14ef3be0c45ed88cb32f16e6942e38e34",
+      "expected": {
+        "evpi": 1.3475,
+        "evppi": {
+          "joint": 1.3475,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 3,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "b5162b2d854ad4eb77251b68cf9869addfbc26ba8a3844fc8625dd6b711a7d26",
+      "expected": {
+        "evpi": 1.3475,
+        "evppi": {
+          "joint": 1.3475,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 3,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "f95b89c87d9a775bf052b9acdfc9bae95b5bd856d08c906f3a246570b3c5a01f",
+      "expected": {
+        "evpi": 1.3475,
+        "evppi": {
+          "joint": 1.3475,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 4,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "832cba4478cac47e905add8069d4c899ac2dd9677cf02c1e3d856b186373005c",
+      "expected": {
+        "evpi": 1.485,
+        "evppi": {
+          "joint": 1.485,
+          "x": 0.115,
+          "noise": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "noise",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 4,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "b3e2500e8baf681e6579257c78647c5816dfee071fc00664d731df3594ede3ed",
+      "expected": {
+        "evpi": 1.485,
+        "evppi": {
+          "joint": 1.485,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 4,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "d9697ab811d2af87652ba36228fb06ef8d4ffd13e382494770fb29ab0ddb49f4",
+      "expected": {
+        "evpi": 1.485,
+        "evppi": {
+          "joint": 1.485,
+          "x": 0.115,
+          "noise": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "x",
+          "noise",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 4,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "1dabe358a24597a61d99e3402d1ac51fcbcfb6b335d5520bb0767f00656c17c0",
+      "expected": {
+        "evpi": 1.485,
+        "evppi": {
+          "joint": 1.485,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 5,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "493fc9626e72a85a8f019ce3d7f5bc3ae5c37140ccf94a52f79f7f1f6728250b",
+      "expected": {
+        "evpi": 1.3199999999999998,
+        "evppi": {
+          "joint": 1.3199999999999998,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 5,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "2ef2cfbb70a2a1cf4af13a82366acd7f5cd48fed92306e11571d1e81be65b3e6",
+      "expected": {
+        "evpi": 1.3199999999999998,
+        "evppi": {
+          "joint": 1.3199999999999998,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 5,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "3a10abd10bc1b5a2e0381e3b47f64aac6ce82953582a64c698f7eb1bd6401f4f",
+      "expected": {
+        "evpi": 1.3199999999999998,
+        "evppi": {
+          "joint": 1.3199999999999998,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 5,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "9e869c9ce1d99f673cb6649f7f3feb7735625c3d87e74bdb08f77e6563ebdd43",
+      "expected": {
+        "evpi": 1.3199999999999998,
+        "evppi": {
+          "joint": 1.3199999999999998,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 6,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "696240f10158c554447aaacc27f06350d2d72468f06badc64a5ab99449b053c0",
+      "expected": {
+        "evpi": 1.485,
+        "evppi": {
+          "joint": 1.485,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 6,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "5342f51a939c0d3203d9a19f6305c18f4dea32bd53c18d31bd26d4969a4f5366",
+      "expected": {
+        "evpi": 1.485,
+        "evppi": {
+          "joint": 1.485,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 6,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "555a56b98137e0916ee7bb96f89672df44306420f7aecbf5a221fb75b4ccd1f7",
+      "expected": {
+        "evpi": 1.485,
+        "evppi": {
+          "joint": 1.485,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 6,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "15cb2795f263ba0469254294fe47fa9fcdccde0fbd35997cfae442249538a1b9",
+      "expected": {
+        "evpi": 1.485,
+        "evppi": {
+          "joint": 1.485,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 7,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "b73a45aabe395f7b6fef69f4baf515d7fefb86bfb998b50a15afb6c1a24a5cd5",
+      "expected": {
+        "evpi": 1.1825,
+        "evppi": {
+          "joint": 1.1825,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 7,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "68a9824b1311ec812b9d021bb0ab4d7fa07bf1d1aaba413bae776be405000a85",
+      "expected": {
+        "evpi": 1.1825,
+        "evppi": {
+          "joint": 1.1825,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 7,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "e22034c4c004503e05a6bd3cb9be7ad86b0e1fce9858e9c7e97714afabdd6747",
+      "expected": {
+        "evpi": 1.1825,
+        "evppi": {
+          "joint": 1.1825,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 7,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "5331cf737b0bef58b8238f87d2307c7dd63f1b9e23ed5bdeac4ba436e7fb5582",
+      "expected": {
+        "evpi": 1.1825,
+        "evppi": {
+          "joint": 1.1825,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 8,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "2827db8070f1116e943fe7acfd6ee42003e7b44875f718139c3ee1796945a98e",
+      "expected": {
+        "evpi": 1.3475,
+        "evppi": {
+          "joint": 1.3475,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 8,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "8574af7b1a714080707607b153902a9d5a2241e7281504a141d514035598b448",
+      "expected": {
+        "evpi": 1.3475,
+        "evppi": {
+          "joint": 1.3475,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 8,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "7cd1e5b95ff352d44334d2ef3c87353f8a32292381e70a338725e9f565d30202",
+      "expected": {
+        "evpi": 1.3475,
+        "evppi": {
+          "joint": 1.3475,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 8,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "e36686119329d7d2053e91987b0d9240ec8234dce4346a8cf8e4b4feaf6c75cf",
+      "expected": {
+        "evpi": 1.3475,
+        "evppi": {
+          "joint": 1.3475,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 9,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "c1927af37028809d6e6a4daad80bb4d0345fca828d3cc5635c175444bf9646e4",
+      "expected": {
+        "evpi": 1.43,
+        "evppi": {
+          "joint": 1.43,
+          "noise": 0.1975,
+          "z": 0.1975,
+          "x": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "z",
+          "x"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 9,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "9c192d8ac051ef3cfe34f30a7e13aacfe47ed9b8f3205f85e9a429bac94bceb3",
+      "expected": {
+        "evpi": 1.43,
+        "evppi": {
+          "joint": 1.43,
+          "noise": 0.1975,
+          "z": 0.1975,
+          "x": 0.1325
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "z",
+          "x"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 9,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "27b08d6c422ee7d2cbd8b75816006528d2432a1afbf29eb5f805bac05633f293",
+      "expected": {
+        "evpi": 1.43,
+        "evppi": {
+          "joint": 1.43,
+          "noise": 0.1975,
+          "z": 0.1975,
+          "x": 0.1325
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "z",
+          "x"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 9,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "4e3a6d4822afc5fbbdacf582c189af9ba79f7eb9d39f0e46fddaeffb20893517",
+      "expected": {
+        "evpi": 1.43,
+        "evppi": {
+          "joint": 1.43,
+          "noise": 0.1975,
+          "z": 0.1975,
+          "x": 0.1325
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "z",
+          "x"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 10,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "0ec1ece9a35f45bbc782b05f68ab0d1c8966d875d9537674c6adfa11f0460452",
+      "expected": {
+        "evpi": 1.4025,
+        "evppi": {
+          "joint": 1.4025,
+          "noise": 0.41,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 10,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "6a5fc516016fc90cedc2e58f768db5ca6226d558a7a78faf536d09e3d6f56285",
+      "expected": {
+        "evpi": 1.4025,
+        "evppi": {
+          "joint": 1.4025,
+          "noise": 0.41,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 10,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "91b6477f8e203c1c0bde2cd0726cc2aaa1e83117854d40711803e96410bfca97",
+      "expected": {
+        "evpi": 1.4025,
+        "evppi": {
+          "joint": 1.4025,
+          "noise": 0.41,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 10,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "fe3ff81fb5fe2b67dac795cf802e667721e1999b6d133f4eb2e8df9e94abdd8d",
+      "expected": {
+        "evpi": 1.4025,
+        "evppi": {
+          "joint": 1.4025,
+          "noise": 0.41,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 11,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "5091c3211c250979976c264cf39b2874acb6cbeee0afe441e1beb8c9cece215f",
+      "expected": {
+        "evpi": 1.4575,
+        "evppi": {
+          "joint": 1.4575,
+          "noise": 0.10999999999999999,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 11,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "54956eb8c00a29a0b2be7fa2f59708377f398c7ea0b2ac7aa64b444c4b1b7d29",
+      "expected": {
+        "evpi": 1.4575,
+        "evppi": {
+          "joint": 1.4575,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 11,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "ff462fc544d33b337307115b53edd89651d020c6c8942ca02ee6412408fbffc5",
+      "expected": {
+        "evpi": 1.4575,
+        "evppi": {
+          "joint": 1.4575,
+          "noise": 0.10999999999999999,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 100,
+      "seed": 11,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "005ea213fe82aadd3a3c45f912f30b4270b36642910c5ef98afb1c236070b866",
+      "expected": {
+        "evpi": 1.4575,
+        "evppi": {
+          "joint": 1.4575,
+          "noise": 0.10999999999999999,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 0,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "1ee974c62f3dc0d65956a9a1aa264de73a6e942903bb0d31da17c8e6533147b8",
+      "expected": {
+        "evpi": 1.35575,
+        "evppi": {
+          "joint": 1.35575,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 0,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "60be9256b8aa2ae2538b6fadaa479f53ffbb95b887c1a21f782909190c301347",
+      "expected": {
+        "evpi": 1.35575,
+        "evppi": {
+          "joint": 1.35575,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 0,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "f9c13ea634476513b52e00a10a43951c290bce276d7f7d17047126a2de4e722f",
+      "expected": {
+        "evpi": 1.35575,
+        "evppi": {
+          "joint": 1.35575,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 0,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "8518278c7f1921a540ee76ae5e76e7214e51f17094db39e7efa33ea2832b2a5a",
+      "expected": {
+        "evpi": 1.35575,
+        "evppi": {
+          "joint": 1.35575,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 1,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "ea67b6676af4aa0213e739d17fae1f6166aef7f130b1a453a2d24a63955687bb",
+      "expected": {
+        "evpi": 1.4080000000000001,
+        "evppi": {
+          "joint": 1.4080000000000001,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 1,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "fd4830e6f7d4bf693eb12b6070f2235e51b1a8d2483006a1828e56c5f5b90234",
+      "expected": {
+        "evpi": 1.4080000000000001,
+        "evppi": {
+          "joint": 1.4080000000000001,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 1,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "fa393244c670cc923e7f1bcbd03130b295434e9d6c2a4c65401457c9ef139efe",
+      "expected": {
+        "evpi": 1.4080000000000001,
+        "evppi": {
+          "joint": 1.4080000000000001,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 1,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "d515e6da7bf8fab045aebee95efda1637d3b89646f73b455c43b363e82b68f13",
+      "expected": {
+        "evpi": 1.4080000000000001,
+        "evppi": {
+          "joint": 1.4080000000000001,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 2,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "fb25005b329da0678cf43ec3457d168b935d1ca0761adf4344e1364bbb72f6c5",
+      "expected": {
+        "evpi": 1.3365,
+        "evppi": {
+          "joint": 1.3365,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 2,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "d2e4bd238718586bc30f88ee51af8dc84b356efb5468d1c7be10fe04f5f04d3b",
+      "expected": {
+        "evpi": 1.3365,
+        "evppi": {
+          "joint": 1.3365,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 2,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "4413c341bc78cf0392fe9418addfe00886388bee4f6d950c78c63805c9ea1639",
+      "expected": {
+        "evpi": 1.3365,
+        "evppi": {
+          "joint": 1.3365,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 2,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "b3d6234e5c4825faabe4902db080eab05b3c75b512e2119f9d7ba3d531bd17d2",
+      "expected": {
+        "evpi": 1.3365,
+        "evppi": {
+          "joint": 1.3365,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 3,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "07b3c873b0322eb25456bc2fa0bf61e7ca80b33b92568e69b41128cc5dea5be8",
+      "expected": {
+        "evpi": 1.419,
+        "evppi": {
+          "joint": 1.419,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 3,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "8f804bb8aab5be96a340a3da7dce9271b24aa7d5008ddac6430ce2e5a208e0d1",
+      "expected": {
+        "evpi": 1.419,
+        "evppi": {
+          "joint": 1.419,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 3,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "762c2c4dcee52a6dbf2a0d3cb956d59540d77d77ca87eb14a47a66f53c21b369",
+      "expected": {
+        "evpi": 1.419,
+        "evppi": {
+          "joint": 1.419,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 3,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "39b5141fcd767619105c2a3be0a0fab710962930c6b34f5b2dbd745e84d9e0ba",
+      "expected": {
+        "evpi": 1.419,
+        "evppi": {
+          "joint": 1.419,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 4,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "dbc592041b67b3219fea74d5150a2f49fa4555db3cdabd280d4965700621c7ec",
+      "expected": {
+        "evpi": 1.4025,
+        "evppi": {
+          "joint": 1.4025,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 4,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "9ba25deb662d58bc8697f7a1ea3be758769815077c85517adf34d6c6bb845063",
+      "expected": {
+        "evpi": 1.4025,
+        "evppi": {
+          "joint": 1.4025,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 4,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "860c87289660b75a8b549d8b090d15ea5425ed898d0731f0b8be19ad30732f24",
+      "expected": {
+        "evpi": 1.4025,
+        "evppi": {
+          "joint": 1.4025,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 4,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "2485e5894a550120b812953981405f1188766f230e012d73a133d514bed9c2ca",
+      "expected": {
+        "evpi": 1.4025,
+        "evppi": {
+          "joint": 1.4025,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 5,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "99827f7d552dac22b4ee056d45d6563de74e03498e74b76f818d18d4b71efdc3",
+      "expected": {
+        "evpi": 1.331,
+        "evppi": {
+          "joint": 1.331,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 5,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "51a525bd69d54bb9ad89c1f5ef637f2c4c3c85a468363e60f38ae7f641762d86",
+      "expected": {
+        "evpi": 1.331,
+        "evppi": {
+          "joint": 1.331,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 5,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "19ca279b9a1be0184db311705ed162a6fec40d2d2882893110ef98bc9d8762fc",
+      "expected": {
+        "evpi": 1.331,
+        "evppi": {
+          "joint": 1.331,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 5,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "ef3f0733721fffa26bc42a389650c7102265524131f54471a1d88f91957aff10",
+      "expected": {
+        "evpi": 1.331,
+        "evppi": {
+          "joint": 1.331,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 6,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "01dea1af6d09d19a42cd2370f5317e3f10e89f0ba2500a1d14ab7da572881d08",
+      "expected": {
+        "evpi": 1.4025,
+        "evppi": {
+          "joint": 1.4025,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 6,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "43e551f993f77f35786b683627c3d9226c31cf0e3fc1508003407844016a9910",
+      "expected": {
+        "evpi": 1.4025,
+        "evppi": {
+          "joint": 1.4025,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 6,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "e9436941c845b29b930ec31f8aee98bee245ad1451415f4ecdf7563301512abc",
+      "expected": {
+        "evpi": 1.4025,
+        "evppi": {
+          "joint": 1.4025,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 6,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "22bb7b059a7615899d9feac3b9622074916e01212ebcb17502fccee1503ec1f7",
+      "expected": {
+        "evpi": 1.4025,
+        "evppi": {
+          "joint": 1.4025,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 7,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "8c65d2edbdbf1ad675077cba4a21fad060dc6f39e31440d81915bfc455614720",
+      "expected": {
+        "evpi": 1.3199999999999998,
+        "evppi": {
+          "joint": 1.3199999999999998,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 7,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "0e0af67a6be3d91220c395e0d1357275f16dd1c9ef5f43b1d76a121729523d8a",
+      "expected": {
+        "evpi": 1.3199999999999998,
+        "evppi": {
+          "joint": 1.3199999999999998,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 7,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "ca447320cd9a11d8dcfc1d2eddad5d72aa1cda5e0b473c5fc3ec98bf56b1233b",
+      "expected": {
+        "evpi": 1.3199999999999998,
+        "evppi": {
+          "joint": 1.3199999999999998,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 7,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "a097b24f76e61d9a1b36ceb980dc6660d8f1866187d92ac13fce83b476d7f690",
+      "expected": {
+        "evpi": 1.3199999999999998,
+        "evppi": {
+          "joint": 1.3199999999999998,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 8,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "c293d2998952dad55aeadaf9788a8cc22057476d22db13420d87d4ba8fd6df49",
+      "expected": {
+        "evpi": 1.397,
+        "evppi": {
+          "joint": 1.397,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 8,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "db0db430150e5b8077076cdf00924d52408bba1d76999d1c203892b432d168f3",
+      "expected": {
+        "evpi": 1.397,
+        "evppi": {
+          "joint": 1.397,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 8,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "a441b43a1191bc678e0d8be0dfb962f7d2e338f2b57cf0605d1bbf11f61affe7",
+      "expected": {
+        "evpi": 1.397,
+        "evppi": {
+          "joint": 1.397,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 8,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "cbcbf25c1c790bfe2268c2c7efd4478ac33556511235331fad9840b23a2d2d1f",
+      "expected": {
+        "evpi": 1.397,
+        "evppi": {
+          "joint": 1.397,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 9,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "cd2067ce243ad049597d551afceed44920071e5ea19dc4a93f13f30c932cba82",
+      "expected": {
+        "evpi": 1.4409999999999998,
+        "evppi": {
+          "joint": 1.4409999999999998,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 9,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "e6df28a47b7865f65cca741b28db6410826165dc7e5d693945c72e0156ae2817",
+      "expected": {
+        "evpi": 1.4409999999999998,
+        "evppi": {
+          "joint": 1.4409999999999998,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 9,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "345a1b61c0670985680921050098f084ee89cd5601baed4afc198d6be0bd7e25",
+      "expected": {
+        "evpi": 1.4409999999999998,
+        "evppi": {
+          "joint": 1.4409999999999998,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 9,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "7bcd592bbff1cac5b4b1b3412304e4b2ddadb0d90e57c4992327734cceb27961",
+      "expected": {
+        "evpi": 1.4409999999999998,
+        "evppi": {
+          "joint": 1.4409999999999998,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 10,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "55135d857d5a2b38cc8e9c7a5d43e9db80720758d7a7ba2dbfa17ddcd86e9bb6",
+      "expected": {
+        "evpi": 1.38875,
+        "evppi": {
+          "joint": 1.38875,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 10,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "abb0a4c33fe1485bf15dc1491a8b1c3aaa2b4b2e21da8488c232a13d80bcb813",
+      "expected": {
+        "evpi": 1.38875,
+        "evppi": {
+          "joint": 1.38875,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 10,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "ff59d49eabb11cca2913056fc48f89bbeb13a6c3a5875a2e16edca9af88b5102",
+      "expected": {
+        "evpi": 1.38875,
+        "evppi": {
+          "joint": 1.38875,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 10,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "2e9542b79a067cb51b27625a20bfead90e58a2faa32ad5fa2c7b9dea850ccb61",
+      "expected": {
+        "evpi": 1.38875,
+        "evppi": {
+          "joint": 1.38875,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 11,
+      "folds": 5,
+      "order": "original",
+      "input_sha256": "3b7a0646914444e626a626574d9892903ff98a6b44e43f689cb0b0844fd4bbfc",
+      "expected": {
+        "evpi": 1.2705,
+        "evppi": {
+          "joint": 1.2705,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 11,
+      "folds": 5,
+      "order": "shuffled",
+      "input_sha256": "ea2cc265355e65f679a74e3c774349377a5180c7aac52c57a728f60af144517e",
+      "expected": {
+        "evpi": 1.2705,
+        "evppi": {
+          "joint": 1.2705,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 11,
+      "folds": 10,
+      "order": "original",
+      "input_sha256": "28795fa280ec0331695bdae648f68d7a083410c0aa53288f442a3c6ce3ef8b7d",
+      "expected": {
+        "evpi": 1.2705,
+        "evppi": {
+          "joint": 1.2705,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "law": "interaction",
+      "n": 1000,
+      "seed": 11,
+      "folds": 10,
+      "order": "shuffled",
+      "input_sha256": "16eb68668a03510c283afb24499cadee95eed2295a22d37aa9397c62bd4d791b",
+      "expected": {
+        "evpi": 1.2705,
+        "evppi": {
+          "joint": 1.2705,
+          "noise": 0.0,
+          "x": 0.0,
+          "z": 0.0
+        },
+        "top_gate": "joint",
+        "gate_order": [
+          "joint",
+          "noise",
+          "x",
+          "z"
+        ]
+      }
+    }
+  ]
+}

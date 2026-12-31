@@ -296,6 +296,8 @@ jobs:
           tests/test_version_sync.py \
           tests/test_dataframe_interchange_sdk.py \
           tests/test_python_rust_bridge.py \
+          tests/test_blocker_bounty.py \
+          tests/test_evpi_common_offset.py \
           tests/test_cli_expected_utility_information.py \
           --no-cov \
           --numprocesses=6 \

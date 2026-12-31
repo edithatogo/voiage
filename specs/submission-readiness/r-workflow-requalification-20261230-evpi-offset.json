@@ -1,0 +1,31 @@
+{
+  "state": "hosted_pending",
+  "workflow_sha256": "8d575d5fad683e67d31422c9a157ebe0401a3d2d54a91cb23074006b358e225d",
+  "historical_receipt": "specs/submission-readiness/r-distribution-evidence-20260902.json",
+  "reason": "EVPI expected-regret arithmetic, range policy and installed R controls changed the R source tree. Scoped installed checks passed, but the complete hosted workflow failed; qualification remains pending.",
+  "current_workflow_qualified": false,
+  "new_hosted_execution_claimed": true,
+  "unqualified_r_source_tree": "7c5c0b8bd716d344c202a0c71dae6cb3a43912bf",
+  "previous_requalification": {
+    "path": "specs/submission-readiness/r-workflow-requalification-20261126-q02-rust-authority.json",
+    "sha256": "d72118be6f0137aa9db5477b3011c00c30f96da8f07bd5faf1338ba9411ed7af"
+  },
+  "hosted_observation": {
+    "head_sha": "25314a4309191e4afb16a888de3d7750c94827d5",
+    "reviewed_tree": "de14c8bcba14ddb01a3e10c07860abde1e0aea7a",
+    "run_id": 52756852844,
+    "url": "https://github.com/edithatogo/voiage/actions/runs/52756852844",
+    "conclusion": "failure",
+    "successful_jobs": {
+      "R package-development checks": 163287378051,
+      "R installed native smoke (macos-latest)": 163287378309,
+      "R installed native smoke (windows-latest)": 163287378350,
+      "R installed native smoke (ubuntu-latest)": 163287378394
+    },
+    "failed_jobs": {
+      "Rust workspace (MSRV 1.85)": 163287378472,
+      "Rust workspace": 163287378528
+    },
+    "scope": "Partial execution for the exact unchanged R source tree; not complete workflow, distribution, scientific or publication acceptance."
+  }
+}

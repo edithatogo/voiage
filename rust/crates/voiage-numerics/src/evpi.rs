@@ -19,7 +19,7 @@ pub(crate) fn neumaier_step(sum: f64, compensation: f64, value: f64) -> (f64, f6
 /// # Errors
 ///
 /// The matrix is validated by [`SampleMatrix`]. Returns an error if the sample
-/// count or intermediate means exceed the finite `f64` numerical range.
+/// count or EVPI exceeds the finite `f64` numerical range.
 pub fn evpi(net_benefit: &SampleMatrix) -> Result<f64, NumericalInputError> {
     let [sample_count, strategy_count] = net_benefit.shape();
     let divisor = f64::from(u32::try_from(sample_count).map_err(|_| {
@@ -28,48 +28,90 @@ pub fn evpi(net_benefit: &SampleMatrix) -> Result<f64, NumericalInputError> {
             "sample count exceeds the supported numerical range",
         )
     })?);
-    let mut perfect_sum = 0.0_f64;
-    let mut perfect_comp = 0.0_f64;
-    let mut strategy_sums = vec![(0.0_f64, 0.0_f64); strategy_count];
-
+    // EVPI = min_d E[max_j NB_j - NB_d]. Subtract within a state before
+    // reducing: separately rounded absolute means can lose a small EVPI.
+    // Normalize each strategy's nonnegative regrets to preserve both very
+    // small means and finite means whose unscaled sum would overflow.
+    let mut maxima = vec![0.0_f64; strategy_count];
+    let mut halved = vec![false; strategy_count];
     for row in net_benefit.rows() {
-        let mut row_maximum = f64::NEG_INFINITY;
+        let row_maximum = row.iter().copied().fold(f64::NEG_INFINITY, f64::max);
         for (strategy_index, value) in row.iter().copied().enumerate() {
-            let (col_sum, col_comp) = strategy_sums[strategy_index];
-            strategy_sums[strategy_index] = neumaier_step(col_sum, col_comp, value / divisor);
-            row_maximum = row_maximum.max(value);
+            let regret = row_maximum - value;
+            let scaled_regret = if regret.is_finite() {
+                if halved[strategy_index] {
+                    0.5 * regret
+                } else {
+                    regret
+                }
+            } else {
+                // Opposite-sign finite inputs may have an unrepresentable
+                // difference even when their mean regret remains finite.
+                if !halved[strategy_index] {
+                    maxima[strategy_index] *= 0.5;
+                    halved[strategy_index] = true;
+                }
+                0.5 * row_maximum - 0.5 * value
+            };
+            maxima[strategy_index] = maxima[strategy_index].max(scaled_regret);
         }
-        (perfect_sum, perfect_comp) =
-            neumaier_step(perfect_sum, perfect_comp, row_maximum / divisor);
     }
+    if maxima.contains(&0.0) {
+        return Ok(0.0);
+    }
+    let scales: Vec<_> = maxima
+        .into_iter()
+        .map(|maximum| {
+            let bits = maximum.to_bits();
+            let exponent = bits & 0x7ff0_0000_0000_0000;
+            // Power-of-two normalization adds no ordinary division rounding.
+            f64::from_bits(if exponent == 0 {
+                1_u64 << bits.ilog2()
+            } else {
+                exponent
+            })
+        })
+        .collect();
 
-    let perfect_information_mean = perfect_sum + perfect_comp;
-    if !perfect_information_mean.is_finite() {
-        return Err(NumericalInputError::invalid(
-            "net_benefit",
-            "expected perfect-information net benefit is non-finite",
-        ));
-    }
-    let mut current_information_mean = f64::NEG_INFINITY;
-    for (col_sum, col_comp) in strategy_sums {
-        let col_mean = col_sum + col_comp;
-        if !col_mean.is_finite() {
-            return Err(NumericalInputError::invalid(
-                "net_benefit",
-                "expected strategy net benefit is non-finite",
-            ));
+    let mut sums = vec![(0.0_f64, 0.0_f64); strategy_count];
+    for row in net_benefit.rows() {
+        let row_maximum = row.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+        for (strategy_index, value) in row.iter().copied().enumerate() {
+            let regret = row_maximum - value;
+            let scaled_regret = if halved[strategy_index] {
+                if regret.is_finite() {
+                    0.5 * regret
+                } else {
+                    0.5 * row_maximum - 0.5 * value
+                }
+            } else {
+                regret
+            };
+            let (sum, compensation) = sums[strategy_index];
+            sums[strategy_index] =
+                neumaier_step(sum, compensation, scaled_regret / scales[strategy_index]);
         }
-        current_information_mean = current_information_mean.max(col_mean);
     }
-    let diff = perfect_information_mean - current_information_mean;
-    if !current_information_mean.is_finite() || !diff.is_finite() {
+    let mut result = f64::INFINITY;
+    for (strategy_index, (sum, compensation)) in sums.into_iter().enumerate() {
+        let mean = ((sum + compensation) / divisor) * scales[strategy_index];
+        let mean = if halved[strategy_index] {
+            2.0 * mean
+        } else {
+            mean
+        };
+        // A dominated strategy's mean regret may exceed f64 while another
+        // strategy still has a finite mean regret and therefore finite EVPI.
+        result = result.min(mean);
+    }
+    if !result.is_finite() {
         return Err(NumericalInputError::invalid(
             "net_benefit",
             "expected value of perfect information is non-finite",
         ));
     }
 
-    Ok(diff.max(0.0))
+    Ok(result)
 }
 
 #[cfg(test)]
@@ -198,6 +240,49 @@ mod tests {
     fn matrix_contract_rejects_non_finite_inputs_before_evaluation() {
         assert!(SampleMatrix::try_from(vec![vec![1.0, f64::NAN]]).is_err());
         assert!(SampleMatrix::try_from(vec![vec![1.0, f64::INFINITY]]).is_err());
+    }
+
+    #[test]
+    fn represented_common_offsets_and_repeated_support_preserve_exact_evpi() {
+        for [left, right] in [[0.0, 0.0], [1e16, 1e16], [-1e16, -1e16], [1e16, -1e16]] {
+            for repeats in [1, 10, 20, 100] {
+                let rows = [vec![left, left + 2.0], vec![right + 2.0, right]];
+                let values = matrix(rows.iter().cycle().take(2 * repeats).cloned().collect());
+                assert_eq!(evpi(&values).expect("finite EVPI"), 1.0);
+            }
+        }
+    }
+
+    #[test]
+    fn repeated_support_preserves_representable_subnormal_evpi() {
+        let unit = f64::from_bits(1);
+        for repeats in [1, 10, 100] {
+            let rows = [vec![0.0, 2.0 * unit], vec![2.0 * unit, 0.0]];
+            let values = matrix(rows.iter().cycle().take(2 * repeats).cloned().collect());
+            assert_eq!(evpi(&values).expect("representable subnormal EVPI"), unit);
+        }
+    }
+
+    #[test]
+    fn overflowing_individual_regrets_can_have_finite_means() {
+        let values = matrix(vec![vec![1e308, -1e308], vec![-1e308, 1e308]]);
+        assert_eq!(evpi(&values).expect("finite mean regret"), 1e308);
+        let dominated = matrix(vec![vec![f64::MAX, -f64::MAX]; 20]);
+        assert_eq!(evpi(&dominated).expect("zero EVPI"), 0.0);
+    }
+
+    #[test]
+    fn unrepresentable_evpi_is_refused() {
+        let values = matrix(
+            (0..4)
+                .map(|i| {
+                    (0..4)
+                        .map(|j| if i == j { f64::MAX } else { -f64::MAX })
+                        .collect()
+                })
+                .collect(),
+        );
+        assert!(evpi(&values).is_err());
     }
 
     #[test]

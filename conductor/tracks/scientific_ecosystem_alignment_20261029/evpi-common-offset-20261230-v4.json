@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0.0",
+  "finding_id": "EVPI-COMMON-OFFSET-1",
+  "successor_reason": "EVPI-REPRO-001 and EVPI-REPRO-002: native manual_ilog2 and too_many_lines Clippy failures",
+  "status": "implemented_not_qualified",
+  "owner_workstream": 3,
+  "repository": {
+    "full_name": "edithatogo/voiage",
+    "id": 1012862812,
+    "base_revision": "cbe2af5bf092d0a2e03dba7b49dcdce0bb7d3c58",
+    "parent_candidate": "c2f6aaa3f351bab16c3a57b09bdf0101f1cc8fd8",
+    "parent_tree": "cf29130e12d64dee3a320d710f622fff7df21cbc",
+    "pull_request": "https://github.com/edithatogo/voiage/pull/1500",
+    "accepted_provider_revision": "e69341fa6e38c41a9f7fa4b8ea094c699041c24d"
+  },
+  "candidate_source_sha256": {
+    "rust/crates/voiage-numerics/src/evpi.rs": "b6d1dad374ae17d0e6553ff952198e8430c6f665a8fd336ae1ff2e170fae7f98",
+    "rust/crates/voiage-numerics/src/evpi_resume.rs": "78b896c3e9eb9e51314f79ca918d49d2b874719f9e94a126d088fc5e9fb973fb"
+  },
+  "changes": [
+    "Use u64::ilog2 for the strictly positive subnormal scale bit; the existing zero-regret return precedes this operation.",
+    "Move the existing saved-contribution validation loop into one private helper. Keep its comparison bytes, error text and call order after checkpoint structural validation. The public resumable function is below the existing line limit."
+  ],
+  "lint_suppression_added": false,
+  "arithmetic_or_checkpoint_policy_changed": false,
+  "preserved_previous_evidence": {
+    "handoff": "conductor/tracks/scientific_ecosystem_alignment_20261029/evpi-common-offset-20261230-v3.json",
+    "handoff_sha256": "1db0012449cfcab2fcbc66c19a5c47b00798eb7ec26adf60b4d01e80d1f2b170",
+    "independent_review_sha256": "e85b28fed687694cfb1b7a152c861b94cb23989f37dc594c5d301117f62e6c30",
+    "independent_review_disposition": "REQUEST_CHANGES_CURRENT_CLIPPY_GATE_FAILED",
+    "independent_numerical_disposition": "PASS_BOUNDED_COMMON_OFFSET_AND_PRESERVED_ORACLE_REPRODUCTION",
+    "failed_clippy_job": {
+      "run_id": 52764027544,
+      "job_id": 163311733102,
+      "rust": "1.99.1",
+      "conclusion": "failure",
+      "exit_code": 101,
+      "log_sha256": "4b839e260344832e0df96c205d120db5ab09de0e9aa3fc050a3aee1c8be1b7df"
+    }
+  },
+  "parent_candidate_native_observations": {
+    "scope": "Independent reviewer observation of c2f6aaa only; no successor acceptance is inferred.",
+    "workflow_head_revision": "c2f6aaa3f351bab16c3a57b09bdf0101f1cc8fd8",
+    "synthetic_merge_checkout": {
+      "revision": "af1906dc67361fdc9bcb7bbbf1d356d89d4cd63b",
+      "tree": "cf29130e12d64dee3a320d710f622fff7df21cbc",
+      "parents": [
+        "cbe2af5bf092d0a2e03dba7b49dcdce0bb7d3c58",
+        "c2f6aaa3f351bab16c3a57b09bdf0101f1cc8fd8"
+      ]
+    },
+    "merge_tree_equals_candidate_tree": true,
+    "rust_coverage": {
+      "run_id": 52764027578,
+      "job_id": 163311733297,
+      "conclusion": "success",
+      "checkout_revision": "af1906dc67361fdc9bcb7bbbf1d356d89d4cd63b",
+      "resume_tests_passed": 9,
+      "specific_witnesses": [
+        "represented_common_offsets_and_repeated_support_preserve_exact_evpi",
+        "repeated_support_preserves_representable_subnormal_evpi",
+        "overflowing_individual_regrets_can_have_finite_means",
+        "unrepresentable_evpi_is_refused",
+        "legacy_progress_remains_valid_without_reinterpreting_rounded_contributions",
+        "final_range_refusal_preserves_the_completed_checkpoint"
+      ]
+    },
+    "msrv": {
+      "run_id": 52764027544,
+      "job_id": 163311733520,
+      "conclusion": "success",
+      "checkout_revision": "c2f6aaa3f351bab16c3a57b09bdf0101f1cc8fd8",
+      "rust": "1.85.0",
+      "command": "cargo check --workspace --all-targets --all-features --locked",
+      "test_execution_claimed": false
+    },
+    "installed_python_bridge": {
+      "run_id": 52764027543,
+      "conclusion": "success",
+      "all_four_platform_jobs_succeeded": true,
+      "cp315_job_id": 163311733883,
+      "python": "3.15.2",
+      "checkout_revision": "af1906dc67361fdc9bcb7bbbf1d356d89d4cd63b",
+      "installed_smoke_tests": 30,
+      "backend_tests": 22
+    },
+    "r_windows": {
+      "run_id": 52764027544,
+      "job_id": 163311733517,
+      "conclusion": "success",
+      "scope": "Observed job result; other R jobs were still running at cutoff."
+    },
+    "operational_assurance": {
+      "run_id": 52764027564,
+      "job_id": 163311733949,
+      "status_at_cutoff": "in_progress",
+      "success_inferred": false
+    },
+    "rust_stable": {
+      "run_id": 52764027544,
+      "job_id": 163311733102,
+      "conclusion": "failure",
+      "rust": "1.99.1",
+      "cargo_fmt_passed": true,
+      "failed_step": "cargo clippy --workspace --all-targets --all-features --locked -- -D warnings",
+      "exit_code": 101
+    }
+  },
+  "local_evidence": {
+    "structural_equivalence": {
+      "receipt_sha256": "63a38bdc49d6e871f89613e44862a3af78b6ad29eae29406b8903462779ee673",
+      "profile": "Static extraction and exact source-delta proof, not compiled provider acceptance",
+      "parent_revision": "c2f6aaa3f351bab16c3a57b09bdf0101f1cc8fd8",
+      "only_core_change": "1_u64 << (63 - bits.leading_zeros()) becomes 1_u64 << bits.ilog2()",
+      "zero_precondition": "Existing maxima.contains(&0.0) return precedes scale construction; subnormal maxima reaching ilog2 are strictly positive.",
+      "saved_contribution_loop_identical_ignoring_indentation": true,
+      "helper_removal_and_call_expansion_recreates_parent_source_exactly": true,
+      "validation_order_and_error_text_unchanged": true,
+      "checkpoint_bytes_budget_cancellation_and_refusal_policy_unchanged": true,
+      "parent_sha256": {
+        "rust/crates/voiage-numerics/src/evpi.rs": "234308f4555e22fba3d1a610ea7a69c107fc8c2ef9cb8e135ccc96eaa52d3cd1",
+        "rust/crates/voiage-numerics/src/evpi_resume.rs": "0fccf596ef3c456a3a3c551eb31eac92bea921f9816aed54588b5608737c337a"
+      },
+      "candidate_sha256": {
+        "rust/crates/voiage-numerics/src/evpi.rs": "b6d1dad374ae17d0e6553ff952198e8430c6f665a8fd336ae1ff2e170fae7f98",
+        "rust/crates/voiage-numerics/src/evpi_resume.rs": "78b896c3e9eb9e51314f79ca918d49d2b874719f9e94a126d088fc5e9fb973fb"
+      }
+    },
+    "standalone_arithmetic": {
+      "receipt_sha256": "fd30ee1f94e83d40834338b2b760a2c7d866868b5e1892d3aac78d39058eb8c9",
+      "schema_version": "1.0.0",
+      "profile": "Actual standalone Rust arithmetic execution with finite-input adapters; not workspace, PyO3, installed binding or full provider acceptance",
+      "reason_for_scoped_replay": "The exact integer operation used for subnormal normalization changed to satisfy native Clippy.",
+      "compiler": "rustc 1.99.0 (b940084d7 2026-09-28)",
+      "binary_sha256": "722eb561e9eae05c8ab249384f5debb8cb70358b3550970b689b87ee023077c8",
+      "source_sha256": "b6d1dad374ae17d0e6553ff952198e8430c6f665a8fd336ae1ff2e170fae7f98",
+      "harness_sha256": "8fc99cd2f8f16ff3cf3e9792983183c27c9be6395e70d3d8a9294dd75cf8a253",
+      "frozen_controls": {
+        "cases": 1257,
+        "bit_identical_to_prior": 1257,
+        "exact_rational_matches": 1241,
+        "unchanged_one_ulp_case_indices": [
+          771,
+          772,
+          791,
+          815,
+          817,
+          827,
+          905,
+          922,
+          927,
+          948,
+          959,
+          985,
+          1018,
+          1065,
+          1171,
+          1235
+        ],
+        "input_sha256": "af04075089190e12648c70625ebe699bc926044513173eb8437cafa55588c844",
+        "prior_output_sha256": "70fd336269e937624c517e412e61394ebca83a6b244cecd79785e8fb8bb3c593",
+        "current_output_sha256": "70fd336269e937624c517e412e61394ebca83a6b244cecd79785e8fb8bb3c593"
+      },
+      "integer_scale_boundaries": {
+        "cases": 155,
+        "exact_rational_matches": 155,
+        "scope": "Zero plus every positive subnormal exponent transition and immediate neighbor, largest subnormal and smallest normal; symmetric two-action controls.",
+        "input_sha256": "2484c60c33f31110edb39b93ab1fffdeb145164e678b066db60165ac44d79c06",
+        "output_sha256": "52a8236301600e730b3e0286ac0b1034574d6cf5e46d7c4fd03318bca34d566a"
+      },
+      "universal_correct_rounding_claimed": false,
+      "checkpoint_test_execution_claimed": false,
+      "native_workspace_acceptance_claimed": false
+    },
+    "comparison_script_sha256": "05d97d57f5b53956618d8fe652265e7d89623d36b22c07bda4311cd02818690a",
+    "formatting": {
+      "passed": true,
+      "rustfmt_version": "1.99.0",
+      "scope": "All five Rust files changed by the PR and diff whitespace check; not native Clippy or workspace acceptance.",
+      "receipt_sha256": "289ec8eb0ca1bc62d876285149f61a0e180f89b02586073cc93944f2f159a9e4"
+    },
+    "native_workspace_and_msrv": "Pending corrected-candidate hosted execution; prior c2 native coverage passed all nine resume tests and MSRV check, while Clippy failed."
+  },
+  "full_local_gate": {
+    "command": ".venv/bin/tox run-parallel -p 2",
+    "guard_exit_code": 125,
+    "reason": "insufficient_free_space",
+    "child_executed": false,
+    "minimum_free_mib": 2048,
+    "guard_interpreter": "3.12.16",
+    "resource_report_sha256": "a8727f73b0e5ccbe971dba24bc1a0c77ddc14bf3503dced5a20cc8b538b50fc2",
+    "attempt_repeated": false,
+    "scope": "Prior unchanged resource-guard refusal retained. No local full acceptance claimed for this successor.",
+    "hosted_route": {
+      "workflow": ".github/workflows/linux-graph-qualification.yml",
+      "event": "workflow_dispatch",
+      "inputs": {
+        "qualification": "full-tox"
+      },
+      "required_candidate": "Exact successor ref, to be recorded by the receiving integrator."
+    }
+  },
+  "privacy_handoff": {
+    "file": "evpi-privacy-ws2-20261230-v1.json",
+    "sha256": "acf4654bc9eef21a8796d94fae6668377ea5eb976740fe645eb394285e19d91b",
+    "owner_workstream": 2,
+    "recognizer_offsets_verified": false,
+    "fixture_unchanged": true,
+    "consumer_gate_disabled": false
+  },
+  "remaining_gates": [
+    "Pass corrected-candidate native Clippy, MSRV, Rust coverage including the nine resume tests, and all required hosted checks.",
+    "Complete installed Python/R and application acceptance for the exact successor.",
+    "Execute the existing full-tox workflow on the final corrected candidate with unchanged resource limits.",
+    "Receive workstream 2 Repository Standards privacy evidence and its qualified consumer pin, preserving the current gate.",
+    "Complete independent frozen-candidate review and protected upstream receiving before downstream changes.",
+    "After Stage A: receive the downstream provider/reference correction, typed replay, acceptance and rollback evidence before any equivalent production retirement."
+  ],
+  "historical_receipts_changed": false,
+  "r_source_tree_changed_in_this_delta": false,
+  "r_source_tree": "7c5c0b8bd716d344c202a0c71dae6cb3a43912bf",
+  "downstream_source_changed": false,
+  "production_implementations_retired": [],
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "public_promotion_hold": true,
+  "stage_a_complete": false,
+  "stage_b_authorised": false
+}
