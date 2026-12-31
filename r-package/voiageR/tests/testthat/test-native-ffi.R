@@ -42,3 +42,27 @@ test_that("native EVPI is stable to machine-scale perturbations and degeneracy",
   )
   expect_equal(evpi(matrix(4, nrow = 3, ncol = 2)), 0, tolerance = 1e-12)
 })
+
+test_that("packaged EVPI preserves common offsets and repeated support exactly", {
+  for (repeats in c(1L, 10L, 20L, 100L)) {
+    for (offsets in list(c(0, 0), c(1e16, 1e16), c(-1e16, -1e16), c(1e16, -1e16))) {
+      pair <- rbind(c(offsets[1], offsets[1] + 2), c(offsets[2] + 2, offsets[2]))
+      values <- pair[rep(1:2, repeats), , drop = FALSE]
+      expect_identical(evpi(values), 1)
+    }
+  }
+})
+
+test_that("packaged EVPI distinguishes intermediate and final range overflow", {
+  limit <- .Machine$double.xmax
+  finite <- rbind(c(limit, 0), c(0, limit), c(0, limit))
+  expect_identical(evpi(finite), limit / 3)
+  expect_identical(evpi(rbind(c(1e308, -1e308), c(-1e308, 1e308))), 1e308)
+  expect_identical(evpi(rbind(c(limit, -limit), c(limit, -limit))), 0)
+  unrepresentable <- matrix(-limit, nrow = 4, ncol = 4)
+  diag(unrepresentable) <- limit
+  expect_error(evpi(unrepresentable))
+  for (invalid in c(NaN, Inf, -Inf)) {
+    expect_error(evpi(rbind(c(invalid, 0), c(0, 1))))
+  }
+})

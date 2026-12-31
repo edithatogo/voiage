@@ -1,7 +1,9 @@
 //! Interrupted EVPI execution must resume without changing the result.
 use sha2::{Digest, Sha256};
 use std::fmt::Write as _;
-use voiage_diagnostics::{CancellationToken, CheckpointIdentity, CheckpointStore};
+use voiage_diagnostics::{
+    CancellationToken, CheckpointIdentity, CheckpointStore, ExecutionCheckpoint,
+};
 use voiage_domain::SampleMatrix;
 use voiage_numerics::{evpi, evpi_resumable, ResumableEvpiOutcome};
 
@@ -212,6 +214,187 @@ fn resumed_evpi_matches_existing_reduction_for_varied_scales() {
         };
         assert_eq!(value.to_bits(), evpi(&input).unwrap().to_bits());
     }
+    std::fs::remove_file(path).unwrap();
+    std::fs::remove_dir(directory).unwrap();
+}
+
+#[test]
+fn resumed_evpi_preserves_common_offsets_and_subnormal_values() {
+    let directory =
+        std::env::temp_dir().join(format!("voiage-evpi-offsets-{}", std::process::id()));
+    std::fs::create_dir(&directory).unwrap();
+    let path = directory.join("checkpoint.bin");
+    let store = CheckpointStore::new(&path);
+    let identity = CheckpointIdentity::new("model", "deterministic", "evpi").unwrap();
+    for repeats in [1, 10, 20, 100] {
+        for (left, right, difference) in [
+            (0.0, 0.0, 2.0),
+            (1e16, 1e16, 2.0),
+            (-1e16, -1e16, 2.0),
+            (1e16, -1e16, 2.0),
+            (0.0, 0.0, f64::from_bits(2)),
+        ] {
+            let values = (0..repeats)
+                .flat_map(|_| {
+                    [
+                        vec![left, left + difference],
+                        vec![right + difference, right],
+                    ]
+                })
+                .collect::<Vec<_>>();
+            let input = SampleMatrix::try_from(values).unwrap();
+            let count = u64::try_from(input.shape()[0]).unwrap();
+            let token = CancellationToken::new();
+            assert!(matches!(
+                evpi_resumable(&input, &store, &identity, 1, 1, &token, false).unwrap(),
+                ResumableEvpiOutcome::Partial { evaluations: 1 }
+            ));
+            let outcome =
+                evpi_resumable(&input, &store, &identity, count, 3, &token, true).unwrap();
+            let ResumableEvpiOutcome::Complete { value, evaluations } = outcome else {
+                panic!("expected completion")
+            };
+            assert_eq!(evaluations, count);
+            assert_eq!(value.to_bits(), (difference / 2.0).to_bits());
+            assert_eq!(value.to_bits(), evpi(&input).unwrap().to_bits());
+            assert!(store
+                .load_with_payload(64 * 1024)
+                .unwrap()
+                .0
+                .identity
+                .algorithm
+                .ends_with(":evpi-expected-regret-v2"));
+        }
+    }
+    std::fs::remove_file(path).unwrap();
+    std::fs::remove_dir(directory).unwrap();
+}
+
+/// Write the prior provider's documented v1 progress format independently.
+fn save_legacy_progress(input: &SampleMatrix, completed: usize, store: &CheckpointStore) {
+    let [rows, columns] = input.shape();
+    let mut input_digest = Sha256::new();
+    input_digest.update(u64::try_from(rows).unwrap().to_le_bytes());
+    input_digest.update(u64::try_from(columns).unwrap().to_le_bytes());
+    for row in input.rows() {
+        for value in row {
+            input_digest.update(value.to_bits().to_le_bytes());
+        }
+    }
+    let mut model_input = String::from("model:");
+    for byte in input_digest.finalize() {
+        write!(model_input, "{byte:02x}").unwrap();
+    }
+    let identity =
+        CheckpointIdentity::new(model_input, "deterministic", "evpi:evpi-sorted-v1").unwrap();
+    let divisor = f64::from(u32::try_from(rows).unwrap());
+    let mut payload = Vec::new();
+    for row in input.rows().take(completed) {
+        let maximum = row.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+        for value in row.iter().copied().chain(std::iter::once(maximum)) {
+            payload.extend_from_slice(&(value / divisor).to_bits().to_le_bytes());
+        }
+    }
+    let mut payload_digest = String::from("sha256:");
+    for byte in Sha256::digest(&payload) {
+        write!(payload_digest, "{byte:02x}").unwrap();
+    }
+    let checkpoint = ExecutionCheckpoint::new(
+        identity,
+        u64::try_from(completed).unwrap(),
+        u64::try_from(completed).unwrap(),
+        payload_digest,
+    )
+    .unwrap();
+    store.save_with_payload(&checkpoint, &payload).unwrap();
+}
+
+#[test]
+fn legacy_progress_remains_valid_without_reinterpreting_rounded_contributions() {
+    let directory = std::env::temp_dir().join(format!("voiage-evpi-legacy-{}", std::process::id()));
+    std::fs::create_dir(&directory).unwrap();
+    let path = directory.join("checkpoint.bin");
+    let store = CheckpointStore::new(&path);
+    let identity = CheckpointIdentity::new("model", "deterministic", "evpi").unwrap();
+    for (offset, difference) in [(1e16, 2.0), (0.0, f64::from_bits(2))] {
+        let input = SampleMatrix::try_from(
+            (0..10)
+                .flat_map(|_| {
+                    [
+                        vec![offset, offset + difference],
+                        vec![offset + difference, offset],
+                    ]
+                })
+                .collect::<Vec<_>>(),
+        )
+        .unwrap();
+        for completed in [3, 20] {
+            save_legacy_progress(&input, completed, &store);
+            let original_bytes = std::fs::read(&path).unwrap();
+            let original_payload = store.load_with_payload(4096).unwrap().1;
+            let token = CancellationToken::new();
+            assert!(evpi_resumable(&input, &store, &identity, 2, 1, &token, true).is_err());
+            assert_eq!(std::fs::read(&path).unwrap(), original_bytes);
+            let stopped = CancellationToken::new();
+            stopped.cancel();
+            assert!(matches!(
+                evpi_resumable(&input, &store, &identity, 20, 1, &stopped, true).unwrap(),
+                ResumableEvpiOutcome::Cancelled { .. }
+            ));
+            assert_eq!(std::fs::read(&path).unwrap(), original_bytes);
+            let outcome = evpi_resumable(&input, &store, &identity, 20, 1, &token, true).unwrap();
+            let ResumableEvpiOutcome::Complete { value, evaluations } = outcome else {
+                panic!("expected completion")
+            };
+            assert_eq!(evaluations, 20);
+            assert_eq!(value.to_bits(), (difference / 2.0).to_bits());
+            let (checkpoint, payload) = store.load_with_payload(4096).unwrap();
+            assert!(payload.starts_with(&original_payload));
+            if completed == 20 {
+                assert_eq!(std::fs::read(&path).unwrap(), original_bytes);
+            } else {
+                assert_eq!(
+                    checkpoint.identity.algorithm,
+                    "evpi:evpi-expected-regret-v2"
+                );
+            }
+        }
+    }
+    std::fs::remove_file(path).unwrap();
+    std::fs::remove_dir(directory).unwrap();
+}
+
+#[test]
+fn final_range_refusal_preserves_the_completed_checkpoint() {
+    let input = SampleMatrix::try_from(
+        (0..4)
+            .map(|i| {
+                (0..4)
+                    .map(|j| if i == j { f64::MAX } else { -f64::MAX })
+                    .collect()
+            })
+            .collect::<Vec<_>>(),
+    )
+    .unwrap();
+    let directory = std::env::temp_dir().join(format!("voiage-evpi-range-{}", std::process::id()));
+    std::fs::create_dir(&directory).unwrap();
+    let path = directory.join("checkpoint.bin");
+    let store = CheckpointStore::new(&path);
+    let identity = CheckpointIdentity::new("model", "deterministic", "evpi").unwrap();
+    let token = CancellationToken::new();
+    assert!(
+        evpi_resumable(&input, &store, &identity, 4, 2, &token, false)
+            .unwrap_err()
+            .contains("non-finite")
+    );
+    assert_eq!(store.load_with_payload(4096).unwrap().0.evaluations, 4);
+    let bytes = std::fs::read(&path).unwrap();
+    assert!(
+        evpi_resumable(&input, &store, &identity, 4, 2, &token, true)
+            .unwrap_err()
+            .contains("non-finite")
+    );
+    assert_eq!(std::fs::read(&path).unwrap(), bytes);
     std::fs::remove_file(path).unwrap();
     std::fs::remove_dir(directory).unwrap();
 }

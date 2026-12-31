@@ -1,4 +1,4 @@
-//! Bounded, checkpointed execution of the existing EVPI reduction.
+//! Bounded, checkpointed execution of the shared EVPI reduction.
 use sha2::{Digest, Sha256};
 use std::fmt::Write as _;
 use voiage_diagnostics::{
@@ -53,50 +53,6 @@ fn input_hash(input: &SampleMatrix, rows: usize, columns: usize) -> String {
     input_hash
 }
 
-fn finish_evpi(payload: &[u8], _rows: usize, columns: usize) -> Result<f64, String> {
-    let mut strategy_sums = Vec::new();
-    strategy_sums
-        .try_reserve_exact(columns)
-        .map_err(|_| "allocation failed")?;
-    strategy_sums.resize(columns, (0.0_f64, 0.0_f64));
-    let mut perfect_sum = 0.0_f64;
-    let mut perfect_comp = 0.0_f64;
-    for record in payload.chunks_exact((columns + 1) * 8) {
-        for (i, (col_sum, col_comp)) in strategy_sums.iter_mut().enumerate() {
-            let value = f64::from_bits(u64::from_le_bytes(
-                record[i * 8..i * 8 + 8]
-                    .try_into()
-                    .map_err(|_| "invalid payload")?,
-            ));
-            (*col_sum, *col_comp) = crate::evpi::neumaier_step(*col_sum, *col_comp, value);
-        }
-        let max_value = f64::from_bits(u64::from_le_bytes(
-            record[columns * 8..columns * 8 + 8]
-                .try_into()
-                .map_err(|_| "invalid payload")?,
-        ));
-        (perfect_sum, perfect_comp) =
-            crate::evpi::neumaier_step(perfect_sum, perfect_comp, max_value);
-    }
-    let perfect_mean = perfect_sum + perfect_comp;
-    if !perfect_mean.is_finite() {
-        return Err("expected perfect-information net benefit is non-finite".into());
-    }
-    let mut current = f64::NEG_INFINITY;
-    for (col_sum, col_comp) in strategy_sums {
-        let col_mean = col_sum + col_comp;
-        if !col_mean.is_finite() {
-            return Err("expected strategy net benefit is non-finite".into());
-        }
-        current = current.max(col_mean);
-    }
-    let diff = perfect_mean - current;
-    if !current.is_finite() || !diff.is_finite() {
-        return Err("expected value of perfect information is non-finite".into());
-    }
-    Ok(diff.max(0.0))
-}
-
 fn check_memory_budget(rows: usize, columns: usize) -> Result<(), String> {
     const MAX_PAYLOAD: usize = 64 * 1024 * 1024;
     let payload_size = rows
@@ -106,8 +62,8 @@ fn check_memory_budget(rows: usize, columns: usize) -> Result<(), String> {
     if payload_size > MAX_PAYLOAD {
         return Err("checkpoint exceeds memory limit".into());
     }
-    // The completed reduction retains the payload and decoded contributions,
-    // plus one vector descriptor per strategy. Account for these separately.
+    // Preserve the existing conservative working-storage ceiling, including
+    // payload validation and the shared reduction's per-strategy workspace.
     let working_bytes = payload_size
         .checked_mul(2)
         .and_then(|size| {
@@ -132,7 +88,7 @@ fn bound_identity(
     CheckpointIdentity::new(
         format!("{}:{input_hash}", identity.model_input),
         &identity.rng,
-        format!("{}:evpi-sorted-v1", identity.algorithm),
+        format!("{}:evpi-expected-regret-v2", identity.algorithm),
     )
     .map_err(|e| e.to_string())
 }
@@ -148,6 +104,33 @@ fn initialize_checkpoint(
         .map_err(|e| e.to_string())
 }
 
+fn validate_saved_contributions(
+    input: &SampleMatrix,
+    payload: &[u8],
+    completed: usize,
+    count: u32,
+) -> Result<(), String> {
+    let [_, columns] = input.shape();
+    for (row, record) in input
+        .rows()
+        .take(completed)
+        .zip(payload.chunks_exact((columns + 1) * 8))
+    {
+        let maximum = row.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+        for (value, encoded) in row
+            .iter()
+            .copied()
+            .chain(std::iter::once(maximum))
+            .zip(record.chunks_exact(8))
+        {
+            if encoded != (value / f64::from(count)).to_bits().to_le_bytes() {
+                return Err("checkpoint payload does not match EVPI input".into());
+            }
+        }
+    }
+    Ok(())
+}
+
 /// Run or resume EVPI in bounded batches, persisting each completed batch.
 ///
 /// The evaluation budget counts newly processed input rows. Input hashing and
@@ -158,6 +141,14 @@ fn initialize_checkpoint(
 /// 256 MiB, excluding the input, allocator overhead and unrelated process memory.
 /// A fresh run first writes an empty checkpoint, preventing a previous run's
 /// checkpoint from being mistaken for the new one when no batch is admitted.
+///
+/// The payload retains the v1 per-row divided contributions as a validated
+/// progress record. The final value is calculated from the original input by
+/// the shared expected-regret kernel, never from those rounded contributions.
+/// A validated `evpi-sorted-v1` checkpoint can resume; any subsequent batch is
+/// saved under `evpi-expected-regret-v2`. A completed legacy checkpoint is read
+/// without rewriting it. Reproducing a historical v1 *result* requires its
+/// historical provider revision; this entry point returns the corrected value.
 ///
 /// # Errors
 /// Returns an error for invalid parameters, incompatible checkpoints, or failed persistence.
@@ -180,9 +171,17 @@ pub fn evpi_resumable(
     check_memory_budget(rows, columns)?;
     let bound = bound_identity(input, rows, columns, identity)?;
     let (mut completed, mut batches, mut payload, budget) = if resume {
-        let (checkpoint, payload, budget) = store
-            .load_for_resume(MAX_PAYLOAD, &bound, max_evaluations)
+        let (checkpoint, payload) = store
+            .load_with_payload(MAX_PAYLOAD)
             .map_err(|e| e.to_string())?;
+        let mut legacy_bound = bound.clone();
+        legacy_bound.algorithm = format!("{}:evpi-sorted-v1", identity.algorithm);
+        checkpoint
+            .ensure_compatible(&bound)
+            .or_else(|_| checkpoint.ensure_compatible(&legacy_bound))
+            .map_err(|e| e.to_string())?;
+        let budget = ExecutionBudget::for_resume(max_evaluations, &checkpoint)
+            .ok_or("checkpoint exceeds evaluation budget")?;
         let completed =
             usize::try_from(checkpoint.evaluations).map_err(|_| "invalid evaluation count")?;
         if completed > rows
@@ -197,23 +196,7 @@ pub fn evpi_resumable(
         {
             return Err("invalid EVPI checkpoint".into());
         }
-        for (row, record) in input
-            .rows()
-            .take(completed)
-            .zip(payload.chunks_exact((columns + 1) * 8))
-        {
-            let maximum = row.iter().copied().fold(f64::NEG_INFINITY, f64::max);
-            for (value, encoded) in row
-                .iter()
-                .copied()
-                .chain(std::iter::once(maximum))
-                .zip(record.chunks_exact(8))
-            {
-                if encoded != (value / f64::from(count)).to_bits().to_le_bytes() {
-                    return Err("checkpoint payload does not match EVPI input".into());
-                }
-            }
-        }
+        validate_saved_contributions(input, &payload, completed, count)?;
         (completed, checkpoint.completed_batches, payload, budget)
     } else {
         initialize_checkpoint(store, &bound)?;
@@ -260,7 +243,7 @@ pub fn evpi_resumable(
             evaluations: completed as u64,
         });
     }
-    let value = finish_evpi(&payload, rows, columns)?;
+    let value = crate::evpi(input).map_err(|error| error.to_string())?;
     if cancellation.is_cancelled() {
         return Ok(ResumableEvpiOutcome::Cancelled {
             evaluations: completed as u64,

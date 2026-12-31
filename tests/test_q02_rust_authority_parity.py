@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import ctypes
+from fractions import Fraction
+import math
 from pathlib import Path
 import shutil
 import subprocess
@@ -136,20 +138,52 @@ def test_voiager_offline_rust_matches_voiage_numerics_witnesses(tmp_path: Path) 
     assert abs(py_cancelling - 0.25) <= 1.0e-12
     assert abs(r_cancelling - 0.25) <= 1.0e-12
 
-    # 5. Overflow before clamp must fail explicitly in both Python/Rust and R
+    # 5. The previous absolute-mean reduction overflowed on this finite EVPI.
+    # Expected-regret normalization accepts it on both retained boundaries.
     max_f64 = float(np.finfo(np.float64).max)
-    overflow = np.array(
+    finite_large = np.array(
         [[max_f64, 0.0], [0.0, max_f64], [0.0, max_f64]],
         dtype=np.float64,
+    )
+    status, r_large = call_voiager_evpi(finite_large)
+    assert status == 0
+    assert r_large == float(evpi(finite_large)) == float(Fraction(max_f64) / 3)
+
+    # A genuinely unrepresentable final EVPI remains an explicit refusal.
+    overflow = np.array(
+        [[max_f64 if i == j else -max_f64 for j in range(4)] for i in range(4)]
     )
     status, _ = call_voiager_evpi(overflow)
     assert status != 0
     with pytest.raises((ValueError, RuntimeError)):
         evpi(overflow)
 
-    # 6. Invalid NaN / Inf / ENBS checks
-    status, _ = call_voiager_evpi(np.array([[np.nan, 1.0]], dtype=np.float64))
-    assert status != 0
+    # 6. Exact represented-input controls, including common per-state offsets.
+    for repeats in (1, 10, 20, 100):
+        for left, right in ((0.0, 0.0), (1e16, 1e16), (-1e16, -1e16), (1e16, -1e16)):
+            values = np.tile([[left, left + 2.0], [right + 2.0, right]], (repeats, 1))
+            status, r_value = call_voiager_evpi(values)
+            assert status == 0
+            assert r_value == float(evpi(values)) == 1.0
+        for scale in (2.0 * math.ulp(0.0), 1e308):
+            values = np.tile([[scale, 0.0], [0.0, scale]], (repeats, 1))
+            status, r_value = call_voiager_evpi(values)
+            assert status == 0
+            assert r_value == float(evpi(values)) == float(Fraction(scale) / 2)
+
+    opposite = np.array([[1e308, -1e308], [-1e308, 1e308]])
+    status, r_value = call_voiager_evpi(opposite)
+    assert status == 0
+    assert r_value == float(evpi(opposite)) == 1e308
+    dominated = np.array([[max_f64, -max_f64], [max_f64, -max_f64]])
+    status, r_value = call_voiager_evpi(dominated)
+    assert status == 0
+    assert r_value == float(evpi(dominated)) == 0.0
+
+    # 7. Invalid NaN / Inf / ENBS checks.
+    for invalid in (np.nan, np.inf, -np.inf):
+        status, _ = call_voiager_evpi(np.array([[invalid, 1.0]], dtype=np.float64))
+        assert status != 0
 
     enbs_out = ctypes.c_double(0.0)
     assert lib.q02_enbs(5000.0, 6000.0, ctypes.byref(enbs_out)) == 0

@@ -29,6 +29,13 @@ _EXIT_BINDING = 4
 _EXIT_OUTPUT = 5
 
 
+def _positive_resource_limit(value: int) -> int:
+    """Require a positive resource limit after Typer's integer conversion."""
+    if value < 1:
+        raise typer.BadParameter("must be at least 1")
+    return value
+
+
 def _assert_provider(bundle: NormalizedInputBundle, expected: str | None) -> None:
     """Require a caller-selected provider without guessing the source format."""
     if expected is not None and bundle.manifest.provenance.provider_id != expected:
@@ -413,13 +420,13 @@ def validate(
     max_resource_bytes: int = typer.Option(
         512 * 1024 * 1024,
         "--max-resource-bytes",
-        min=1,
+        callback=_positive_resource_limit,
         help="Maximum accepted local resource size.",
     ),
     max_resource_rows: int = typer.Option(
         10_000_000,
         "--max-resource-rows",
-        min=1,
+        callback=_positive_resource_limit,
         help="Maximum accepted parsed rows in each local resource.",
     ),
     provider: str | None = typer.Option(
@@ -504,9 +511,11 @@ def normalize(
         None, "--cache-dir", help="Verified materialization cache directory."
     ),
     max_resource_bytes: int = typer.Option(
-        512 * 1024 * 1024, "--max-resource-bytes", min=1
+        512 * 1024 * 1024, "--max-resource-bytes", callback=_positive_resource_limit
     ),
-    max_resource_rows: int = typer.Option(10_000_000, "--max-resource-rows", min=1),
+    max_resource_rows: int = typer.Option(
+        10_000_000, "--max-resource-rows", callback=_positive_resource_limit
+    ),
     provider: str | None = typer.Option(
         None,
         "--provider",
@@ -584,9 +593,11 @@ def calculate_from_dataset(
         None, "--cache-dir", help="Verified materialization cache directory."
     ),
     max_resource_bytes: int = typer.Option(
-        512 * 1024 * 1024, "--max-resource-bytes", min=1
+        512 * 1024 * 1024, "--max-resource-bytes", callback=_positive_resource_limit
     ),
-    max_resource_rows: int = typer.Option(10_000_000, "--max-resource-rows", min=1),
+    max_resource_rows: int = typer.Option(
+        10_000_000, "--max-resource-rows", callback=_positive_resource_limit
+    ),
     provider: str | None = typer.Option(
         None,
         "--provider",

@@ -10,8 +10,9 @@ dependency-free Rust kernels used by its EVPI and ENBS paths.
 ## Overview
 
 Value of Information analysis estimates the value of collecting additional
-data to reduce uncertainty in decision-making. `voiageR` calls the shared Rust
-implementation directly for EVPI and ENBS. Advanced EVPPI and EVSI methods currently use
+data to reduce uncertainty in decision-making. `voiageR` compiles a dependency-free
+vendored Rust implementation for EVPI and ENBS, with numerical comparisons against
+the main Rust crate. Advanced EVPPI and EVSI methods currently use
 the Python package through `reticulate`.
 
 ## Installation
@@ -35,6 +36,24 @@ install.packages("reticulate")
 ```
 
 The direct `evpi()` and `enbs()` paths do not require Python or `reticulate`.
+
+### EVPI numerical contract
+
+The offline EVPI kernel uses binary64 expected regrets within each sample before
+averaging, matching the main crate's corrected common-offset policy. This retains
+decision differences already represented by the input; it cannot recover precision
+lost when values were first converted to binary64. Power-of-two normalization and
+compensated summation permit a finite result even when an unscaled intermediate
+sum or difference would overflow. Nonfinite inputs and a final EVPI outside the
+finite binary64 range are refused; they are never replaced with zero.
+
+The retained R ABI accepts positive signed 32-bit row and column counts. Its
+allocation-free implementation recomputes row maxima for each strategy, taking
+time proportional to rows times the square of the strategy count. The main crate
+uses temporary strategy vectors. Their cross-boundary tests require exact equality
+on the common-offset, subnormal and finite-range controls. Broader floating-point
+tests retain their declared tolerances; no universal correctly rounded guarantee
+is implied. Historical source receipts remain tied to their recorded revisions.
 
 ### Installing voiageR
 

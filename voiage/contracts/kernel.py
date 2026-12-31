@@ -79,10 +79,10 @@ class CalculationKernel(Protocol[SpecT_contra, InputT_contra, PayloadT_co]):
 
 
 class EvpiKernel:
-    """Capability-aware EVPI kernel preserving the legacy scalar calculation."""
+    """Capability-aware EVPI with the shared native NumPy-boundary reduction."""
 
     kernel_id: str = "voiage.evpi"
-    kernel_version: str = "1.0.0"
+    kernel_version: str = "1.1.0"
     method_maturity: Literal["stable"] = "stable"
 
     def requirements(

@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
+from voiage import _runtime
 from voiage.exceptions import raise_input_error
 
 if TYPE_CHECKING:
@@ -68,7 +69,7 @@ def _cross_fitted_evppi_per_decision(
     nb_matrix: np.ndarray,
     param_matrix: np.ndarray,
     *,
-    max_expected: float,
+    current_optimal_index: int,
     evpi_per_decision: float,
     ridge: float,
     n_folds: int,
@@ -86,7 +87,7 @@ def _cross_fitted_evppi_per_decision(
         )
 
     fold_ids = np.arange(n_samples) % n_folds
-    oos_chosen_nb = np.empty(n_samples, dtype=np.float64)
+    oos_gain = np.empty(n_samples, dtype=np.float64)
     for fold in range(n_folds):
         val_mask = fold_ids == fold
         train_mask = ~val_mask
@@ -108,10 +109,19 @@ def _cross_fitted_evppi_per_decision(
         reg[0, 0] = 0.0
         beta = np.linalg.solve(xtx + reg, d_train.T @ y_train)
         pred_val = d_val @ beta
+        if not np.all(np.isfinite(pred_val)):
+            raise_input_error(
+                "Cross-fitted predictions exceed the finite numerical range."
+            )
         chosen = np.argmax(pred_val, axis=1)
-        oos_chosen_nb[val_mask] = y_val[np.arange(y_val.shape[0]), chosen]
+        oos_gain[val_mask] = (
+            y_val[np.arange(y_val.shape[0]), chosen] - y_val[:, current_optimal_index]
+        )
 
-    raw_evppi = float(np.mean(oos_chosen_nb) - max_expected)
+    try:
+        raw_evppi = math.fsum(float(value) for value in oos_gain) / n_samples
+    except OverflowError:
+        raise_input_error("Cross-fitted gains exceed the finite numerical range.")
     return min(evpi_per_decision, max(0.0, raw_evppi))
 
 
@@ -304,6 +314,12 @@ def blocker_bounty_evppi(
     Heuristic study value is computed as
     ``evppi_population * expected_evppi_capture_fraction``. It is a planning
     prioritisation heuristic rather than a preposterior EVSI estimator.
+
+    EVPI uses the shared Rust expected-regret kernel. Regression responses are
+    centered within each state; chosen-versus-current gains are differenced
+    before averaging. This preserves the same cross-fitted ridge estimator
+    while avoiding cancellation from large action-common offsets. Values are
+    represented binary64 inputs, not arbitrary-precision decimal quantities.
     """
     names = list(strategy_names)
     if not names or len(set(names)) != len(names):
@@ -340,14 +356,33 @@ def blocker_bounty_evppi(
     annuity = _annuity_factor(horizon, dr)
     scale = pop * annuity
 
-    strategy_means = np.mean(nb, axis=0)
-    opt_idx = int(np.argmax(strategy_means))
-    max_expected = float(strategy_means[opt_idx])
-    evpi_per_decision = (
-        0.0
-        if n_strategies == 1
-        else max(0.0, float(np.mean(np.max(nb, axis=1)) - max_expected))
+    with np.errstate(over="ignore", invalid="ignore"):
+        decision_nb = nb - np.max(nb, axis=1, keepdims=True)
+        strategy_means = np.mean(nb, axis=0)
+    if not np.all(np.isfinite(decision_nb)) or not np.all(np.isfinite(strategy_means)):
+        raise_input_error(
+            "Net-benefit decision differences or means exceed the finite numerical range."
+        )
+    # Each column is nonpositive. Normalizing before summation avoids an
+    # overflowing sum or per-observation division that erases subnormal means.
+    scales = [
+        0.0 if maximum == 0.0 else math.ldexp(1.0, math.frexp(float(maximum))[1] - 1)
+        for maximum in np.max(np.abs(decision_nb), axis=0)
+    ]
+    decision_means = np.array(
+        [
+            0.0
+            if scale == 0.0
+            else (
+                math.fsum(float(value / scale) for value in decision_nb[:, index])
+                / n_samples
+            )
+            * scale
+            for index, scale in enumerate(scales)
+        ]
     )
+    opt_idx = int(np.argmax(decision_means))
+    evpi_per_decision = 0.0 if n_strategies == 1 else _runtime.compute_evpi(nb)
     evpi_population = evpi_per_decision * scale
 
     if not gate_definitions:
@@ -371,9 +406,9 @@ def blocker_bounty_evppi(
         else:
             pmat = np.column_stack([params[p] for p in spec.parameters])
             evppi_per_decision = _cross_fitted_evppi_per_decision(
-                nb,
+                decision_nb,
                 pmat,
-                max_expected=max_expected,
+                current_optimal_index=opt_idx,
                 evpi_per_decision=evpi_per_decision,
                 ridge=ridge_val,
                 n_folds=n_folds,
