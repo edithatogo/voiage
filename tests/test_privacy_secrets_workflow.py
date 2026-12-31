@@ -7,7 +7,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github/workflows/privacy-secrets.yml"
-ACTION_COMMIT = "dd3a6d89a89a59fd1fcb231382a0dddbb868d363"
+ACTION_COMMIT = "ac1b7b3e15563766eabe1782e38a58c1abfe8e76"
 
 
 def _workflow() -> dict[str | bool, Any]:
