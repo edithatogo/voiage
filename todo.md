@@ -4,6 +4,11 @@ This document lists the actionable tasks for `voiage` development. Agents should
 
 ## To Do
 
+- [~] Qualify and receive the experimental exact-rational bounded-outcome
+  provider under the existing [scientific ecosystem alignment track](conductor/tracks/scientific_ecosystem_alignment_20261029/plan.md).
+  Native and typed numerical evidence, current-revision repository gates and
+  Digital Equity Stage A acceptance remain required before downstream cutover.
+
 - [~] Qualify the P0 Grype caller rollout on its hosted revision and first
   retained release asset. Local binding/projection rejection controls and the
   repository harness cover the implementation; they do not establish release

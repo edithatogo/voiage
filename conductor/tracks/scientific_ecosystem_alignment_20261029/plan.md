@@ -1,5 +1,33 @@
 # Plan
 
+## Digital Equity bounded-outcome provider — 30 December 2026
+
+- [~] Add exact-rational bounded-outcome/MTR/MTS calculation to the existing
+  native numerical owner and experimental Arrow API. Preserve the separate
+  binary64 credal contract, incompatible sets and publication holds.
+- [ ] Qualify independent four-mean controls, typed interchange and native
+  execution on the reviewed upstream candidate before downstream reception.
+- [ ] Record agent-panel review, protected receiving and rollback evidence.
+
+This is Track 20 provider integration. Digital Equity retains its historical
+control and scientific acceptance; no empirical or publication gate is closed.
+The [versioned handoff](digital-equity-manski-20261230-v1.json) preserves the
+implemented scope, passing boundary checks and blocked native/full-gate
+attempts. It is not an upstream or downstream acceptance receipt.
+The [v2 correction handoff](digital-equity-manski-20261230-v2.json) retains the
+first reviewed tree and native results, and fixes its editable installation
+without changing the installed-package guard. Successor qualification remains
+required before receiving.
+The [v3 lint correction handoff](digital-equity-manski-20261230-v3.json)
+preserves the successful bounded native/installed tests and the failed full
+workspace Clippy gate. Its two source corrections retain the numerical and
+wire contracts; exact-successor checks and review remain required.
+The [v4 operational correction handoff](digital-equity-manski-20261230-v4.json)
+preserves the three failed operational assertions and records the new hosted
+job in workflow policy checks and the explicit module inventory. Historical
+audit bytes and numerical contracts remain unchanged; current-revision hosted
+and local acceptance gates remain open.
+
 - [x] Reconcile current source, active ownership and reusable evidence.
 - [~] Reconcile accepted provider and capacity packets through the existing integrator.
 - [x] Review each Rust/LLVM source bootstrap against an explicit packaging requirement.

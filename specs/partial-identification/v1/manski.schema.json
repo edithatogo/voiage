@@ -1,0 +1,311 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/edithatogo/voiage/specs/partial-identification/v1/manski.schema.json",
+  "title": "Experimental exact bounded-outcome Manski request and response v1",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/response"
+    }
+  ],
+  "$defs": {
+    "rational": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]*)$"
+        },
+        {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "pair": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rational"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "parameter_id",
+        "numerator",
+        "denominator"
+      ],
+      "properties": {
+        "parameter_id": {
+          "enum": [
+            "y_treated_obs",
+            "y_control_obs",
+            "treated_share",
+            "y_min",
+            "y_max",
+            "p_missing_treated",
+            "p_missing_control"
+          ]
+        },
+        "numerator": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]*)$",
+          "maxLength": 1024
+        },
+        "denominator": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$",
+          "maxLength": 1024
+        }
+      }
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "outcome_unit",
+        "protected",
+        "public_promotion_hold",
+        "assume_mts",
+        "parameters"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "outcome_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "protected": {
+          "type": "boolean"
+        },
+        "public_promotion_hold": {
+          "type": "boolean"
+        },
+        "assume_mtr": {
+          "enum": [
+            null,
+            "nonnegative",
+            "nonpositive"
+          ]
+        },
+        "assume_mts": {
+          "type": "boolean"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/parameter"
+          },
+          "minItems": 7,
+          "maxItems": 7
+        }
+      }
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "outcome_unit",
+        "protected",
+        "public_promotion_hold",
+        "assume_mtr",
+        "assume_mts",
+        "method",
+        "provider",
+        "precision",
+        "publication_authorised",
+        "scientific_acceptance",
+        "epistemic_class",
+        "status",
+        "treated_share",
+        "outcome_support",
+        "missingness_shares",
+        "worst_case_bounds",
+        "worst_case_width",
+        "tightened_bounds",
+        "tightened_width",
+        "suppressed_coerced_to_zero",
+        "limitations",
+        "digest_algorithm",
+        "content_digest"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "outcome_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "protected": {
+          "const": false
+        },
+        "public_promotion_hold": {
+          "type": "boolean"
+        },
+        "assume_mtr": {
+          "enum": [
+            null,
+            "nonnegative",
+            "nonpositive"
+          ]
+        },
+        "assume_mts": {
+          "type": "boolean"
+        },
+        "method": {
+          "const": "manski_four_conditional_means_v1"
+        },
+        "provider": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "version",
+            "source_revision",
+            "source_tree_git_oid",
+            "source_dirty",
+            "source_state_sha256",
+            "build_id"
+          ],
+          "properties": {
+            "name": {
+              "const": "voiage"
+            },
+            "version": {
+              "type": "string"
+            },
+            "source_revision": {
+              "type": "string",
+              "pattern": "^([0-9a-f]{40}|unknown)$"
+            },
+            "source_tree_git_oid": {
+              "type": "string",
+              "pattern": "^([0-9a-f]{40}|unknown)$"
+            },
+            "source_dirty": {
+              "type": "boolean"
+            },
+            "source_state_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "build_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "precision": {
+          "const": "exact_rational"
+        },
+        "publication_authorised": {
+          "const": false
+        },
+        "scientific_acceptance": {
+          "const": false
+        },
+        "epistemic_class": {
+          "const": "partial_id_bound"
+        },
+        "status": {
+          "enum": [
+            "feasible",
+            "incompatible_assumptions"
+          ]
+        },
+        "treated_share": {
+          "$ref": "#/$defs/rational"
+        },
+        "outcome_support": {
+          "$ref": "#/$defs/pair"
+        },
+        "missingness_shares": {
+          "$ref": "#/$defs/pair"
+        },
+        "worst_case_bounds": {
+          "$ref": "#/$defs/pair"
+        },
+        "worst_case_width": {
+          "$ref": "#/$defs/rational"
+        },
+        "tightened_bounds": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/pair"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tightened_width": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/rational"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "suppressed_coerced_to_zero": {
+          "const": false
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "digest_algorithm": {
+          "const": "rfc8785-sha256-v1"
+        },
+        "content_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "incompatible_assumptions"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "tightened_bounds": {
+            "type": "null"
+          },
+          "tightened_width": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "tightened_bounds": {
+            "$ref": "#/$defs/pair"
+          },
+          "tightened_width": {
+            "$ref": "#/$defs/rational"
+          }
+        }
+      }
+    }
+  }
+}

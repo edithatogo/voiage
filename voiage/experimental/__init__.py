@@ -20,6 +20,7 @@ _EXPORTS = {
     "paired_draw_bundle": ".experimental.paired_draws",
     "censored_sequential_evsi": ".experimental.censored_evsi",
     "credal_decisions": ".experimental.credal",
+    "manski_bounds": ".experimental.manski",
 }
 
 __all__ = list(_EXPORTS)

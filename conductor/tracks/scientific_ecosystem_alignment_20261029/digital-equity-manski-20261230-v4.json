@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0.0",
+  "handoff_id": "digital-equity-manski-20261230-v4",
+  "owning_repository": "edithatogo/voiage",
+  "method": "manski_four_conditional_means_v1",
+  "status": "implemented_not_qualified",
+  "stage_a_accepted": false,
+  "stage_b_authorised": false,
+  "empirical_acceptance": false,
+  "publication_authorised": false,
+  "previous_handoffs": [
+    {
+      "path": "conductor/tracks/scientific_ecosystem_alignment_20261029/digital-equity-manski-20261230-v1.json",
+      "sha256": "4a57ce27e83e496d18a64a8b0f90624962a51d3957cb82df114072690ad4d9f7",
+      "preserved_unchanged": true
+    },
+    {
+      "path": "conductor/tracks/scientific_ecosystem_alignment_20261029/digital-equity-manski-20261230-v2.json",
+      "sha256": "60c1b8d996a8eb24f52125d6e1edbed30ce110775dc8b2d80b9ab590abf1ad7e",
+      "preserved_unchanged": true
+    },
+    {
+      "path": "conductor/tracks/scientific_ecosystem_alignment_20261029/digital-equity-manski-20261230-v3.json",
+      "sha256": "b8b8038bdf5b5e397adae2cec755dc9857fda819976cd71f7ea308b89c7e245e",
+      "preserved_unchanged": true
+    }
+  ],
+  "previous_candidate": {
+    "commit": "87a61200997ccd6f08063ebbb1d5c4962110547c",
+    "tree": "07a4bf1dac5558524036c70cee06eb9b98c2f986"
+  },
+  "current_main_observed": "cbe2af5bf092d0a2e03dba7b49dcdce0bb7d3c58",
+  "previous_operational_failure": {
+    "workflow_run_id": 52746943566,
+    "job_id": 163254104196,
+    "url": "https://github.com/edithatogo/voiage/actions/runs/52746943566/job/163254104196",
+    "source_revision": "09406b1635df1a58b836d42c74771dc778dec591",
+    "source_tree": "bab04a04acaa536efab5bc9fe98555e1ddcefcb0",
+    "conclusion": "failure",
+    "passed": 6372,
+    "failed": 3,
+    "skipped": 35,
+    "xfailed": 1,
+    "coverage_percent": 95.47,
+    "raw_log_sha256": "f86f3cb319b6720f2cc924ad914c87666a646293bbafae1382da778a496112ae",
+    "retained_local_log": "/workspace/scratch/743d1e6bd057/evidence/manski/prior-extra-failure-0.log",
+    "failures": [
+      "tests/test_ci_cd_quality_gates.py::TestQualityGatePolicyCompliance::test_private_python_rust_bridge_gate_is_preserved",
+      "tests/test_python_rust_bridge_workflow.py::test_bridge_workflow_has_minimal_permissions_and_pinned_actions",
+      "tests/test_structure_api_abi_audit.py::test_structure_inventory_matches_current_sources"
+    ]
+  },
+  "corrections": [
+    {
+      "path": "tests/test_ci_cd_quality_gates.py",
+      "cause": "Expected hosted job set omitted the new bounded-outcome-provider job.",
+      "change": "Include the new job in the exact expected set; retain minimal permissions for every job."
+    },
+    {
+      "path": "tests/test_python_rust_bridge_workflow.py",
+      "cause": "Expected two pinned uv installations before the third job existed.",
+      "change": "Require exactly three actual setup-uv steps, each pinned at 0.13.6. Add regression checks for exact checkout, frozen non-editable install, locked native comparisons, installed-package guard and native identity."
+    },
+    {
+      "path": "specs/submission-readiness/structure-inventory-delta-20260901.json",
+      "cause": "Current membership omitted the new experimental Python facade.",
+      "change": "Register voiage/experimental/manski.py with experimental thin-native classification and current module count 191. Preserve the original historical audit and 176-module verified baseline."
+    },
+    {
+      "path": "tests/test_structure_api_abi_audit.py",
+      "cause": "Explicit current additions and count still described 190 modules.",
+      "change": "Admit the one named module while retaining complete set equality, historical-byte identity and mutation rejection."
+    }
+  ],
+  "numerical_kernel_changed": false,
+  "wire_contract_changed": false,
+  "provider_source_changed": false,
+  "workflow_changed": false,
+  "gate_removed_or_suppressed": false,
+  "source_files_sha256": {
+    "tests/test_ci_cd_quality_gates.py": "a25106d593226e2c74f5fccc8b95dc58448c8325c93a6d48833b5520daf7be3a",
+    "tests/test_python_rust_bridge_workflow.py": "12bf90e00b0413820ba2d91b46a8cbf240f70700e8628486d06444d21a928af0",
+    "tests/test_structure_api_abi_audit.py": "6deb9493aeff5f0f91211a457f6fbe051702dea157fdd365c0438ec1e5432268",
+    "specs/submission-readiness/structure-inventory-delta-20260901.json": "33fc1cc1ccbdb6f7a6c73796d6c6fed28e59ed02eba5434c5d0dcecab3ea2724"
+  },
+  "local_validation": {
+    "direct_contract_checks": {
+      "schema_version": "voiage.manski.operational-delta-check.v1",
+      "status": "pass",
+      "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+      "workflow_checks": 3,
+      "membership_checks": 5,
+      "actual_git_module_count": 191,
+      "historical_count_unchanged": 176,
+      "source_files_sha256": {
+        "tests/test_ci_cd_quality_gates.py": "a25106d593226e2c74f5fccc8b95dc58448c8325c93a6d48833b5520daf7be3a",
+        "tests/test_python_rust_bridge_workflow.py": "12bf90e00b0413820ba2d91b46a8cbf240f70700e8628486d06444d21a928af0",
+        "tests/test_structure_api_abi_audit.py": "6deb9493aeff5f0f91211a457f6fbe051702dea157fdd365c0438ec1e5432268",
+        "specs/submission-readiness/structure-inventory-delta-20260901.json": "33fc1cc1ccbdb6f7a6c73796d6c6fed28e59ed02eba5434c5d0dcecab3ea2724"
+      },
+      "historical_audit_sha256": "518b03f26565c732f9f2351ef96789917d4ecb5846e8ed45c798ec6096f52445",
+      "partial_checkout": true,
+      "pytest_executed": false,
+      "scope": "Direct execution of changed workflow test functions and the existing membership validator using verified immutable Git membership. Missing local runtime modules prevent a claim of full filesystem/source pytest qualification.",
+      "native_kernel_changed": false,
+      "wire_contract_changed": false,
+      "workflow_changed": false,
+      "current_revision_hosted_checks_required": true
+    },
+    "receipt_sha256": "232d1ed8bc34d0d8ab7ee60af6520d5f9ba3a64ebec1acca7ff166c908c2872f",
+    "ruff_format": "pass",
+    "ruff_check": "pass",
+    "git_diff_check": "pass",
+    "full_local_tox": {
+      "command": ".venv/bin/tox run-parallel -p 2",
+      "status": "blocked",
+      "exit_code": 127,
+      "reason": "Repository-local tox executable is not installed; partial snapshot and native dependency limitations remain recorded in v1.",
+      "log_sha256": "6987e1d0bd79d6de70479926738b994d9dfa62765df358d6bd950be9c4e38c14",
+      "retained_local_log": "/workspace/scratch/743d1e6bd057/voiage-evidence/pr1499-v4-full-local-tox.log"
+    }
+  },
+  "required_next_evidence": [
+    "Passing exact-successor native bounded provider job with revision/tree provenance.",
+    "Passing exact-successor Rust workspace and operational assurance gates.",
+    "Complete required repository gates, independent exact-successor panel addenda and protected receiving.",
+    "Digital Equity Stage A acceptance and rollback evidence before any Stage B replacement."
+  ],
+  "rollback": "Retain the unreceived provider pin and existing Digital Equity control; revert this candidate if any current-revision qualification fails. No production implementation has been retired."
+}
